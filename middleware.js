@@ -1,50 +1,34 @@
-const ASSET_EXTS = ['js', 'css', 'json', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'ico', 'woff', 'woff2', 'ttf', 'eot', 'webp', 'mp4', 'webm', 'pdf']
-let cacheRoutes = null
+export const config = { matcher: '/w/:path*' }
+
 const version = 'v0.0.1'
+let cacheRoutes = null
+
+const normalize = slug => slug.replace(/\/+$/, '') || '/'
+const collect = routes => routes.flatMap(r => [normalize(r.slug), ...collect(r.pages ?? [])])
 
 async function getSpaRoutes(request) {
     if (cacheRoutes) return cacheRoutes
 
     try {
-        const url = new URL('/routes.json', request.url)
-        const res = await fetch(url + "?v=" + version)
-        const data = await res.json()
-        const collect = routes => {
-            let out = []
-            for (const r of routes) {
-                out.push(r.slug)
-                if (r.pages) out = out.concat(collect(r.pages))
-            }
-            return out
-        }
+        const res = await fetch(new URL('/routes.json?v=' + version, request.url))
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
-        cacheRoutes = collect(data.routes)
+        const data = await res.json()
+        cacheRoutes = new Set(collect(data.routes))
         return cacheRoutes
     } catch (e) {
         console.error('failed to load routes:', e)
-        return ['/', '/about'] // fallback, if this happens ; it bad tell me
+        return null
     }
 }
 
 export default async function middleware(request) {
-    const { pathname } = new URL(request.url)
-    const ext = pathname.split('.').pop()?.toLowerCase()
+    const slug = normalize(new URL(request.url).pathname)
 
-    const isAsset = ASSET_EXTS.includes(ext) // assets passthrough
-    const isSpecial = pathname.startsWith('/.well-known')
+    const routes = await getSpaRoutes(request)
+    if (!routes?.has(slug)) return
 
-    if (isAsset || isSpecial) return null
-    const SPA_ROUTES = await getSpaRoutes(request)
-
-    // handle spa routes
-    const normalizePath = pathname.replace(/\/$/, '') || '/'
-    const isSpaRoute = SPA_ROUTES.some(route => {
-        const normalizedRoute = route.replace(/\/$/, '') || '/'
-        return normalizedRoute === normalizePath
+    return new Response(null, {
+        headers: { 'x-middleware-rewrite': new URL(slug + '.html', request.url).href }
     })
-
-    // index.html for spa routing
-    if (isSpaRoute) return fetch(new URL('/index.html', request.url))
-
-    return null
 }

@@ -7,6 +7,8 @@ import { spawn } from 'child_process'
 const USE_HTTPS = process.argv.includes('--https')
 const OUT = 'public'
 
+fs.mkdirSync(OUT, { recursive: true })
+
 let spaRoutes = []
 
 // recursively collect every slug from nested routes
@@ -160,7 +162,10 @@ const handler = (req, res) => {
     }
 
     // directory → index.html
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) filePath = path.join(filePath, 'index.html')
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        const indexFile = path.join(filePath, 'index.html')
+        filePath = fs.existsSync(indexFile) ? indexFile : filePath + '.html'
+    }
 
     let fileExists = fs.existsSync(filePath) // check if file exists
     const KNOWN_EXT = ['.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico', '.woff', '.woff2', '.ttf', '.eot', '.webp', '.mp4', '.webm', '.pdf', '.xml', '.txt', '.html']
@@ -207,9 +212,9 @@ const handler = (req, res) => {
     })
 
     if (isSpaRoute && !isAsset) {
-        const indexPath = path.join(OUT, 'index.html')
-        if (fs.existsSync(indexPath)) {
-            serveHTML(res, indexPath, 200)
+        const routePath = path.join(OUT, normPath === '/' ? 'index.html' : normPath.replace(/^\//, '') + '.html')
+        if (fs.existsSync(routePath)) {
+            serveHTML(res, routePath, 200)
             return
         }
     }

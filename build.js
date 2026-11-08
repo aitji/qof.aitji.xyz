@@ -72,6 +72,11 @@ const minifyJSONFile = async file => {
     } catch (error) { console.error(`[JSON] error processing ${file}: ${error.message}`) }
 }
 
+const lazyImages = html => html.replace(
+    /<img\b(?![^>]*\b(?:loading|fetchpriority)=)([^>]*)>/gi,
+    '<img loading="lazy" decoding="async"$1>'
+)
+
 const minifyHTMLFile = async file => {
     try {
         let src = fs.readFileSync(file, 'utf8')
@@ -80,7 +85,7 @@ const minifyHTMLFile = async file => {
             if (headTag) src = src.replace('</head>', `${headTag}</head>`)
             if (bodyTag) src = src.replace('</body>', `${bodyTag}</body>`)
         }
-        if (isFragment) src = stampTimes(src)
+        if (isFragment) src = lazyImages(stampTimes(src))
 
         // <script type="application/ld+json">{"@context": "https://schema.org"...}</script>
         const regex = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i
@@ -206,13 +211,14 @@ const flatten = (routes, parents = [], list = []) => {
 }
 
 const countRoutes = routes => routes.reduce((n, r) => n + 1 + countRoutes(r.pages ?? []), 0)
+const docPath = p => p && fs.existsSync(path.join(OUT, p.replace(/^\//, ''))) ? p : '/418.html'
 const renderNav = (routes, current, ancestors, depth = 0) => {
     const items = routes.map(r => {
         const kids = r.pages?.length ? r.pages : null
         const isActive = r.slug === current
         const open = kids && (ancestors.has(r.slug) || isActive)
         const cls = ['nav-item', kids && 'has-children', open && 'open'].filter(Boolean).join(' ')
-        const link = `<a class="nav-link${isActive ? ' active' : ''}" href="${esc(r.slug)}" data-slug="${esc(r.slug)}" data-path="${esc(r.path ?? '')}"${isActive ? ' aria-current="page"' : ''}><span class="nav-link-text">${esc(r.title)}</span></a>`
+        const link = `<a class="nav-link${isActive ? ' active' : ''}" href="${esc(r.slug)}" data-slug="${esc(r.slug)}" data-path="${esc(docPath(r.path))}"${isActive ? ' aria-current="page"' : ''}><span class="nav-link-text">${esc(r.title)}</span></a>`
         const extra = kids
             ? `<span class="nav-badge">${kids.length}</span><button class="nav-chevron" aria-label="Toggle ${esc(r.title)}" aria-hidden="true" tabindex="-1"></button>`
             : ''

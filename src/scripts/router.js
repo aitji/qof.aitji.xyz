@@ -143,13 +143,7 @@
                 else this.navigate(slug)
             })
 
-            const warm = (e) => {
-                const a = e.target.closest?.('.nav-link')
-                if (a?.dataset.path) this._prefetch(a.dataset.path)
-            }
-            this.navEl.addEventListener('pointerover', warm)
-            this.navEl.addEventListener('focusin', warm)
-            this.navEl.addEventListener('touchstart', warm, { passive: true })
+            this._warmOnIntent(this.navEl, a => a.classList.contains('nav-link') ? a.dataset.path : '')
         },
 
         _bindContent() {
@@ -165,11 +159,41 @@
                 }
             })
 
-            this.contentEl.addEventListener('pointerover', (e) => {
-                const a = e.target.closest?.('a[href^="/"]')
-                const route = a && this._findBySlug(a.getAttribute('href'))
-                if (route?.path) this._prefetch(route.path)
+            this._warmOnIntent(this.contentEl, a => {
+                const href = a.getAttribute('href')
+                return href?.startsWith('/') ? this._findBySlug(href)?.path : ''
             })
+        },
+
+        _warmOnIntent(root, resolve) {
+            let timer = null
+            let target = null
+
+            const cancel = () => {
+                clearTimeout(timer)
+                timer = null
+                target = null
+            }
+
+            const start = (e) => {
+                const a = e.target.closest?.('a')
+                if (!a || a === target) return
+
+                cancel()
+                const path = resolve(a)
+                if (!path || this.cache.has(path) || this._pending.has(path)) return
+
+                target = a
+                timer = setTimeout(() => {
+                    target = null
+                    this._prefetch(path)
+                }, 120)
+            }
+
+            root.addEventListener('pointerover', start)
+            root.addEventListener('focusin', start)
+            root.addEventListener('pointerout', cancel)
+            root.addEventListener('focusout', cancel)
         },
 
         // nav stuff
@@ -220,7 +244,8 @@
             if (this.cache.has(path)) return Promise.resolve(this.cache.get(path))
             if (this._pending.has(path)) return this._pending.get(path)
 
-            const task = fetch(path)
+            const task = fetch(path.replace(/\.html$/, ''))
+                .then(res => res.ok ? res : fetch(path))
                 .then(res => {
                     if (!res.ok) throw new Error(`HTTP ${res.status}`)
                     return res.text()
@@ -232,7 +257,10 @@
             return task
         },
 
-        _prefetch(path) { if (path) this._loadHTML(path).catch(() => { }) },
+        _prefetch(path) {
+            if (!path || navigator.connection?.saveData) return
+            this._loadHTML(path).catch(() => { })
+        },
 
         _render(html, hash = '') {
             this.contentEl.innerHTML = html
