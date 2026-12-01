@@ -1,0 +1,322 @@
+<main>
+    <h1>Dynamic Light</h1>
+    <div class="hatnote">For the vanilla light mechanic, see <a href="https://minecraft.wiki/w/Light">Light</a> on the
+        Minecraft Wiki.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Dynamic Light</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td>Dynamic Light<br><code>qof:LIGHT.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>Normal</td>
+                </tr>
+                <tr>
+                    <th>Priority</th>
+                    <td><code>qof:LIGHT.<wbr>PRIORITY</code><br>Prefer Brightest</td>
+                </tr>
+                <tr>
+                    <th>Requires</th>
+                    <td>QoF resource pack</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/light.png"
+            alt="Dynamic Light while holding a light-emitting item." loading="lazy">
+        <figcaption>Dynamic Light while holding a light-emitting item.</figcaption>
+    </figure>
+    <p>
+        Dynamic Light makes light-emitting items glow while you hold them, so a torch in your hand lights up the
+        cave around you. It also works for dropped items, items in item frames, and a handful of glowing mobs.
+    </p>
+
+    <h2>How it works</h2>
+    <p>
+        Bedrock has no built-in dynamic lighting, so QoF fakes it. While a light source is moving, the addon places
+        invisible <code>qof:light_block</code> blocks around it and removes them again a couple of ticks after the
+        source
+        moves away. The light blocks live only in memory and are never saved to the world.
+    </p>
+    <ul>
+        <li>Light is spread in a small plus-shaped area around the source and does not pass through solid blocks.</li>
+        <li>When a source moves away or is put away, its light fades out in steps instead of vanishing instantly, so
+            movement looks smooth.</li>
+        <li>Only sources within 32 blocks of a player are updated, and lights are processed in batches so that many
+            players holding torches do not cost much performance.</li>
+        <li>
+            <code>qof:light_block</code> behaves like the vanilla Light block, except that pistons <em>pop</em> it
+            instead
+            of pushing it. This prevents light blocks from being pushed around and left behind.
+        </li>
+    </ul>
+
+    <h2>Light sources</h2>
+    <h3>Held items</h3>
+    <p>
+        Both your main hand and your offhand are checked. When you hold two light sources, the
+        <a href="/w/Settings">Light Source Priority</a> setting decides which level is used.
+    </p>
+    <h3>Dropped items and item frames</h3>
+    <p>
+        Light-emitting items lying on the ground glow as well, and an item frame glows according to the item inside it.
+    </p>
+    <h3>Items</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Light</b></th>
+                    <th><b>Items</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>15</b></td>
+                    <td>Beacon, Conduit, Glowstone, Jack o'Lantern (lit pumpkin), Sea Lantern, Shroomlight, Ochre /
+                        Pearlescent / Verdant Froglight; Campfire, Lantern, Lava Bucket, Copper Lanterns (all oxidation
+                        stages, waxed or not) <small>(not underwater)</small></td>
+                </tr>
+                <tr>
+                    <td><b>14</b></td>
+                    <td>End Rod, Glow Berries; Torch, Copper Torch <small>(not underwater)</small></td>
+                </tr>
+                <tr>
+                    <td><b>10</b></td>
+                    <td>Crying Obsidian; Soul Campfire, Soul Lantern, Soul Torch <small>(not underwater)</small></td>
+                </tr>
+                <tr>
+                    <td><b>7</b></td>
+                    <td>Enchanting Table, Ender Chest, Glow Lichen; Redstone Torch <small>(not underwater)</small></td>
+                </tr>
+                <tr>
+                    <td><b>6</b></td>
+                    <td>Sculk Catalyst, Vault; Sea Pickle <small>(underwater only)</small></td>
+                </tr>
+                <tr>
+                    <td><b>5</b></td>
+                    <td>Amethyst Cluster</td>
+                </tr>
+                <tr>
+                    <td><b>4</b></td>
+                    <td>Large Amethyst Bud, Trial Spawner</td>
+                </tr>
+                <tr>
+                    <td><b>3</b></td>
+                    <td>Magma Block</td>
+                </tr>
+                <tr>
+                    <td><b>2</b></td>
+                    <td>Medium Amethyst Bud, Firefly Bush</td>
+                </tr>
+                <tr>
+                    <td><b>1</b></td>
+                    <td>Brewing Stand, Brown Mushroom, Calibrated Sculk Sensor, Dragon Egg, End Portal Frame, Sculk
+                        Sensor, Small Amethyst Bud</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Mobs</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Light</b></th>
+                    <th><b>Mob</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>12</b></td>
+                    <td>Blaze</td>
+                </tr>
+                <tr>
+                    <td><b>10</b></td>
+                    <td>Allay, Glow Squid, Vex</td>
+                </tr>
+                <tr>
+                    <td><b>9</b></td>
+                    <td>Magma Cube</td>
+                </tr>
+                <tr>
+                    <td><b>6</b></td>
+                    <td>Warden</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <h2>Underwater behaviour</h2>
+    <p>
+        Open flames do not burn underwater. Items marked <em>not underwater</em> in the table above (torches, lanterns,
+        campfires, lava buckets and so on) stop emitting light when you are in water. A small steam particle and
+        a fizzle sound play so you know why the light went out. The <b>Sea Pickle</b> is the opposite and only glows
+        while you are underwater.
+    </p>
+
+    <h2>Brightness setting</h2>
+    <p>
+        The <b>Dynamic Light</b> dropdown in the <a href="/w/Settings">pack settings</a> scales every light level:
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Setting</b></th>
+                    <th><b>Multiplier</b></th>
+                    <th><b>Example: Torch (14)</b></th>
+                    <th><b>Example: Soul Torch (10)</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Off</td>
+                    <td>Module disabled</td>
+                    <td>No dynamic light</td>
+                    <td>No dynamic light</td>
+                </tr>
+                <tr>
+                    <td>Dim</td>
+                    <td>40%</td>
+                    <td>about 6</td>
+                    <td>about 4</td>
+                </tr>
+                <tr>
+                    <td>Normal <small>(default)</small></td>
+                    <td>70%</td>
+                    <td>about 10</td>
+                    <td>about 7</td>
+                </tr>
+                <tr>
+                    <td>Bright</td>
+                    <td>100%</td>
+                    <td>14</td>
+                    <td>10</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>The multiplier also applies to mobs, so a Blaze at <i>Normal</i> glows at roughly level 8.</p>
+
+    <h2>Light Source Priority</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Option</b></th>
+                    <th><b>When holding two sources</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Prefer Brightest <small>(default)</small></td>
+                    <td>Uses the brighter of the two items.</td>
+                </tr>
+                <tr>
+                    <td>Prefer Mainhand</td>
+                    <td>Uses the mainhand item if it emits light, otherwise the offhand item.</td>
+                </tr>
+                <tr>
+                    <td>Prefer Offhand (Fire)</td>
+                    <td>Uses the offhand item if it emits light, otherwise the mainhand item. Handy for torch in
+                        offhand, sword in main hand.</td>
+                </tr>
+                <tr>
+                    <td>Combined (Sum)</td>
+                    <td>Adds both levels together (capped at 15).</td>
+                </tr>
+                <tr>
+                    <td>Combined (Hypotenuse)</td>
+                    <td>Combines both levels as the hypotenuse of a right triangle, √(a² + b²) (capped at 15).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <h2>Compatibility fixes</h2>
+    <p>
+        Because a light block can sit where you want to interact, QoF includes a small <em>patcher</em> that keeps
+        normal
+        gameplay working while a light is nearby. Examples include planting seeds, carrots, potatoes and nether wart on
+        farmland or soul sand, using hoes and shovels on dirt-type blocks below a light block, lighting fires with
+        flint and steel or a fire charge, and placing torches, levers, redstone and similar blocks next to light.
+    </p>
+
+    <h2>Known limitations</h2>
+    <ul>
+        <li>Armor stands do not emit light from the items they hold. The Script API does not expose their equipment.
+        </li>
+        <li>Lights never replace lava or fire.</li>
+        <li>
+            Install the QoF resource pack together with the behavior pack. Without it, Minecraft may show a one-time
+            &ldquo;missing geometry&rdquo; content warning for the light block when a world loads.
+        </li>
+    </ul>
+
+    <blockquote>
+        Light levels are tuned in <code>_config.ts</code>. Most tuning values were removed from the settings panel in
+        v1.5.1 because they were considered too advanced.
+        <cite>Wiki Note</cite>
+    </blockquote>
+    <h2 id="showcase">Showcase</h2>
+    <div class="gallery">
+        <figure class=""><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/light-fade.gif"
+                alt="The light fades out in steps once the source is gone." loading="lazy">
+            <figcaption>The light fades out in steps once the source is gone.</figcaption>
+        </figure>
+        <figure class=""><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/light-fire.gif"
+                alt="Fire-based light sources." loading="lazy">
+            <figcaption>Fire-based light sources.</figcaption>
+        </figure>
+        <figure class=""><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/light-water.gif"
+                alt="Torches and similar items stop glowing underwater." loading="lazy">
+            <figcaption>Torches and similar items stop glowing underwater.</figcaption>
+        </figure>
+    </div>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Updates run from the shared tick loop: <code>light_pending</code> and <code>light_processFrames</code>
+                once per update, and <code>light_player</code> once per player.</li>
+            <li>The light itself is a custom block, <code>qof:light_block</code>, which has one <dfn
+                    title="A variant of a block with different state values">permutation</dfn> per light level. Fading
+                lowers the level by 2 every step.</li>
+            <li>Only sources within <b>32 blocks</b> of a player are processed, and at most the <b>12</b> closest per
+                player.</li>
+            <li>Cleanup is hooked on <code>playerPlaceBlock</code>, <code>playerBreakBlock</code> and
+                <code>entityRemove</code>, so removed items never leave light behind.</li>
+            <li>A patcher on <code>playerInteractWithBlock</code> lets planting, tilling and fire lighting work through
+                a light block.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Light, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Light">minecraft.wiki</a></li>
+    </ol>
+</main>

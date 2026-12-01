@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QOF (Quality of Feature)'s Wiki</title>
+    <title>QoF Wiki</title>
 
-    <!-- icon -->
     <link rel="apple-touch-icon" sizes="57x57" href="/img/icon/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/img/icon/apple-icon-60x60.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/img/icon/apple-icon-72x72.png">
@@ -25,7 +24,6 @@
     <meta name="msapplication-TileColor" content="#f1e05a">
     <meta name="theme-color" content="#f1e05a">
 
-    <!-- open graph meta tags -->
     <meta property="og:site_name" content="Quality of Feature">
     <meta property="og:title" content="Quality of Feature">
     <meta property="og:description"
@@ -42,19 +40,16 @@
     <meta property="og:image:alt"
         content='An addon developer repairing a damaged anvil with iron ingots in the background, with the title "Quality of Feature" in the top-left alongside an addon description'>
 
-    <!-- twitter cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://qof.aitji.xyz/img/banner.png">
     <meta name="twitter:image:alt"
         content='An addon developer repairing a damaged anvil with iron ingots in the background, with the title "Quality of Feature" in the top-left alongside an addon description'>
 
-    <!-- SEO tags -->
     <meta name="description"
         content="QoF (Quality of Feature) is a Minecraft Bedrock addon that introduces small, vanilla-friendly features designed to improve gameplay without changing its core feel. Each module can be configured through the in-game pack settings panel, allowing players to customize their experience." />
     <meta name="robots" content="index, follow">
     <meta name="author" content="aitji, pickerth-12">
 
-    <!-- Website maintained by @aitji -->
     <link rel="canonical" href="https://qof.aitji.xyz">
     <script type="application/ld+json">
     {
@@ -81,52 +76,39 @@
     }
     </script>
 
-    <!-- Import -->
     <link rel="stylesheet" href="/styles/root.css">
     <link rel="stylesheet" href="/styles/layout.css">
     <link rel="stylesheet" href="/styles/markdown.css">
     <link rel="stylesheet" href="/styles/abbr.css">
     <link rel="stylesheet" href="/styles/lightbox.css">
+    <link rel="stylesheet" href="/styles/wiki.css">
+    <link rel="stylesheet" href="/styles/misc/404.css">
 
     <script src="/scripts/fuse.js" defer></script>
     <script src="/scripts/theme.js"></script>
     <script src="/scripts/abbr.js" defer></script>
     <script src="/scripts/time.js" defer></script>
     <script src="/scripts/lightbox.js" defer></script>
+    <script src="/scripts/wiki.js" defer></script>
 </head>
 
 <body>
     <div id="progress-bar" aria-hidden="true" role="progressbar"></div>
 
-    <!-- header -->
     <header class="site-header">
         <div class="header-inner">
             <button class="hamburger" id="hamburger" aria-label="Toggle sidebar" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
 
-            <!-- logo -->
             <a href="/" class="site-logo" data-navlink>
-                <span class="logo-text">Quality of Feature</span>
+                <img src="/img/icon.png" alt="" width="34" height="34">
+                <span class="logo-text">QoF Wiki<small>Quality of Feature</small></span>
             </a>
 
             <div class="header-spacer"></div>
 
-            <!-- actions -->
-            <div class="header-actions">
-                <button class="btn-icon theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
-                    <span class="theme-icon" aria-hidden="true"></span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
-    <div class="site-layout">
-        <!-- sidebar -->
-        <aside class="site-sidebar" id="sidebar" aria-label="Documentation navigation">
-            <!-- search & controls -->
-            <div class="sidebar-top">
+            <div class="wiki-search">
                 <div class="search-wrap">
                     <span class="search-icon" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -135,30 +117,54 @@
                                 stroke-linecap="round" />
                         </svg>
                     </span>
-                    <input id="nav-search" type="search" placeholder="Search by title..." autocomplete="off"
+                    <input id="nav-search" type="search" placeholder="Search QoF Wiki" autocomplete="off"
                         spellcheck="false" aria-label="Search pages">
-                    <button class="search-clear" id="search-clear" aria-label="Clear search" tabindex="-1">✕</button>
+                    <button class="search-clear" id="search-clear" aria-label="Clear search" tabindex="-1"><svg
+                            width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18" />
+                        </svg></button>
                 </div>
+                <div id="nav-results" role="listbox" aria-label="Search results"></div>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-icon theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top"><svg width="18"
+            height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg></button>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+    <div class="site-layout">
+        <aside class="site-sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-top">
 
                 <div class="sidebar-controls">
-                    <span class="routes-label">Pages</span>
                     <span class="routes-count" id="routes-count"><!--ssg:count--></span>
-                    <span class="spacer"></span>
-                    <a class="btn-collapse" id="btn-collapse" title="Collapse all sections">Collapse</a>
+                    <a class="btn-collapse" id="btn-collapse" href="#" title="Collapse all sections">Collapse all</a>
+                    <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close menu"><svg
+                            width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18" />
+                        </svg></button>
                 </div>
             </div>
 
-            <!-- search results -->
-            <div id="nav-results" role="listbox" aria-label="Search results"></div>
 
-            <!-- nav tree -->
             <nav class="sidebar-nav" id="sidebar-nav" aria-label="Documentation navigation"><!--ssg:nav--></nav>
         </aside>
 
         <div class="site-content" id="main-content" tabindex="-1"><!--ssg:content--></div>
     </div>
 
-    <!-- footer -->
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
@@ -173,8 +179,8 @@
                     <a href="https://github.com/aitji/QoF" class="footer-link" target="_blank" rel="noopener">GitHub</a>
                     <a href="https://github.com/aitji/QoF/releases" class="footer-link" target="_blank"
                         rel="noopener">Releases</a>
-                    <a href="https://www.curseforge.com/minecraft-bedrock/addons/quality-of-feature" class="footer-link" target="_blank"
-                        rel="noopener">Curseforge</a>
+                    <a href="https://www.curseforge.com/minecraft-bedrock/addons/quality-of-feature" class="footer-link"
+                        target="_blank" rel="noopener">Curseforge</a>
                 </div>
                 <div class="footer-col">
                     <span class="footer-col-label">Developers</span>
@@ -189,8 +195,9 @@
             <span class="footer-copy">QoF &trade; Copyright (c) <span id="footer-year"></span> - aitji &amp;
                 pickerth-12</span>
             <span class="footer-sep" aria-hidden="true">&middot;</span>
-            <span class="footer-note">Minecraft is a trademark of Mojang Studios. This addon is not affiliated with or
-                endorsed by Mojang.</span>
+            <span class="footer-note">QoF Wiki is not an official Minecraft wiki. Minecraft is a trademark of Mojang
+                Studios, and this addon is not
+                affiliated with or endorsed by Mojang or Microsoft.</span>
         </div>
     </footer>
 
@@ -240,7 +247,6 @@
         </div>
     </div>
 
-    <!-- Lightbox -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-content">
             <img class="lightbox-img" id="lightbox-img" src="" alt="Lightbox image">

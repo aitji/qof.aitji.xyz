@@ -1,0 +1,134 @@
+<main>
+    <h1>Double Door</h1>
+    <div class="hatnote">For the vanilla blocks, see <a href="https://minecraft.wiki/w/Door">Door</a>, <a
+            href="https://minecraft.wiki/w/Fence_Gate">Fence Gate</a> and <a
+            href="https://minecraft.wiki/w/Trapdoor">Trapdoor</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Double Door</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Also known as</th>
+                    <td>Openable</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:OPENABLE.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>On</td>
+                </tr>
+                <tr>
+                    <th>Extras</th>
+                    <td>Auto-close, shop bell, knocking</td>
+                </tr>
+                <tr>
+                    <th>Renamed</th>
+                    <td>v1.7.0</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/doubledoor.gif"
+            alt="Opening a double door with a single click." loading="lazy">
+        <figcaption>Opening a double door with a single click.</figcaption>
+    </figure>
+    <p>
+        Double Door opens and closes paired doors, rows of fence gates and rows of trapdoors together with a single
+        click, and adds a few small touches such as door knocking and a shop bell.
+    </p>
+
+    <blockquote>
+        Internally this module is called <code>Openable</code>, which is the name you will see in the code and in
+        setting IDs such as <code>qof:OPENABLE.<wbr>MODE</code>.
+        <cite>Wiki Note</cite>
+    </blockquote>
+
+    <h2>What gets linked</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Block</b></th>
+                    <th><b>What opens together</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Doors</td>
+                    <td>Two doors side by side that face the same way and have <em>opposite</em> hinges, a classic
+                        double door.</td>
+                </tr>
+                <tr>
+                    <td>Fence gates</td>
+                    <td>Every connected fence gate in the same row, along the axis of the gate (up to 16).</td>
+                </tr>
+                <tr>
+                    <td>Trapdoors</td>
+                    <td>Every connected trapdoor in the same row with the same orientation and the same top/bottom
+                        position (up to 16).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        All the doors in a link follow the state of the one you clicked: if you open one, they all open; if you close
+        one, they all close.
+    </p>
+
+    <h2>Options</h2>
+    <dl>
+        <dt>Mode <small>(Off / On / On &amp; open iron doors by hand)</small></dt>
+        <dd>Turns the module on or off. The third option also lets you open <b>iron</b> doors and trapdoors with a
+            normal click and links them like wooden ones.</dd>
+        <dt>Auto-close</dt>
+        <dd>Doors and fence gates that you opened close again by themselves once no player is standing nearby. Disabled
+            by default. Trapdoors are not auto-closed.</dd>
+        <dt>Shop bell</dt>
+        <dd>Opening a door rings any <b>Bell</b> placed within about two blocks horizontally and up to three blocks
+            above the door, like a shop entrance. Enabled by default.</dd>
+        <dt>Knock sound</dt>
+        <dd>Punching a door plays a knocking sound, and jumping while you hit makes the knock louder. The sound matches
+            the material (wood, bamboo, cherry, nether wood, copper or iron). Enabled by default.</dd>
+    </dl>
+
+    <h2>Tips</h2>
+    <ul>
+        <li><b>Sneak</b> while clicking to open just one door and skip the linking.</li>
+        <li>Door sounds match the material, including cherry, bamboo, crimson/warped and copper doors.</li>
+        <li>Players with the <em>Visitor</em> or <em>Custom</em> permission level are ignored by QoF.</li>
+    </ul>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Opening is handled in <code>playerInteractWithBlock</code>; knocking uses <code>entityHitBlock</code>.
+            </li>
+            <li>Gates and trapdoors link along a row of up to <b>16</b> blocks (<code>MAX_LINKED</code>).</li>
+            <li>Auto-close runs from the tick loop (<code>openable_pending</code>) and only when the setting is on.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Door, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Door">minecraft.wiki</a></li>
+    </ol>
+</main>

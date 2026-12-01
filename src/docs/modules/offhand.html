@@ -1,0 +1,201 @@
+<main>
+    <h1>Offhand</h1>
+    <aside class="infobox">
+        <div class="infobox-title">Offhand</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:OFFHAND.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>On</td>
+                </tr>
+                <tr>
+                    <th>Placement</th>
+                    <td><code>qof:OFFHAND.<wbr>ALLOW_<wbr>PLACE</code><br>Torches Only</td>
+                </tr>
+                <tr>
+                    <th>Control</th>
+                    <td>Double-tap sneak</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>Will be removed when Bedrock adds native offhand</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/offhand-swap.gif"
+            alt="Swapping into the offhand with a double sneak." loading="lazy">
+        <figcaption>Swapping into the offhand with a double sneak.</figcaption>
+    </figure>
+    <p>
+        Offhand brings an offhand slot to Bedrock worlds. Double-tap sneak to swap your held item into your offhand,
+        then use it with a right-click while your main hand is free: torches, seeds, fire and (optionally) blocks.
+    </p>
+
+    <blockquote>
+        <b>Heads up:</b> Mojang is already experimenting with native offhand functionality in Minecraft Bedrock Preview.
+        QoF's custom offhand feature will be removed in a future update once Bedrock supports it natively.
+        <cite>Developer Note (@aitji)</cite>
+    </blockquote>
+
+    <h2>Swapping</h2>
+    <p>
+        Quickly press sneak twice (tap, release, tap, release) to swap your main-hand and offhand items. The time you
+        have
+        between the two taps depends on your device:
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Platform</b></th>
+                    <th><b>Window</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PC (Windows)</td>
+                    <td>12 ticks (0.6 s)</td>
+                </tr>
+                <tr>
+                    <td>Console</td>
+                    <td>16 ticks (0.8 s)</td>
+                </tr>
+                <tr>
+                    <td>Mobile</td>
+                    <td>20 ticks (1.0 s)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        Items stay in the offhand after you swap back and forth and keep their durability.
+        If the swap is refused, an angry villager particle appears above your head and a low note plays.
+    </p>
+    <h3>Items that will not swap</h3>
+    <ul>
+        <li>Items with a <b>custom name</b>, <b>lore</b>, an <b>enchantment</b> or a <b>lock mode</b>.</li>
+        <li>Bundles, shulker boxes, potions, dyed or dyeable leather armour, wolf armour, buckets with mobs, bee nests
+            and hives.</li>
+        <li>Arrows, banners, beds, goat horns, suspicious stew, fireworks, shields, maps, bows, crossbows and fishing
+            rods.</li>
+        <li>Command blocks.</li>
+    </ul>
+
+    <h2>Using the offhand item</h2>
+    <p>
+        Right-click a block with an <b>empty main hand</b> (or a main-hand item that has no use on that block).
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Offhand item</b></th>
+                    <th><b>What it does</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Torches <small>(Torch, Soul Torch, Redstone Torch, Copper Torch)</small></td>
+                    <td>Places the torch. Works on the side or top of a block and replaces grass, ferns and similar.
+                        Blocks with their own click action (crafting table, furnace, barrel and so on) need you to
+                        sneak.</td>
+                </tr>
+                <tr>
+                    <td>Seeds <small>(Wheat Seeds, Carrot, Potato, Beetroot Seeds, Nether Wart)</small></td>
+                    <td>Plants them on farmland (soul sand for nether wart).</td>
+                </tr>
+                <tr>
+                    <td>Flint and Steel, Fire Charge</td>
+                    <td>Lights a fire. Costs durability or one fire charge.</td>
+                </tr>
+                <tr>
+                    <td>Any block <small>(Experimental)</small></td>
+                    <td>Places the block. Only if <i>Offhand block placement</i> is set to <i>All Blocks</i>.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>When your main hand takes priority</h3>
+    <p>
+        The offhand stays out of the way when your main-hand item already has a use: blocks, food you can eat, buckets,
+        potions, bows, fishing rods, ender pearls, snowballs, saddles, spears, shears, armour and boats are some
+        examples.
+        A shovel on grass or a hoe on dirt also wins.
+    </p>
+
+    <h2 id="showcase">Showcase</h2>
+    <div class="gallery">
+        <figure class=""><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/offhand.png"
+                alt="Offhand overview." loading="lazy">
+            <figcaption>Offhand overview.</figcaption>
+        </figure>
+        <figure class=""><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/v1.3.3/fire.png"
+                alt="Using Flint and Steel from the offhand." loading="lazy">
+            <figcaption>Using Flint and Steel from the offhand.</figcaption>
+        </figure>
+    </div>
+
+    <h2>Settings</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Setting</b></th>
+                    <th><b>Options</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Offhand</td>
+                    <td>On / Off</td>
+                </tr>
+                <tr>
+                    <td>Offhand block placement</td>
+                    <td>Disabled, Torches Only <small>(default)</small>, All Blocks <small>(experimental)</small></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>Not yet supported for named, enchanted or dyed items.</p>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Mojang's native offhand is being tested in Preview.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>The double-sneak check runs per player on the tick loop (<code>offhand_player</code>).</li>
+            <li>Offhand use is handled in <code>playerInteractWithBlock</code> and
+                <code>playerInteractWithEntity</code>.</li>
+            <li>Mojang is already testing a native offhand in Bedrock Preview 26.70.26, so this module is planned to be
+                removed.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Minecraft Bedrock Preview
+            26.70.26. <a href="https://www.minecraft.net/en-us/article/minecraft-preview-26-70-26">www.minecraft.net</a>
+        </li>
+    </ol>
+</main>

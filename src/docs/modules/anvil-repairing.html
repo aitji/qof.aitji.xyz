@@ -1,0 +1,138 @@
+<main>
+    <h1>Anvil Repairing</h1>
+    <div class="hatnote">This page is about the QoF module. For the vanilla block, see <a
+            href="https://minecraft.wiki/w/Anvil">Anvil</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Anvil Repairing</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:REPAIR_<wbr>ANVIL.<wbr>ENABLED</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>On</td>
+                </tr>
+                <tr>
+                    <th>Item</th>
+                    <td>Iron Ingot</td>
+                </tr>
+                <tr>
+                    <th>Cost</th>
+                    <td>1 ingot per stage</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/repair-anvil.gif"
+            alt="Repairing an anvil with Iron Ingots." loading="lazy">
+        <figcaption>Repairing an anvil with Iron Ingots.</figcaption>
+    </figure>
+    <p>
+        Anvil Repairing lets you restore a damaged anvil with an <b>Iron Ingot</b>, one damage stage at a time.
+        This is a custom QoF feature and does not exist in vanilla Minecraft.
+    </p>
+
+    <h2>Usage</h2>
+    <ol>
+        <li>Hold an <b>Iron Ingot</b>.</li>
+        <li>Right-click (or tap and hold) a <b>Damaged Anvil</b> or <b>Chipped Anvil</b>.</li>
+        <li>The anvil is repaired by one stage and one ingot is consumed.</li>
+    </ol>
+    <p>Holding the button down keeps repairing, so you can take a Damaged Anvil all the way back to a normal one.</p>
+
+    <h2>Repair stages</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Before</b></th>
+                    <th><b>After</b></th>
+                    <th><b>Cost</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Damaged Anvil</td>
+                    <td>Chipped Anvil</td>
+                    <td>1 Iron Ingot</td>
+                </tr>
+                <tr>
+                    <td>Chipped Anvil</td>
+                    <td>Anvil</td>
+                    <td>1 Iron Ingot</td>
+                </tr>
+                <tr>
+                    <td>Anvil</td>
+                    <td>&ndash;</td>
+                    <td>Cannot be repaired further</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Details</h2>
+    <ul>
+        <li>The anvil keeps the direction it was facing.</li>
+        <li>
+            While you are repairing, the anvil screen will not open. After the last repair, click again to open the
+            anvil as usual.
+        </li>
+        <li><b>Sneaking</b> skips the repair, so you can still use the anvil normally with an ingot in hand.</li>
+        <li>In <b>Creative</b> mode the repair is free.</li>
+        <li>
+            If the ingot could not be taken for any reason (for example it was moved mid-repair), the anvil rolls back
+            to its previous state instead of repairing for free.
+        </li>
+        <li>A repair plays the smithing table sound and a small puff of particles.</li>
+    </ul>
+
+    <h2 id="showcase">Showcase</h2>
+    <div class="gallery">
+        <figure class=""><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/anvil-repair.png"
+                alt="The repair stages of an anvil." loading="lazy">
+            <figcaption>The repair stages of an anvil.</figcaption>
+        </figure>
+    </div>
+
+    <h2>Settings</h2>
+    <p>
+        Toggle <b>Repair anvils with Iron Ingots</b> under <i>Misc</i> in the <a href="/w/Settings">pack settings</a>.
+        It is enabled by default.
+    </p>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Handled in <code>playerInteractWithBlock</code>. That is a <dfn
+                    title="Fires before the action happens, in a read-only context">before-event</dfn>, so the block
+                change is deferred with <code>system.run</code>.</li>
+            <li>The new anvil is built with <code>BlockPermutation.resolve</code>, which copies the facing direction.
+            </li>
+            <li>Repeated clicks are throttled so holding the button repairs at a steady pace.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a>
+        </li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Anvil, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Anvil">minecraft.wiki</a></li>
+    </ol>
+</main>

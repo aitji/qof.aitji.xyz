@@ -19,3 +19,5 @@ localhost.pem
 localhost-key.pem
 .vercel
 .env*
+
+/src/docs/dev/1.table.html

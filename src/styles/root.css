@@ -1,35 +1,32 @@
 :root {
     color-scheme: light dark;
 
-    /* hi, accent */
-    --hi-soft: #feea86;
-    --hi-mid: #f1e05a;
-    --hi-strong: #f1d652;
-    --hi-dim: #c8b43a;
-
-    /* hi role */
-    --color-highlight: var(--hi-mid);
-    --color-highlight-bg: var(--hi-soft);
-    --color-highlight-text: #1a1200;
+    /* accent */
+    --color-primary: #f1e05a;
+    --color-primary-soft: #feea86;
+    --color-primary-hover: #f1d652;
+    --color-primary-dark: #c8b43a;
+    --color-on-primary: #372600;
 
     /* light */
     --color-bg: #ffffff;
-    --color-bg-2: #f5f5f9;
+    --color-bg-2: #eef0f2;
     --color-bg-3: #ffffff;
     --color-surface: #e1e1e7;
-    --color-surface-raised: #f7f8fa;
+    --color-surface-raised: #f8f9fa;
     --color-surface-overlay: rgba(255, 255, 255, 0.85);
 
     --color-border: #d3d8e0;
     --color-border-subtle: #e8eaed;
     --color-border-strong: #b0b8c4;
 
-    --color-text: #1a1d24;
+    --color-text: #202122;
     --color-text-2: #2c3039;
     --color-text-3: #4b535c;
+    --color-text-muted: #5f6873;
     --color-text-inverse: #ffffff;
-    --color-text-link: #2563eb;
-    --color-text-link-hover: #1d4ed8;
+    --color-text-link: #8a6a00;
+    --color-text-link-hover: #5e4800;
 
     /* code */
     --color-code-bg: #f0f2f5;
@@ -50,7 +47,7 @@
     --color-table-border: #d3d8e0;
 
     /* blockquote */
-    --color-bq-border: var(--hi-strong);
+    --color-bq-border: var(--color-primary-hover);
     --color-bq-bg: #fffce8;
     --color-bq-text: #4a5568;
 
@@ -70,6 +67,7 @@
     /* typography */
     --font-sans: "Liberation Sans", Arial, Helvetica, FreeSans, sans-serif;
     --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: "Linux Libertine", "Libertinus Serif", Georgia, Times, serif;
     --font-mono: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
 
     --text-xs: 0.6875rem;
@@ -113,6 +111,7 @@
     --r-pill: 9999px;
 
     /* shadows? */
+    --icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5M5 12l7-7 7 7'/%3E%3C/svg%3E");
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
     --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.04);
     --shadow-md: 0 3px 10px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -126,20 +125,23 @@
     --ease-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
     /* layout */
+    --header-h: 56px;
+    --sidebar-w: 13rem;
     --content-max: 72ch;
     --content-wide: 90ch;
 
+    /* 404 pixel grid */
+    --dirt: #8B5E3C;
+    --stone: #828282;
+    --grass: #5D8A3C;
+    --air: var(--color-bg-2);
+
     /* misc color */
     --misc-dark-red: #ffc7ce;
-    --misc-red: #ff8787 ;
+    --misc-red: #ff8787;
     --misc-green: #c6efce;
     --misc-lime: #5dcc5d;
     --misc-cyan: #dfdfff;
-}
-
-/* overriden */
-html[data-theme="dark"] {
-    color-scheme: light;
 }
 
 html[data-theme="dark"] {
@@ -158,9 +160,10 @@ html[data-theme="dark"] {
     --color-text: #e6edf3;
     --color-text-2: #9ca6b1;
     --color-text-3: #79838f;
+    --color-text-muted: #9ca6b1;
     --color-text-inverse: #0d1117;
-    --color-text-link: #58a6ff;
-    --color-text-link-hover: #79b8ff;
+    --color-text-link: #f1e05a;
+    --color-text-link-hover: #feea86;
 
     --color-code-bg: #1c2128;
     --color-code-text: #ff7b93;
@@ -178,7 +181,7 @@ html[data-theme="dark"] {
     --color-tr-hover: #1a2236;
     --color-table-border: #30363d;
 
-    --color-bq-border: var(--hi-dim);
+    --color-bq-border: var(--color-primary-dark);
     --color-bq-bg: #1b1707;
     --color-bq-text: #a3abb4;
 
@@ -197,34 +200,14 @@ html[data-theme="dark"] {
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
     --shadow-hi: 0 0 0 3px rgba(241, 214, 82, 0.35);
 
+    --dirt: #6B4423;
+    --stone: #555;
+    --grass: #3D6220;
+
     /* misc color */
     --misc-dark-red: #592c2c;
     --misc-red: #533b3b;
     --misc-green: #3b533c;
     --misc-lime: #29542c;
     --misc-cyan: #242f2e;
-}
-
-@font-face {
-    font-family: 'Libertinus Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/img/font/latin-400.woff2") format('woff2');
-}
-
-@font-face {
-    font-family: 'Libertinus Sans';
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/img/font/latin-italic-400.woff2") format('woff2');
-}
-
-@font-face {
-    font-family: 'Libertinus Sans';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("/img/font/latin-700.woff2") format('woff2');
 }

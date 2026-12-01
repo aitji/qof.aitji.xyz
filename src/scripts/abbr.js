@@ -14,6 +14,9 @@ const KEYWORDS = Object.freeze(
         ["ux", "User Experience"],
         ["ui", "User Interface"],
 
+        ["aitji", "QoF co-owner responsible for scripting & design"],
+        ["pickerth-12", "QoF co-owner responsible for JSON & Molang design"],
+
         ["mcfunction", "Minecraft Function"],
         ["molang", "Minecraft Object-Oriented Language"],
 
@@ -28,7 +31,17 @@ const KEYWORDS = Object.freeze(
         ["yaml", "YAML Ain't Markup Language"],
         ["id", "Identifier"],
         ["fps", "Frames Per Second"],
-        ["ui", "User Interface"],
+        ["script api", "The JavaScript API Minecraft: Bedrock offers to behavior packs"],
+        ["tick", "One game update, 1/20 of a second"],
+        ["ticks", "Game updates, 20 per second"],
+        ["hotbar", "The nine quick-access inventory slots"],
+        ["cdn", "Content Delivery Network"],
+        ["ssg", "Static Site Generation"],
+        ["http", "HyperText Transfer Protocol"],
+        ["https", "HyperText Transfer Protocol Secure"],
+        ["spa", "Single-Page Application"],
+        ["bp", "Behavior Pack"],
+        ["rp", "Resource Pack"],
     ])
 )
 

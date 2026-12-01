@@ -1,0 +1,121 @@
+<main>
+    <h1>Bone Meal+</h1>
+    <div class="hatnote">For the vanilla item, see <a href="https://minecraft.wiki/w/Bone_Meal">Bone Meal</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Bone Meal+</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:BONEMEAL.<wbr>ENABLED</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>On</td>
+                </tr>
+                <tr>
+                    <th>Item</th>
+                    <td>Bone Meal</td>
+                </tr>
+                <tr>
+                    <th>Added</th>
+                    <td>v1.7.0</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <p>
+        Bone Meal+ teaches bone meal to grow more plants that the vanilla game ignores on Bedrock, such as cactus,
+        nether wart, vines, melon and pumpkin stems and chorus plants.
+    </p>
+
+    <h2>Plants</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Plant</b></th>
+                    <th><b>What happens (Survival)</b></th>
+                    <th><b>Creative</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Cactus</td>
+                    <td>Grows one block taller, up to 3 blocks. Once at full height there is a 25% chance to grow a
+                        <b>Cactus Flower</b> on top (10% while still growing). A cactus needs free space with no solid
+                        block next to the new segment.
+                    </td>
+                    <td>Grows straight to full height, and puts a flower on top when it can.</td>
+                </tr>
+                <tr>
+                    <td>Nether Wart</td>
+                    <td>Advances one growth stage until fully grown (age 3).</td>
+                    <td>Instantly fully grown.</td>
+                </tr>
+                <tr>
+                    <td>Vines</td>
+                    <td>Extends the vine downward by one block, up to 32 blocks.</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Melon Stem, Pumpkin Stem</td>
+                    <td>On a <b>fully grown</b> stem without fruit, a Melon or Pumpkin grows on a random side with a 90%
+                        chance. The target must be air above dirt, farmland or a path.</td>
+                    <td>100% chance, on any free side.</td>
+                </tr>
+                <tr>
+                    <td>Chorus Flower, Chorus Plant</td>
+                    <td>Grows the chorus tree for 2 to 4 growth cycles. Using it on a chorus plant grows every flower
+                        that is connected to it.</td>
+                    <td>Grows a big part of the tree at once (up to 1000 steps).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Details</h2>
+    <ul>
+        <li>Bone meal is only used up when something actually grew.</li>
+        <li>Each use plays the usual green sparkle particles.</li>
+        <li>Players with the Visitor or Custom permission level are ignored.</li>
+    </ul>
+
+    <h2>Settings</h2>
+    <p>
+        Toggle <b>Allow bonemeal expansion</b> under <i>Misc</i> in the <a href="/w/Settings">pack settings</a>.
+        It is enabled by default.
+    </p>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Handled in <code>playerInteractWithBlock</code>.</li>
+            <li>Chorus growth is spread over several ticks with <code>system.runJob</code>, a generator-based job, so
+                big trees do not freeze the server.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a>
+        </li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Bone Meal, Minecraft Wiki.
+            <a href="https://minecraft.wiki/w/Bone_Meal">minecraft.wiki</a>
+        </li>
+    </ol>
+</main>

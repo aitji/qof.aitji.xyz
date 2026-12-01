@@ -1,0 +1,214 @@
+<main>
+    <h1>Cauldron+</h1>
+    <div class="hatnote">For the vanilla block, see <a href="https://minecraft.wiki/w/Cauldron">Cauldron</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Cauldron+</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:WATER_<wbr>CAULDRON.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>Both</td>
+                </tr>
+                <tr>
+                    <th>Batch size</th>
+                    <td>Up to 16 items</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/cauldron.gif"
+            alt="Dyeing and washing items in a cauldron." loading="lazy">
+        <figcaption>Dyeing and washing items in a cauldron.</figcaption>
+    </figure>
+    <p>
+        Cauldron+ lets a cauldron full of water do more than dye leather armor. Dip blocks into dyed water to recolor
+        them, or into clean water to wash the colour off, up to 16 items at a time.
+    </p>
+
+    <h2>Usage</h2>
+    <ol>
+        <li>Fill a cauldron with water. To dye it, add a dye as you normally would.</li>
+        <li>Hold a supported item and right-click the cauldron.</li>
+        <li>Up to 16 items from the stack are converted and the cauldron drops one water level.</li>
+    </ol>
+
+    <h2>Supported items</h2>
+    <p>The dye column is the colour of the water. Clean water washes the item back to its plain form.</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Item</b></th>
+                    <th><b>Dyed water</b></th>
+                    <th><b>Clean water</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Wool, Carpet</td>
+                    <td># Wool / # Carpet</td>
+                    <td>White Wool / White Carpet</td>
+                </tr>
+                <tr>
+                    <td>Concrete</td>
+                    <td># Concrete</td>
+                    <td>White Concrete</td>
+                </tr>
+                <tr>
+                    <td>Concrete Powder</td>
+                    <td># Concrete Powder (see modes below)</td>
+                    <td>White Concrete Powder</td>
+                </tr>
+                <tr>
+                    <td>Glass, Glass Pane</td>
+                    <td># Stained Glass / # Stained Glass Pane</td>
+                    <td>Glass / Glass Pane</td>
+                </tr>
+                <tr>
+                    <td>Terracotta (Hardened Clay)</td>
+                    <td># Terracotta</td>
+                    <td>Hardened Clay</td>
+                </tr>
+                <tr>
+                    <td>Glazed Terracotta</td>
+                    <td># Glazed Terracotta</td>
+                    <td>White Glazed Terracotta</td>
+                </tr>
+                <tr>
+                    <td>Candles</td>
+                    <td># Candle</td>
+                    <td>Plain Candle</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p><code>#</code> stands for any of the 16 dye colours. Since v1.6.1 the cauldron also handles the newer blocks
+        below.</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Item</b></th>
+                    <th><b>Dyed water</b></th>
+                    <th><b>Clean water</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Wool Slab</td>
+                    <td># Wool Slab</td>
+                    <td>White Wool Slab</td>
+                </tr>
+                <tr>
+                    <td>Wool Stairs</td>
+                    <td># Wool Stairs</td>
+                    <td>White Wool Stairs</td>
+                </tr>
+                <tr>
+                    <td>Concrete Slab</td>
+                    <td># Concrete Slab</td>
+                    <td>White Concrete Slab</td>
+                </tr>
+                <tr>
+                    <td>Concrete Stairs</td>
+                    <td># Concrete Stairs</td>
+                    <td>White Concrete Stairs</td>
+                </tr>
+                <tr>
+                    <td>Cushion</td>
+                    <td># Cushion</td>
+                    <td>White Cushion</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Tipped arrows can be washed in a cauldron to remove their potion effect (v1.6.1).</p>
+    <blockquote>
+        Shulker boxes, banners and bundles are not supported because their contents or patterns are stored in NBT data
+        that scripts cannot safely copy.
+        <cite>Limitation</cite>
+    </blockquote>
+
+    <h2>Modes</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Mode</b></th>
+                    <th><b>Colour matching</b></th>
+                    <th><b>Concrete powder</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Off</td>
+                    <td>&ndash;</td>
+                    <td>&ndash;</td>
+                </tr>
+                <tr>
+                    <td>Dye <small>(color-matching only)</small></td>
+                    <td>Washes in clean water and picks the <em>nearest</em> dye colour for mixed water.</td>
+                    <td>Stays powder, only recoloured.</td>
+                </tr>
+                <tr>
+                    <td>Concrete <small>(hardening only)</small></td>
+                    <td>Only water dyed with exactly one dye counts. Clean water does nothing.</td>
+                    <td>Hardens into solid concrete.</td>
+                </tr>
+                <tr>
+                    <td>Both <small>(default)</small></td>
+                    <td>Nearest-colour matching and washing.</td>
+                    <td>Hardens into solid concrete.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Notes</h2>
+    <ul>
+        <li>If the item is already the colour of the water, nothing is changed except that one water level is used.</li>
+        <li>The water must be actual water, not lava or powder snow.</li>
+        <li>The converted items are added to your inventory, the rest of the stack stays in your hand.</li>
+        <li>Concrete is never turned back into powder.</li>
+    </ul>
+
+    <h2>Settings</h2>
+    <p>See <b>Cauldrons</b> in the <a href="/w/Settings">pack settings</a>.</p>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Handled in <code>playerInteractWithBlock</code>.</li>
+            <li>The water colour is read from the cauldron's fluid colour and matched against the 16 dye colours; the
+                nearest dye wins when <i>Dye</i> mode is on.</li>
+            <li>At most <b>16</b> items are converted per click.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a>
+        </li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Cauldron, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Cauldron">minecraft.wiki</a></li>
+    </ol>
+</main>

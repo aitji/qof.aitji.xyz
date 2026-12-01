@@ -1,0 +1,99 @@
+<main>
+    <h1>Recipe+</h1>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/recipe.gif"
+            alt="Recipe+ in action." loading="lazy">
+        <figcaption>Recipe+ in action.</figcaption>
+    </figure>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/recipe.png"
+            alt="Some of the added recipes." loading="lazy">
+        <figcaption>Some of the added recipes.</figcaption>
+    </figure>
+    <p>
+        Recipe+ is a set of small data-only recipes that make items easier to obtain without changing the feel of
+        vanilla survival. It needs no script and works regardless of the other module settings.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Page</b></th>
+                    <th><b>Covers</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="/w/Recipe/Crafting">Crafting Recipes</a></td>
+                    <td>Double slabs back to blocks, paper, dyes, flower duplication and more, craftable in the
+                        2&times;2 inventory grid.</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Recipe/Smelting">Smelting Recipes</a></td>
+                    <td>Furnace, blast furnace, smoker and campfire recipes.</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Recipe/Stonecutter">Stonecutter Recipes</a></td>
+                    <td>Wood and bamboo cutting, planks to stairs and slabs.</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Recipe/Removed">Removed Recipes</a></td>
+                    <td>Recipes that were added and later removed for balance.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Generating recipes with scripts</h2>
+    <p>
+        Most of the recipe files in the behavior pack are not written by hand. Each recipe folder holds a small
+        <code>.js</code> generator that writes the JSON files for you, so adding one entry to a list creates every
+        variant at once. The pack currently ships about 1,100 recipe files, and roughly 900 of them are stonecutter
+        recipes made this way.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Generator</b></th>
+                    <th><b>Creates</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>shaped/.slab.js</code></td>
+                    <td>Double slabs back to full blocks.</td>
+                </tr>
+                <tr>
+                    <td><code>shapeless/.carpet.js</code>, <code>.colors.js</code>, <code>.flowers.js</code></td>
+                    <td>Carpet, dye mixing and flower duplication recipes.</td>
+                </tr>
+                <tr>
+                    <td><code>stonecutter/wood.js</code>, <code>glass.js</code>, <code>wool.js</code></td>
+                    <td>Wood, glass and wool cutting recipes for every type.</td>
+                </tr>
+                <tr>
+                    <td><code>furnace/melt/*/.base.js</code></td>
+                    <td>Concrete to concrete powder, copper and iron items to nuggets.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>To make more recipes:</p>
+    <ol>
+        <li>Open the generator in the folder you want, and add a row to its list (a colour, a wood type, an ingredient
+            set).</li>
+        <li>Run it with Node from that folder, for example <code>node .colors.js</code>. The files are written into a
+            subfolder next to the script.</li>
+        <li>Load the pack in Minecraft. The generator itself is ignored by the game; only the <code>.json</code> output
+            is read.</li>
+    </ol>
+    <p>
+        Generators that start with a dot are helpers kept out of the way. Generated files can be overwritten each time
+        you run the script, so change the generator rather than the JSON.
+    </p>
+
+    <blockquote>
+        Recipe pages are compiled from the changelogs. If a recipe looks different in game, the in-game recipe is
+        correct. Please report it on GitHub.
+        <cite>Wiki Note</cite>
+    </blockquote>
+</main>

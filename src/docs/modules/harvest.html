@@ -1,0 +1,179 @@
+<main>
+    <h1>Harvest</h1>
+    <div class="hatnote">For vanilla farming, see <a href="https://minecraft.wiki/w/Crops">Crops</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Harvest</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:HARVEST.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>Consumes a seed</td>
+                </tr>
+                <tr>
+                    <th>Tools</th>
+                    <td>Hoe, axe (cocoa)</td>
+                </tr>
+                <tr>
+                    <th>Durability</th>
+                    <td><code>qof:CONSUME_<wbr>DURABILITY</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/harvesting.gif"
+            alt="Harvesting and replanting with a hoe." loading="lazy">
+        <figcaption>Harvesting and replanting with a hoe.</figcaption>
+    </figure>
+    <p>
+        Harvest replants fully grown crops for you. Break a ripe crop with a hoe and it is instantly planted again,
+        so you never have to click each plant twice.
+    </p>
+
+    <h2>Usage</h2>
+    <ol>
+        <li>Hold any <b>hoe</b> (for cocoa beans, hold an <b>axe</b>).</li>
+        <li>Break a <b>fully grown</b> crop.</li>
+        <li>You get the normal drops and the crop is replanted at its first growth stage.</li>
+    </ol>
+
+    <h2>Supported crops</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Crop</b></th>
+                    <th><b>Seed used for replanting</b></th>
+                    <th><b>Notes</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Wheat</td>
+                    <td>Wheat Seeds</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Carrots</td>
+                    <td>Carrot</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Potatoes</td>
+                    <td>Potato</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Beetroots</td>
+                    <td>Beetroot Seeds</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nether Wart</td>
+                    <td>Nether Wart</td>
+                    <td>Ripe at age 3</td>
+                </tr>
+                <tr>
+                    <td>Sweet Berry Bush</td>
+                    <td>Sweet Berries</td>
+                    <td>Replanted at an early growth stage</td>
+                </tr>
+                <tr>
+                    <td>Cocoa Beans</td>
+                    <td>Cocoa Beans</td>
+                    <td>Use an axe. Replanted facing the jungle log.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Seed source</h2>
+    <p>With <b>Consume</b> mode, one seed is used for every replant. QoF takes it from the first source that has one:
+    </p>
+    <ol>
+        <li>Your <b>offhand</b>.</li>
+        <li>The <b>seeds dropped</b> by the crop you just broke.</li>
+        <li>Your <b>inventory</b>.</li>
+    </ol>
+    <p>
+        If you have no seed at all, the crop is simply broken as normal and a small angry-villager particle shows
+        that nothing was replanted. With <b>Free</b> mode, replanting costs nothing.
+    </p>
+    <blockquote>
+        <b>Tip:</b> hold a different seed in your offhand to switch what grows. Harvesting wheat while holding carrots
+        in your offhand plants carrots in its place.
+        <cite>Wiki Note</cite>
+    </blockquote>
+
+    <h2>Protection</h2>
+    <ul>
+        <li>Breaking an <b>unripe crop</b> with a hoe is cancelled so you do not wreck young plants. <b>Sneak</b> to
+            break it anyway.</li>
+        <li><b>Melon and pumpkin stems</b> cannot be broken unless you sneak.</li>
+        <li>Creative players are ignored, so building is not affected.</li>
+    </ul>
+
+    <h2>Settings</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Setting</b></th>
+                    <th><b>Effect</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Auto Harvest: Off</td>
+                    <td>Vanilla behaviour.</td>
+                </tr>
+                <tr>
+                    <td>Auto Harvest: On, free replanting</td>
+                    <td>Replants without using a seed.</td>
+                </tr>
+                <tr>
+                    <td>Auto Harvest: On, consumes a seed per replant <small>(default)</small></td>
+                    <td>Uses one seed per replant.</td>
+                </tr>
+                <tr>
+                    <td>Tool durability</td>
+                    <td>When enabled, each auto-harvest costs 1 tool durability. Shared with Unwaxed Sign.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Listens to <code>playerBreakBlock</code>, a before-event, and replants with <code>system.run</code> once
+                it is safe to edit the world.</li>
+            <li>Seeds are taken from the offhand, then from the dropped <code>Item</code> entity component, then from
+                the inventory.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Crops, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Crops">minecraft.wiki</a></li>
+    </ol>
+</main>

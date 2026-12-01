@@ -1,0 +1,174 @@
+<main>
+    <h1>Mob Loot+</h1>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/mobloot.gif"
+            alt="Mobs dropping the new loot." loading="lazy">
+        <figcaption>Mobs dropping the new loot.</figcaption>
+    </figure>
+    <p>
+        Mob Loot+ gives drops to mobs that normally drop nothing, such as goats, wolves and sniffers, or adds a small
+        extra drop that makes sense for them. It is meant for mobs that drop nothing in vanilla.
+    </p>
+
+    <h2>How it works</h2>
+    <p>
+        Mobs that drop nothing are declared with an empty loot table, and replacing that would mean copying their whole
+        entity file and re-releasing the addon every time Minecraft updates it. QoF instead rolls the drops with a
+        script when the mob dies, following the same ideas as vanilla loot tables.
+    </p>
+    <ul>
+        <li>Drops only happen when the <code>doMobLoot</code> game rule is on.</li>
+        <li>A burning mob drops the cooked version of its meat.</li>
+        <li><b>Looting</b> on the weapon increases the amount, and raises chances for chance-based drops. It is read
+            from the item the killer is holding.</li>
+        <li>Most mobs only drop when they are adults. Exceptions are listed in the table.</li>
+    </ul>
+
+    <h2>Drops</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Mob</b></th>
+                    <th><b>Drops</b></th>
+                    <th><b>Amount</b></th>
+                    <th><b>Condition</b></th>
+                    <th><b>Looting</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="/w/Mob_Loot/Goat">Goat</a></td>
+                    <td>Raw Mutton <small>(Cooked Mutton if burning)</small></td>
+                    <td>1&ndash;2</td>
+                    <td>Adults only</td>
+                    <td>+0&ndash;1 per level, max 5</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Mob_Loot/Piglin_Brute">Piglin Brute</a></td>
+                    <td>Gilded Blackstone <small>(Gold Ingot if burning)</small></td>
+                    <td>0&ndash;1</td>
+                    <td>&ndash;</td>
+                    <td>+0&ndash;1 per level, max 3</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Mob_Loot/Sniffer">Sniffer</a></td>
+                    <td>Moss Block / Moss Carpet</td>
+                    <td>0&ndash;3 each</td>
+                    <td>Moss Block only when killed by a player or their pet</td>
+                    <td>+0&ndash;1 per level, max 5</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Mob_Loot/Silverfish">Silverfish</a></td>
+                    <td>String</td>
+                    <td>1</td>
+                    <td>Killed by a player or pet. 25% chance</td>
+                    <td>Chance rises with looting</td>
+                </tr>
+                <tr>
+                    <td>Vex</td>
+                    <td>Iron Sword</td>
+                    <td>1</td>
+                    <td>25% chance, +5% per looting level. Already worn, with 10&ndash;60% durability left</td>
+                    <td>&ndash;</td>
+                </tr>
+                <tr>
+                    <td>Wolf</td>
+                    <td>Bone</td>
+                    <td>0&ndash;2</td>
+                    <td>Adults only</td>
+                    <td>+0&ndash;1 per level, max 3</td>
+                </tr>
+                <tr>
+                    <td>Armadillo</td>
+                    <td>Spider Eye; Armadillo Scute</td>
+                    <td>0&ndash;2; 1&ndash;2</td>
+                    <td>Adults only. Scute has a 25% chance</td>
+                    <td>Spider Eye max 3, Scute chance rises</td>
+                </tr>
+                <tr>
+                    <td>Ocelot</td>
+                    <td>String</td>
+                    <td>0&ndash;2</td>
+                    <td>Adults only</td>
+                    <td>max 4</td>
+                </tr>
+                <tr>
+                    <td>Axolotl</td>
+                    <td>Tropical Fish</td>
+                    <td>0&ndash;2</td>
+                    <td>Adults only</td>
+                    <td>max 4</td>
+                </tr>
+                <tr>
+                    <td>Allay</td>
+                    <td>Amethyst Shard</td>
+                    <td>1&ndash;2</td>
+                    <td>50% chance</td>
+                    <td>Chance rises, max 4</td>
+                </tr>
+                <tr>
+                    <td>Villager</td>
+                    <td>Emerald; Leather armour piece</td>
+                    <td>0&ndash;2; 1</td>
+                    <td>Adults only. Armour has a 25% chance (+5% per level). Armour is worn out, 0&ndash;40% durability
+                    </td>
+                    <td>Emerald max 4</td>
+                </tr>
+                <tr>
+                    <td>Zombie Villager</td>
+                    <td>Emerald</td>
+                    <td>0&ndash;2</td>
+                    <td>Adults only</td>
+                    <td>max 4</td>
+                </tr>
+                <tr>
+                    <td>Camel</td>
+                    <td>Leather</td>
+                    <td>0&ndash;2</td>
+                    <td>Adults only</td>
+                    <td>max 5</td>
+                </tr>
+                <tr>
+                    <td>Wandering Trader</td>
+                    <td>Emerald; Leather armour piece</td>
+                    <td>0&ndash;4; 1</td>
+                    <td>Armour has a 50% chance (+10% per level), any durability</td>
+                    <td>Emerald max 6</td>
+                </tr>
+                <tr>
+                    <td>Happy Ghast</td>
+                    <td>Ghast Tear</td>
+                    <td>0&ndash;1</td>
+                    <td>&ndash;</td>
+                    <td>max 3</td>
+                </tr>
+                <tr>
+                    <td>Endermite</td>
+                    <td>Popped Chorus Fruit</td>
+                    <td>0&ndash;1</td>
+                    <td>&ndash;</td>
+                    <td>max 3</td>
+                </tr>
+                <tr>
+                    <td>Ender Dragon</td>
+                    <td>Dragon Head; Phantom Membrane</td>
+                    <td>1; 2&ndash;4</td>
+                    <td>The head drops every time</td>
+                    <td>Membrane max 8</td>
+                </tr>
+                <tr>
+                    <td>Warden</td>
+                    <td>Echo Shard</td>
+                    <td>2&ndash;4</td>
+                    <td>&ndash;</td>
+                    <td>max 8</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        Amounts include 0, so a roll can give nothing. <em>Max</em> is the highest total a single drop can reach, with
+        looting.
+    </p>
+</main>

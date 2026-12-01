@@ -1,0 +1,155 @@
+<main>
+    <h1 id="qof-v1-7-0-s-hands-on-update">QoF v1.7.0's "Hands On" Update</h1>
+    <blockquote>A Minecraft Bedrock addon that adds small vanilla-friendly features. Each module is configurable through
+        the in-game pack settings panel.<cite>note</cite></blockquote>
+    <h2 id="pack-info">Pack Info</h2>
+    <p>Full changelog: <a href="https://github.com/aitji/QoF/commits/v1.7.0">v1.7.0</a> or <a
+            href="https://github.com/aitji/QoF/compare/v1.5.0...v1.7.0">compare</a> Releases: <a
+            href="https://github.com/aitji/QoF/releases/tag/v1.7.0">v1.7.0</a> LICENSE: <a
+            href="https://raw.githubusercontent.com/aitji/QoF/refs/heads/sources/LICENSE">QoF Noncommercial License
+            1.0</a><br>Release Date: <time data-ts="1795350765"></time>
+    </p>
+    <p>Base Game Version: <a
+            href="https://feedback.minecraft.net/hc/en-us/articles/49175370527501-Minecraft-Bedrock-Edition-26-52-Hotfix-Changelog">26.52</a><br>Dependency:
+        <a href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">2.10.0</a>
+    </p>
+
+    <h2 id="changelog">Changelog</h2>
+    <ul>
+        <li>Refactored the codebase to improve maintainability and make future development easier.</li>
+        <li>Renamed the <code>Double Door</code> module to <code>Openable</code>, with additional functionality.</li>
+        <li>Added two new modules, <a href="/w/Bone_Meal"><code>Bonemeal+</code></a> and <a href="/w/Farm_Guard"><code>Farm Guard</code></a>.</li>
+        <li>Added support for custom dimensions from both <em>Mojang</em> and <em>other add-ons</em>.</li>
+        <li>Expanded and improved the usage of <code>swing</code> across more interactions.</li>
+    </ul>
+
+    <h3 id="new-bonemeal">(new) Bonemeal+</h3>
+    <p>Allows players to use bonemeal on more blocks, introducing additional ways to grow and interact with plants.</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Block</b></th><th><b>Effect</b></th></tr></thead>
+            <tbody>
+                <tr><td>Cactus</td><td>Grows cactus, with a chance to produce flowers</td></tr>
+                <tr><td>Nether Wart</td><td>Advances nether wart growth</td></tr>
+                <tr><td>Vine</td><td>Grows vines downward (up to 32 blocks)</td></tr>
+                <tr><td>Melon Stem</td><td>Has a chance to spawn a melon</td></tr>
+                <tr><td>Pumpkin Stem</td><td>Has a chance to spawn a pumpkin</td></tr>
+                <tr><td>Chorus Plant</td><td>Promotes chorus plant growth</td></tr>
+                </tbody>
+        </table>
+    </div>
+
+    <h3 id="new-farm-guard">(new) Farm Guard</h3>
+    <p>Protects farmland from being trampled. The protection activates when:</p>
+    <ul>
+        <li>The player is sneaking</li>
+        <li>The player is wearing boots with Feather Falling</li>
+    </ul>
+
+    <h3 id="carried-container">Carried Container</h3>
+    <ul>
+        <li><b>Fixed</b> an issue where double containers could swap halves when placing a carried container.</li>
+    </ul>
+
+    <h3 id="openable">Openable</h3>
+    <ul>
+        <li>Expanded support beyond doors. Now also supports <code>fence gates</code> and <code>trapdoors</code>.</li>
+        <li>Opening an <em>openable</em> while sneaking will no longer trigger neighboring openables.</li>
+        <li><b>New:</b> door knocking. Hit a door to knock on it. Jumping while hitting makes the knock louder!</li>
+        <li><b>New:</b> shop doorbells. Place a bell near a door, and it will ring when a player opens the door.</li>
+        <li>Improved how neighboring doors are detected.</li>
+        <li><b>New config:</b> <code>Auto Close</code> automatically closes doors, fence gates, and trapdoors after a set time when no one is nearby.</li>
+        <li><b>New config:</b> <code>Open Iron Door by Hand</code>.</li>
+    </ul>
+
+    <h3 id="dynamic-light">Dynamic Light</h3>
+    <ul>
+        <li><b>Fixed:</b> dynamic light will no longer interfere with <code>cactus</code>, <code>floating blocks</code>, <code>grass_path</code>, or <code>scaffolding</code>.</li>
+        <li><b>Fixed:</b> interactions that could not be performed near dynamic light sources.</li>
+        <li><b>New config:</b> <code>Light Source Priority</code>, allowing players to choose how light sources are prioritized:
+            <ul>
+                <li>Prefer Brightest <code>(default)</code></li>
+                <li>Prefer Mainhand</li>
+                <li>Prefer Offhand (including fire from entities)</li>
+                <li>Combined (Sum)</li>
+                <li>Combined (Hypotenuse) <code>(previous system)</code></li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3 id="offhand">Offhand</h3>
+    <ul>
+        <li><b>New config:</b> <code>Offhand Block Placement</code>, allowing players to choose which blocks can be placed using the offhand:
+            <ul>
+                <li>Disabled</li>
+                <li>Torches Only <code>(default)</code></li>
+                <li>All Blocks</li>
+            </ul>
+        </li>
+    </ul>
+    <blockquote>
+        <b>The Offhand Situation is Insane.</b> Mojang is already experimenting with native offhand functionality in
+        <a href="https://www.minecraft.net/en-us/article/minecraft-preview-26-70-26">Minecraft Bedrock Preview</a>!
+        QoF's custom offhand feature will be removed in a future update as Bedrock moves toward native offhand support.
+        <cite>aitji</cite>
+    </blockquote>
+
+    <h3 id="harvest">Harvest</h3>
+    <ul>
+        <li><b>Fixed:</b> melon and pumpkin stems will no longer break when harvesting their crops.</li>
+        <li><b>Fixed:</b> harvested items were not consumed correctly.</li>
+    </ul>
+
+    <h3 id="composter">Composter+</h3>
+    <ul>
+        <li>Added a swing animation when using items on composters.</li>
+    </ul>
+
+    <h3 id="recipe">Recipe+</h3>
+    <h4 id="craft">Craft</h4>
+    <ul>
+        <li>Cobblestone and blackstone can now be mixed when crafting recipes that use either material.</li>
+        <li>Added a recipe to craft a dispenser using a dropper and a bow.</li>
+    </ul>
+    <h4 id="stone-cutter">Stone Cutter</h4>
+    <ul>
+        <li>Added a glass cutting recipe that produces <code>3 Glass Panes</code>.</li>
+    </ul>
+
+    <h2 id="pre-release-changelogs-v16x">Pre-release Changelogs (v1.6.x)</h2>
+    <p>All updates from pre-releases are included in the v1.7.0 release. The full v1.6.1 notes are on <a href="/w/Changelog/v1.6.1">their own page</a>.</p>
+    <details>
+        <summary><strong>v1.6.1 <a href="https://github.com/aitji/QoF/releases/tag/v1.6.1">Take me there</a></strong></summary>
+        <h3 id="161-unwaxed-sign">Unwaxed Sign</h3>
+        <ul><li>Added a custom particle effect when removing wax from signs.</li></ul>
+
+        <h3 id="161-composter">Composter+</h3>
+        <ul><li>Added more compostable items (eggs 30%, paper and leather armour 65%, book, slime block and magma block 85%).</li></ul>
+
+        <h3 id="161-cauldron">Cauldron+</h3>
+        <ul>
+            <li>Added support for washing potions off tipped arrows.</li>
+            <li>Added support for wool and concrete slabs and stairs, and cushions.</li>
+            <li>Concrete Powder hardens into Concrete when dyed or cleaned.</li>
+        </ul>
+
+        <h3 id="161-concrete">Hardens Concrete Powder</h3>
+        <ul>
+            <li>Added support for using Potions to harden Concrete Powder into Concrete.</li>
+            <li>Splash Potions can harden multiple Concrete Powder blocks within their area of effect.</li>
+            <li>Lingering Potions can continuously harden Concrete Powder blocks while their area effect cloud remains
+                active. Each successful conversion reduces the cloud's remaining duration.</li>
+        </ul>
+
+        <h3 id="161-mob-loot">Mob Loot+</h3>
+        <ul>
+            <li>Added new drops to various mobs, including fire-dependent drops such as cooked meat.</li>
+            <li>Added drops to mobs that previously had none. See <a href="/w/Mob_Loot">Mob Loot+</a> for the full table.</li>
+        </ul>
+
+        <h3 id="161-recipe">Recipe+</h3>
+        <p>See <a href="/w/Recipe/Crafting">Crafting</a>, <a href="/w/Recipe/Smelting">Smelting</a> and
+            <a href="/w/Recipe/Stonecutter">Stonecutter</a> for the full recipe lists added in this version, including
+            wool cutting, ladders for every wood type, Poplar, new slab recipes and the nugget and concrete smelting recipes.</p>
+    </details>
+</main>

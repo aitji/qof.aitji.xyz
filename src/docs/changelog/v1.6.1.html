@@ -1,0 +1,165 @@
+<main>
+    <h1>QoF v1.6.1 Changelog</h1>
+    <blockquote>A Minecraft Bedrock addon that introduces small, vanilla-friendly features. Each module can be configured
+        through the in-game pack settings panel.<cite>note</cite></blockquote>
+
+    <h2>Pack Info</h2>
+    <div class="table-wrap">
+        <table>
+            
+            <tbody>
+                <tr><td>Full changelog</td><td><a href="https://github.com/aitji/QoF/commits/v1.6.1">v1.6.1</a> or <a href="https://github.com/aitji/QoF/compare/v1.6.0...v1.6.1">compare</a></td></tr>
+                <tr><td>Release</td><td><a href="https://github.com/aitji/QoF/releases/tag/v1.6.1">v1.6.1</a></td></tr>
+                <tr><td>License</td><td><a href="https://raw.githubusercontent.com/aitji/QoF/refs/heads/sources/LICENSE">QoF Noncommercial License 1.0</a></td></tr>
+                <tr><td>Release Date</td><td><time data-ts="1794668287" datetime="2026-11-14T14:58:07Z"></time></td></tr>
+                <tr><td>Base Game Version</td><td><a href="https://feedback.minecraft.net/hc/en-us/articles/49175370527501-Minecraft-Bedrock-Edition-26-52-Hotfix-Changelog">26.52</a></td></tr>
+                <tr><td>Dependency</td><td><a href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">@minecraft/server 2.10.0</a></td></tr>
+                </tbody>
+        </table>
+    </div>
+
+    <p>This version was later rolled into <a href="/w/Changelog/v1.7.0">v1.7.0</a>.</p>
+
+    <h2>Changelog</h2>
+    <h3>Unwaxed Sign</h3>
+    <ul><li><b>Added</b> a custom particle effect when removing wax from signs.</li></ul>
+
+    <h3>Composter+</h3>
+    <ul><li><b>Added</b> more compostable items.</li></ul>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Success chance</b></th><th><b>Items</b></th></tr></thead>
+            <tbody>
+                <tr><td><b>30%</b> <meter min="0" max="1" value="0.3" title="30%"></meter></td><td>Egg, Brown Egg, Blue Egg, Turtle Egg</td></tr>
+                <tr><td><b>65%</b> <meter min="0" max="1" value="0.65" title="65%"></meter></td><td>Paper, Leather Horse Armor, Leather Helmet, Leather Chestplate, Leather Leggings, Leather Boots</td></tr>
+                <tr><td><b>85%</b> <meter min="0" max="1" value="0.85" title="85%"></meter></td><td>Book, Slime Block, Magma Block</td></tr>
+                </tbody>
+        </table>
+    </div>
+
+
+    <h3>Cauldron+</h3>
+    <ul>
+        <li><b>Added</b> support for washing potions off tipped arrows.</li>
+        <li><b>Added</b> support for additional blocks and items introduced alongside the Minecraft update.</li>
+    </ul>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Item</b></th><th><b>Dye</b></th><th><b>Clean</b></th></tr></thead>
+            <tbody>
+                <tr><td>Wool Slab</td><td><code>#</code> Wool Slab</td><td>White Wool Slab</td></tr>
+                <tr><td>Wool Stairs</td><td><code>#</code> Wool Stairs</td><td>White Wool Stairs</td></tr>
+                <tr><td>Concrete Slab</td><td><code>#</code> Concrete Slab</td><td>White Concrete Slab</td></tr>
+                <tr><td>Concrete Stairs</td><td><code>#</code> Concrete Stairs</td><td>White Concrete Stairs</td></tr>
+                <tr><td>Cushion</td><td><code>#</code> Cushion</td><td>White Cushion</td></tr>
+                <tr><td>Candle</td><td><code>#</code> Candle</td><td>Candle</td></tr>
+                </tbody>
+        </table>
+    </div>
+
+    <blockquote>
+        <code>#</code> represents any of the 16 supported dye colors. Concrete Powder hardens into Concrete when dyed or cleaned.
+        <cite>Notes</cite>
+    </blockquote>
+
+    <h3>Hardens Concrete Powder</h3>
+    <ul>
+        <li><b>Added</b> support for using Potions to harden Concrete Powder into Concrete.</li>
+        <li>Splash Potions can harden multiple Concrete Powder blocks within their area of effect.</li>
+        <li>Lingering Potions can continuously harden Concrete Powder blocks while their area effect cloud remains active.
+            Each successful conversion reduces the cloud's remaining duration.</li>
+    </ul>
+
+    <h3>Mob Loot+</h3>
+    <ul>
+        <li><b>Added</b> new drops to various mobs.</li>
+        <li><b>Added</b> support for fire-dependent drops, including cooked meat and alternative items.</li>
+        <li><b>Added</b> additional drops to mobs that previously had no unique drops.</li>
+    </ul>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Mob</b></th><th><b>Additional Drops</b></th></tr></thead>
+            <tbody>
+                <tr><td>Goat</td><td>Mutton</td></tr>
+                <tr><td>Piglin Brute</td><td>Gilded Blackstone</td></tr>
+                <tr><td>Sniffer</td><td>Moss Block, Moss Carpet</td></tr>
+                <tr><td>Vex</td><td>Iron Sword</td></tr>
+                <tr><td>Silverfish</td><td>String</td></tr>
+                <tr><td>Wolf</td><td>Bone</td></tr>
+                <tr><td>Armadillo</td><td>Spider Eye, Armadillo Scute</td></tr>
+                <tr><td>Ocelot</td><td>String</td></tr>
+                <tr><td>Axolotl</td><td>Tropical Fish</td></tr>
+                <tr><td>Allay</td><td>Amethyst Shard</td></tr>
+                <tr><td>Villager</td><td>Emerald, Leather Armor</td></tr>
+                <tr><td>Zombie Villager</td><td>Emerald</td></tr>
+                <tr><td>Camel</td><td>Leather</td></tr>
+                <tr><td>Wandering Trader</td><td>Emerald, Leather Armor</td></tr>
+                <tr><td>Happy Ghast</td><td>Ghast Tear</td></tr>
+                <tr><td>Endermite</td><td>Popped Chorus Fruit</td></tr>
+                <tr><td>Ender Dragon</td><td>Dragon Head, Phantom Membrane</td></tr>
+                <tr><td>Warden</td><td>Echo Shard</td></tr>
+                </tbody>
+        </table>
+    </div>
+
+    <blockquote>
+        Some drops are exclusive to adult mobs. Mobs killed while on fire may drop cooked or alternative items instead.
+        Looting enchantments can increase drop quantities. Some mobs have a chance to drop nothing.
+        See <a href="/w/Mob_Loot">Mob Loot+</a> for the exact numbers.
+        <cite>Notes</cite>
+    </blockquote>
+
+    <h3>Recipe+</h3>
+    <h4>Stone Cutter</h4>
+    <ul><li><code>Glass</code> can now be cut into <code>Glass Panes x3</code>.</li></ul>
+    <h5>Wools</h5>
+    <p><b>Added</b> the following Stonecutter recipes for Wool: Wool Slab <code>x2</code>, Wool Stairs <code>x1</code>, Cushion <code>x1</code>.</p>
+    <h5>Woods</h5>
+    <ul>
+        <li><b>Added</b> Ladder recipes for all wood types.</li>
+        <li><b>Added</b> support for the new Poplar wood type.</li>
+    </ul>
+
+    <h4>Shaped</h4>
+    <ul>
+        <li><code>Blaze Powder x2</code> can now be crafted into a <code>Blaze Rod</code>.</li>
+        <li><code>Wind Charge x4</code> can now be crafted into a <code>Breeze Rod</code>.</li>
+        <li>A <code>Clay Block</code> can now be crafted into <code>Clay x4</code>.</li>
+        <li>A <code>Web</code> can now be crafted into <code>String x4</code>.</li>
+        <li><code>String x9</code> can now be crafted into a <code>Web</code>.</li>
+    </ul>
+    <h5>Slabs</h5>
+    <p><b>Added</b> recipes for converting the following slabs back into their full blocks:</p>
+    <ul>
+        <li><code>Poplar Slab</code> to <code>Poplar Planks</code></li>
+        <li><code>Polished Cinnabar Slab</code> to <code>Polished Cinnabar</code></li>
+        <li><code>Cinnabar Brick Slab</code> to <code>Cinnabar Brick</code></li>
+        <li><code>Polished Sulfur Slab</code> to <code>Polished Sulfur</code></li>
+        <li><code>Sulfur Brick Slab</code> to <code>Sulfur Brick</code></li>
+    </ul>
+
+    <h4>Shapeless</h4>
+    <ul>
+        <li><code>Carpet x3</code> can now be crafted into a <code>Wool</code>.</li>
+        <li><code>Moss Carpet x3</code> can now be crafted into a <code>Moss Block</code>.</li>
+        <li><code>Pale Moss Carpet x3</code> can now be crafted into a <code>Pale Moss Block</code>.</li>
+        <li>A <code>Glowstone</code> can now be crafted into <code>Glowstone Dust x4</code>.</li>
+        <li>A <code>Water Potion</code> and <code>Sugar x3</code> can now be crafted into a <code>Honey Bottle</code>.</li>
+        <li>A <code>Pink Petals</code> and a <code>Bone Meal</code> can now be crafted into <code>Pink Petals x2</code>.</li>
+        <li>A <code>Pink Wild Flowers</code> and a <code>Bone Meal</code> can now be crafted into <code>Pink Wild Flowers x2</code>.</li>
+        <li><code>Fermented Spider Eyes</code> can now be crafted using <code>Crimson Fungus, Red Mushrooms, Shelf Mushrooms, or Warped Fungus</code>.</li>
+    </ul>
+
+    <h4>Smelting</h4>
+    <ul>
+        <li>All <code>Copper variants</code> can now be smelted into <code>Copper Nuggets</code>.</li>
+        <li>All <code>Iron variants</code> can now be smelted into <code>Iron Nuggets</code>.</li>
+        <li><code>Concrete</code> can now be smelted into <code>Concrete Powder</code>.</li>
+    </ul>
+
+    <h2>Credits</h2>
+    <ul>
+        <li><a href="https://github.com/aitji">@aitji</a> scripting &amp; design</li>
+        <li><a href="https://github.com/pickerth-12">@pickerth-12</a> design, json &amp; molang</li>
+    </ul>
+</main>

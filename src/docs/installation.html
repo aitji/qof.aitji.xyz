@@ -19,11 +19,13 @@
         <dd>
             QoF is a Bedrock-only addon. Java Edition is not supported.<sup><a
                     href="https://minecraft.wiki/w/Bedrock_Edition">[1]</a></sup>
+            Version 1.7.0 needs Minecraft Bedrock <b>26.52</b> (engine 1.26.52) or newer.
         </dd>
-        <dt>Beta APIs (Experimental)</dt>
+        <dt>Experiments</dt>
         <dd>
-            Required. Without this toggle enabled, QoF will not function.
-            You'll enable this during the world setup in step 4.
+            <b>Not required</b> since v1.6.0. QoF now uses the stable Script API, so you do not need to enable
+            Beta APIs and QoF no longer blocks achievements. Older versions (v1.5.x and earlier) still
+            need <strong>Beta APIs</strong> under <kbd>Experiments</kbd>.
         </dd>
     </dl>
 
@@ -45,7 +47,8 @@
                 <dd>
                     Tap or double-click it.
                     Minecraft will launch and import the addon automatically.
-                    You should see a double confirmation toast in-game.
+                    The file contains both the behavior pack and the resource pack, and the behavior pack depends on the
+                    resource pack, so install them together.
                 </dd>
             </dl>
         </li>
@@ -53,7 +56,7 @@
             <dl>
                 <dt>Create or edit a world</dt>
                 <dd>
-                    Go to <kbd>Play</kbd> -> <kbd>Create New</kbd>
+                    Go to <kbd>Play</kbd> -&gt; <kbd>Create New</kbd>
                     (or edit an existing world). Under the <kbd>Add-Ons</kbd> tab, find <abbr
                         title="QoF (vX.X.X)">QoF</abbr> and apply it.
                 </dd>
@@ -61,26 +64,26 @@
         </li>
         <li>
             <dl>
-                <dt>Enable Beta APIs</dt>
+                <dt>Configure modules</dt>
                 <dd>
-                    In world settings, open the
-                    <kbd>Experiments</kbd> tab and toggle on <strong>Beta APIs</strong>.
-                    This step is <em>required</em>.
+                    Open the pack's <a href="/w/Settings">settings panel</a> to enable, disable or tweak individual
+                    modules. Changes need <code>/reload</code> or a relog.
                 </dd>
             </dl>
         </li>
         <li>
             <dl>
-                <dt>Configure modules</dt>
-                <dd>
-                    Once inside the world, open
-                    <abbr title="World Settings -> Add-Ons -> QoF -> Gear Icon">pack settings</abbr>
-                    to enable, disable, or tweak individual QoF modules to your liking.
-                </dd>
+                <dt>Check it works</dt>
+                <dd>Run <code>/qof:info</code> in chat. It shows the QoF version and which modules are enabled.</dd>
             </dl>
         </li>
-
     </ol>
+
+    <h2>Permissions</h2>
+    <p>
+        On multiplayer worlds, players with the <em>Visitor</em> or <em>Custom</em> permission level cannot use QoF
+        features. Members and operators can.
+    </p>
 
     <p>
         Got stuck? Try <a href="/w/Troubleshooting">Troubleshooting</a>, or open an issue on

@@ -165,7 +165,8 @@ const processFile = async (src, out) => {
     if (src.endsWith('.json')) await minifyJSONFile(out)
 }
 
-const isTemplate = rel => rel === TEMPLATE
+const NOT_FOUND = '404.html'
+const isTemplate = rel => rel === TEMPLATE || rel === NOT_FOUND
 const srcToOut = src => path.join(OUT, path.relative(SRC, src).replace(/\\/g, '/'))
 const walk = async dir => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -366,6 +367,12 @@ const genSSG = async () => {
 
         pages.push({ slug: routes.slug, file, hasDoc, indexable: hasDoc, lastmod: hasDoc ? lastmodOf(content) : '' })
     }
+
+    let nf = fs.readFileSync(path.join(SRC, NOT_FOUND), 'utf8')
+    nf = replaceTag(nf, /<!--ssg:count-->/, String(count), 'count')
+    nf = replaceTag(nf, /<!--ssg:nav-->/, renderNav(config.routes, null, new Set()), 'nav')
+    fs.writeFileSync(path.join(OUT, NOT_FOUND), nf)
+    await minifyHTMLFile(path.join(OUT, NOT_FOUND))
 
     fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXML(pages))
     validateSSG(pages, route)

@@ -1,0 +1,160 @@
+<main>
+    <h1>Wet Concrete Powder</h1>
+    <div class="hatnote">For the vanilla block, see <a href="https://minecraft.wiki/w/Concrete_Powder">Concrete
+            Powder</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Wet Concrete Powder</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td>Harden Powder<br><code>qof:WATER_<wbr>CONCRETE.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>Normal</td>
+                </tr>
+                <tr>
+                    <th>Speeds</th>
+                    <td>Slow, Normal, Fast</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img
+            src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/powder-result.gif"
+            alt="Concrete powder hardening in water." loading="lazy">
+        <figcaption>Concrete powder hardening in water.</figcaption>
+    </figure>
+    <p>
+        In vanilla, concrete powder only hardens when it is placed as a block next to water. Wet Concrete Powder lets
+        you harden it in several extra ways: drop it into water as an item, splash it with a potion, or use a water
+        bottle
+        on it.
+    </p>
+
+    <h2>Items in water</h2>
+    <p>
+        When a stack of concrete powder is dropped into water, a timer starts. When it finishes, the whole stack turns
+        into
+        the matching concrete and keeps its movement, so it simply keeps floating where it was. The delay depends on the
+        stack size:
+    </p>
+    <p><code>delay = BASE + floor(&radic;(amount &minus; 1) &times; MULTIPLIER)</code> ticks (20 ticks = 1 second)</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Amount</b></th>
+                    <th><b>Slow</b></th>
+                    <th><b>Normal (default)</b></th>
+                    <th><b>Fast</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>6.00s</td>
+                    <td>3.00s</td>
+                    <td>1.00s</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>7.00s</td>
+                    <td>3.50s</td>
+                    <td>1.25s</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>8.60s</td>
+                    <td>4.30s</td>
+                    <td>1.65s</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>9.85s</td>
+                    <td>4.90s</td>
+                    <td>1.95s</td>
+                </tr>
+                <tr>
+                    <td>32</td>
+                    <td>11.55s</td>
+                    <td>5.75s</td>
+                    <td>2.35s</td>
+                </tr>
+                <tr>
+                    <td>64</td>
+                    <td>13.90s</td>
+                    <td>6.95s</td>
+                    <td>2.95s</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>Base and multiplier per mode: Slow 120 / 20, Normal 60 / 10, Fast 20 / 5.</p>
+    <ul>
+        <li>The timer begins the moment the item first touches water.</li>
+        <li>This does not work in the Nether.</li>
+        <li>A puff of steam and a soft chime play when the stack hardens.</li>
+    </ul>
+
+    <h2>Potions</h2>
+    <dl>
+        <dt>Splash potion</dt>
+        <dd>Hardens every concrete powder block in a 3&times;3 area around the impact point, from two blocks above to
+            one block below.</dd>
+        <dt>Lingering potion</dt>
+        <dd>Does the same on impact and keeps hardening blocks while the cloud lasts. Each block hardened shortens the
+            cloud by 2 seconds, so it fades faster on big builds.</dd>
+        <dt>Potion bottle</dt>
+        <dd>Right-click a placed concrete powder block while holding a potion bottle (for example a Water Bottle). The
+            block hardens and you get an empty Glass Bottle back. In Creative the bottle is not used up.</dd>
+    </dl>
+
+
+    <h2>Settings</h2>
+    <p>
+        The <b>Harden Powder</b> dropdown in the <a href="/w/Settings">pack settings</a> offers <i>Off</i>, <i>Slow</i>,
+        <i>Normal</i> (default) and <i>Fast</i>. It controls both the drop-in-water timer and the potion features.
+        Concrete powder in a cauldron is handled by <a href="/w/Cauldron">Cauldron+</a>.
+    </p>
+
+    <blockquote>
+        Do not stack hundreds of powder in one spot. The addon processes wet stacks in batches, so very large numbers of
+        stacks harden a little later.
+        <cite>Wiki Note</cite>
+    </blockquote>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Dropped powder is tracked from <code>entitySpawn</code> and <code>entityRemove</code>; the countdown
+                runs in <code>powder_pending</code> on the tick loop.</li>
+            <li>Splash and lingering potions are read from <code>projectileHitBlock</code> and
+                <code>projectileHitEntity</code>.</li>
+            <li>Hardening converts the stack to the matching concrete and keeps its position and movement.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Concrete Powder, Minecraft
+            Wiki. <a href="https://minecraft.wiki/w/Concrete_Powder">minecraft.wiki</a></li>
+    </ol>
+</main>

@@ -1,0 +1,92 @@
+<main>
+    <h1>Architecture</h1>
+    <p>
+        This page explains how QoF is wired together, and how this wiki is built. It is meant for developers and curious
+        players; you do not need any of it to use the addon.
+    </p>
+
+    <h2>The addon</h2>
+    <h3>One gatekeeper</h3>
+    <p>
+        Every module is registered through a single helper, <code>on(signal, [[enabled, handler]])</code>. At startup it keeps
+        only the handlers whose module is switched on, and subscribes to the event only if at least one handler is left.
+        A module that is turned off therefore adds <b>no event listeners at all</b>, instead of being checked on every event.<sup id="cite-1" class="reference"><a href="#ref-1">[1]</a></sup>
+    </p>
+
+    <h3>One tick loop</h3>
+    <p>
+        All timed work shares one <code>system.runInterval</code><sup id="cite-2" class="reference"><a href="#ref-2">[2]</a></sup>, whose delay is the <i>Update speed</i> setting
+        (<a href="/w/Settings">default 1 tick</a>). On each pass it runs the global tasks first (light, powder, hopper and
+        auto-close timers), then walks the cached player list and runs the per-player tasks (light, Farm Guard,
+        carried containers, offhand). Cached permission levels are refreshed once every 1200 ticks (one minute).
+    </p>
+
+    <h3>Events</h3>
+    <p>
+        <i>Before</i> events run in a read-only context, so modules that change the world from them defer the change with
+        <code>system.run</code>.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Event</b></th><th><b>Kind</b></th><th><b>Used by</b></th></tr></thead>
+            <tbody>
+                <tr><td><code>entityDie</code></td><td>after</td><td>Carrying Container (drop on death), Mob Loot+</td></tr>
+                <tr><td><code>entityRemove</code></td><td>after</td><td>Dynamic Light, Wet Concrete Powder</td></tr>
+                <tr><td><code>entitySpawn</code></td><td>after</td><td>Wet Concrete Powder</td></tr>
+                <tr><td><code>playerPlaceBlock</code></td><td>after</td><td>Dynamic Light, Carrying Container, Composter+</td></tr>
+                <tr><td><code>playerBreakBlock</code></td><td>before</td><td>Dynamic Light, Harvest</td></tr>
+                <tr><td><code>playerInteractWithBlock</code></td><td>before</td><td>Anvil Repairing, Composter+, Carrying Container, Offhand, Double Door, Unwaxed Sign, Cauldron+, Wet Concrete Powder, Bone Meal+</td></tr>
+                <tr><td><code>playerInteractWithEntity</code></td><td>before</td><td>Offhand</td></tr>
+                <tr><td><code>entityHitBlock</code></td><td>after</td><td>Double Door (knocking)</td></tr>
+                <tr><td><code>pistonActivate</code></td><td>after</td><td>Composter+</td></tr>
+                <tr><td><code>projectileHitBlock</code> / <code>projectileHitEntity</code></td><td>after</td><td>Wet Concrete Powder (potions)</td></tr>
+                </tbody>
+        </table>
+    </div>
+
+
+    <h3>Throttling</h3>
+    <p>
+        Interaction handlers share a small throttle helper: each module keeps a map of player id to the tick it may act
+        again, and the default gap is <b>4 ticks</b>. Maps are cleaned when a player leaves.
+    </p>
+
+    <h3>Persistence</h3>
+    <p>
+        Anything that must survive a restart (tracked composters, carried containers) is stored with
+        <code>setDynamicProperty</code>. Everything else, such as light blocks and timers, lives only in memory.
+    </p>
+
+    <h3>Release pipeline</h3>
+    <p>
+        The <code>sources</code> branch of the repository holds the release scripts (<samp>debug</samp>, <samp>manifest</samp>
+        and <samp>minify</samp>) and three GitHub Actions workflows (<samp>release</samp>, <samp>curseforge</samp> and
+        <samp>patchnote</samp>). Scripts and JSON are minified automatically for releases.<sup id="cite-3" class="reference"><a href="#ref-3">[3]</a></sup>
+    </p>
+
+    <h2>This wiki</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Part</b></th><th><b>What it does</b></th></tr></thead>
+            <tbody>
+                <tr><td>Static prerender</td><td><code>build.js</code> renders every route to its own HTML file, so each page has a real URL, title and description.</td></tr>
+                <tr><td>Client router</td><td>After the first load, the router fetches only the article fragment and swaps it in, with no full reload.</td></tr>
+                <tr><td>Route table</td><td><code>routes.json</code> is the single source for the navigation tree, the search index and the sitemap, and has its own JSON schema.</td></tr>
+                <tr><td>Search</td><td>Fuzzy title search runs in the browser with <a href="https://www.fusejs.io/">Fuse.js</a>.</td></tr>
+                <tr><td>Glossary</td><td>Terms such as <abbr title="Named Binary Tag">NBT</abbr> and <abbr title="JavaScript Object Notation">JSON</abbr> are marked up automatically from a glossary and show a definition card.</td></tr>
+                <tr><td>Local times</td><td>Release dates are stored as Unix timestamps in a <code>&lt;time data-ts&gt;</code> element and shown in your own time zone.</td></tr>
+                </tbody>
+        </table>
+    </div>
+
+    <p>
+        The wiki is a static site. It is served with clean URLs, so <code>/w/Composter</code> maps to the prerendered
+        <code>Composter.html</code>.
+    </p>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a> <code>@minecraft/server</code> module reference, Microsoft Learn. <a href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a></li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a> <code>@minecraft/server</code> 2.10.0 on npm. <a href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> QoF source code on GitHub, <code>sources</code> branch. <a href="https://github.com/aitji/QoF">github.com</a></li>
+    </ol>
+</main>

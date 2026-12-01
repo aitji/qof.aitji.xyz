@@ -92,6 +92,7 @@
             this.currentSlug = this._normalize(document.body.dataset.route || location.pathname)
             progress.init()
             if (window.QoFTime) QoFTime.apply(this.contentEl)
+            if (window.QoFWiki) QoFWiki.apply(this.contentEl)
         },
 
         // route helpers
@@ -265,6 +266,7 @@
         _render(html, hash = '') {
             this.contentEl.innerHTML = html
             if (window.QoFTime) QoFTime.apply(this.contentEl)
+            if (window.QoFWiki) QoFWiki.apply(this.contentEl)
 
             const target = hash && document.getElementById(decodeURIComponent(hash))
             if (target) target.scrollIntoView()
@@ -339,6 +341,11 @@
         })
 
         overlay?.addEventListener('click', closeMobileSidebar)
+        document.getElementById('sidebar-close')?.addEventListener('click', closeMobileSidebar)
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileSidebar() })
+        document.getElementById('sidebar-nav')?.addEventListener('click', (e) => {
+            if (e.target.closest('.nav-link') && matchMedia('(max-width: 768px)').matches) closeMobileSidebar()
+        })
     }
 
     // search
@@ -539,6 +546,10 @@
     }
 
     // theme toggle
+    const SVG = (d) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
+    const ICON_SUN = SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
+    const ICON_MOON = SVG('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')
+
     function initThemeToggle() {
         const btn = document.getElementById('theme-toggle')
         if (!btn || !window.getEffectiveTheme || !window.setThemePreference) return
@@ -546,7 +557,7 @@
         function syncIcon() {
             const isDark = window.getEffectiveTheme() === 'dark'
             const icon = btn.querySelector('.theme-icon')
-            if (icon) icon.textContent = isDark ? '☀' : '☾'
+            if (icon) icon.innerHTML = isDark ? ICON_SUN : ICON_MOON
             btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode')
             btn.title = btn.getAttribute('aria-label')
         }
@@ -561,12 +572,23 @@
         syncIcon()
     }
 
+    // back to top
+    function initToTop() {
+        const btn = document.getElementById('to-top')
+        if (!btn) return
+        const sync = () => btn.classList.toggle('visible', window.scrollY > 300)
+        window.addEventListener('scroll', sync, { passive: true })
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+        sync()
+    }
+
     // boot
     document.addEventListener('DOMContentLoaded', () => {
         initThemeToggle()
         initMobileSidebar()
         initSearch()
         initCollapse()
+        initToTop()
     })
 
     window.router = router

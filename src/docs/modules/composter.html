@@ -1,0 +1,172 @@
+<main>
+    <h1>Composter+</h1>
+    <div class="hatnote">For the vanilla block, see <a href="https://minecraft.wiki/w/Composter">Composter</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Composter+</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:COMPOSTER.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>On &amp; hopper feeding</td>
+                </tr>
+                <tr>
+                    <th>Hopper check</th>
+                    <td>Every 8 ticks</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img
+            src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/composter-stew.gif"
+            alt="Stews leave a bowl behind." loading="lazy">
+        <figcaption>Stews leave a bowl behind.</figcaption>
+    </figure>
+    <p>
+        Composter+ lets the vanilla Composter accept many more items, such as rotten flesh, spider eyes, wool,
+        cooked meat and eggs, and lets a hopper feed it automatically. Vanilla compostable items keep their
+        normal behaviour.
+    </p>
+
+    <h2>Usage</h2>
+    <ul>
+        <li>Right-click a composter with any item from the list below. Each item has a chance to add one layer.</li>
+        <li>A successful add plays the usual fill sound and a green sparkle. A failed one makes a quieter sound and the
+            item is still used.</li>
+        <li><b>Sneak</b> while clicking to skip QoF and use the vanilla behaviour.</li>
+        <li>Stews and soups (mushroom stew, rabbit stew, beetroot soup, suspicious stew) leave an empty <b>Bowl</b>
+            behind.</li>
+        <li>QoF items cannot be added once the composter has reached layer 7, same as vanilla.</li>
+    </ul>
+
+    <h2>Compostable items</h2>
+    <p>The percentage is the chance that one item raises the composter by one layer.</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Chance</b></th>
+                    <th><b>Items</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>100%</b> <meter min="0" max="1" value="1.0" title="100% chance"></meter></td>
+                    <td>Enchanted Golden Apple, Rabbit Stew, Nether Star</td>
+                </tr>
+                <tr>
+                    <td><b>85%</b> <meter min="0" max="1" value="0.85" title="85% chance"></meter></td>
+                    <td>Book, Fermented Spider Eye, Dried Ghast, Blaze Rod, Slime Block, Magma Block, Wool (all 16
+                        colours), Popped Chorus Fruit, Mushroom Stew, Suspicious Stew, Beetroot Soup, Golden Apple</td>
+                </tr>
+                <tr>
+                    <td><b>65%</b> <meter min="0" max="1" value="0.65" title="65% chance"></meter></td>
+                    <td>Poisonous Potato, Chorus Fruit, Resin Clump, Jack o'Lantern, Paper, Rotten Flesh, Cobweb,
+                        Gunpowder, Magma Cream, Slime Ball, Spider Eye, Leather, Phantom Membrane, Leather Horse Armor,
+                        Leather Armor (helmet, chestplate, leggings, boots), Cooked Chicken, Porkchop, Beef, Mutton,
+                        Rabbit, Cod, Salmon, Golden Carrot, Golden Dandelion, Glistering Melon Slice</td>
+                </tr>
+                <tr>
+                    <td><b>50%</b> <meter min="0" max="1" value="0.5" title="50% chance"></meter></td>
+                    <td>Bamboo, Dead Bush, Honeycomb, Sugar, String, Blaze Powder, Ghast Tear, Raw Chicken, Porkchop,
+                        Beef, Mutton, Rabbit, Feather, Ink Sac, Glow Ink Sac, Rabbit Hide, Rabbit Foot, Frog Spawn, Cod,
+                        Salmon, Tropical Fish, Pufferfish</td>
+                </tr>
+                <tr>
+                    <td><b>30%</b> <meter min="0" max="1" value="0.3" title="30% chance"></meter></td>
+                    <td>Podzol, Mycelium, Rooted Dirt, Egg, Brown Egg, Blue Egg, Turtle Egg</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <h2>Hopper feeding</h2>
+    <p>
+        With <b>On &amp; hopper feeding</b> selected, a hopper placed <b>directly above</b> a composter and pointing
+        down
+        feeds the composter with items from the list above. The hopper must not be powered by redstone. If the hopper
+        also holds a vanilla compostable item, the vanilla behaviour is used for it. Soups leave their bowl behind in
+        the hopper.
+    </p>
+    <ul>
+        <li>A hopper is checked every 8 ticks.</li>
+        <li>QoF learns about a composter when you place it or first click it, and remembers its position in the world
+            data.</li>
+        <li>Composters that are moved by a piston are tracked again at their new position.</li>
+    </ul>
+    <blockquote>
+        Hopper feeding can affect performance on worlds with many composters. If you notice lag, switch the mode to
+        <i>On</i> to keep the extra items but turn off the hopper automation.
+        <cite>Setting description</cite>
+    </blockquote>
+
+    <h2 id="showcase">Showcase</h2>
+    <div class="gallery">
+        <figure class=""><img
+                src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/composter-work_hopper.gif"
+                alt="A hopper feeding a composter." loading="lazy">
+            <figcaption>A hopper feeding a composter.</figcaption>
+        </figure>
+    </div>
+
+    <h2>Settings</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Option</b></th>
+                    <th><b>Effect</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Off</td>
+                    <td>Vanilla composter only.</td>
+                </tr>
+                <tr>
+                    <td>On</td>
+                    <td>Extra items by hand.</td>
+                </tr>
+                <tr>
+                    <td>On &amp; hopper feeding <small>(default)</small></td>
+                    <td>Extra items by hand and from hoppers.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Vanilla items are detected with the <code>Compostable</code> item component and left to the game.</li>
+            <li>Composters you place or use are remembered with <code>setDynamicProperty</code>, and moved by
+                <code>pistonActivate</code>.</li>
+            <li>Hopper checks run on the tick loop every <b>8</b> ticks.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Composter, Minecraft Wiki.
+            <a href="https://minecraft.wiki/w/Composter">minecraft.wiki</a></li>
+    </ol>
+</main>

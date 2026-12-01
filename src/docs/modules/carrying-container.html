@@ -1,0 +1,151 @@
+<main>
+    <h1>Carrying Container</h1>
+    <div class="hatnote">For the vanilla blocks, see <a href="https://minecraft.wiki/w/Chest">Chest</a> and <a
+            href="https://minecraft.wiki/w/Barrel">Barrel</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Carrying Container</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:CARRIED_<wbr>CHEST.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>On, can jump</td>
+                </tr>
+                <tr>
+                    <th>Control</th>
+                    <td>Sneak + use with an empty hand</td>
+                </tr>
+                <tr>
+                    <th>Effect while carried</th>
+                    <td>Slowness</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <figure class="thumb"><img src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/chest-flow.gif"
+            alt="Picking up and placing a chest with its contents." loading="lazy">
+        <figcaption>Picking up and placing a chest with its contents.</figcaption>
+    </figure>
+    <p>
+        Carrying Container lets you pick up a chest, barrel or any other container <b>together with its contents</b>,
+        carry it in your hotbar, and place it somewhere else.
+    </p>
+
+    <h2>Usage</h2>
+    <ol>
+        <li>Empty your main hand and make sure the hotbar slot you have selected is empty.</li>
+        <li><b>Sneak</b> and right-click a container.</li>
+        <li>The container is replaced by a locked <em>Carried Container</em> item in that slot. Its description lists up
+            to 5 item types inside.</li>
+        <li>Place the item like any block. All contents return to the container.</li>
+    </ol>
+
+    <h2>While carrying</h2>
+    <ul>
+        <li>You are slowed down, like carrying something heavy.</li>
+        <li>The carried slot is locked. Keep it empty of other items. QoF warns you in chat if something is in the way.
+        </li>
+        <li>Depending on the <a href="/w/Settings">setting</a>, you can or cannot jump. You can always swim.</li>
+        <li>You can still jump in water, lava, on scaffolding and on ladders so you do not get stuck.</li>
+        <li>You can only carry one container at a time.</li>
+    </ul>
+
+    <h2>Supported containers</h2>
+    <p>
+        Any block that has an inventory can be picked up, for example chests, trapped chests and barrels.
+        Double chests are supported too, and each half is carried and restored separately.
+    </p>
+    <h3>Not supported</h3>
+    <ul>
+        <li>Lit furnaces, blast furnaces and smokers (any <code>lit_*</code> block), because they are actively smelting.
+        </li>
+        <li>Jukeboxes.</li>
+    </ul>
+
+    <h2>If you die</h2>
+    <p>
+        If you die while carrying a container and <code>keepInventory</code> is off, the container is dropped together
+        with
+        its contents where you died. The carried item turns back into a normal container item.
+    </p>
+
+    <h2>How it is stored</h2>
+    <p>
+        While you carry it, the items are held in a hidden entity called <code>qof:chest</code> that has 54 slots,
+        is named after you and never despawns. It is removed once you place the container.
+        Do not kill these entities with <code>/kill</code> while someone is carrying a container.
+    </p>
+
+    <h2 id="showcase">Showcase</h2>
+    <div class="gallery">
+        <figure class=""><img
+                src="https://cdn.jsdelivr.net/gh/aitji/QoF@sources/.github/img/showcase/chest-slownessdouble.gif"
+                alt="Carrying a double chest slows you down." loading="lazy">
+            <figcaption>Carrying a double chest slows you down.</figcaption>
+        </figure>
+    </div>
+
+    <h2>Settings</h2>
+    <p>See <b>Carry Containers</b> in the <a href="/w/Settings">pack settings</a>.</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Option</b></th>
+                    <th><b>Effect</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Off</td>
+                    <td>Cannot pick up containers.</td>
+                </tr>
+                <tr>
+                    <td>On, can jump <small>(default)</small></td>
+                    <td>Pick up and carry, jumping is allowed.</td>
+                </tr>
+                <tr>
+                    <td>On, can't jump</td>
+                    <td>Pick up and carry, jumping is disabled while carrying (still swim).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Items are moved into a hidden 54-slot entity, <code>qof:chest</code>, and restored on placement.</li>
+            <li>Slowness (amplifier 2, refreshed every 10 ticks) is applied from the per-player tick,
+                <code>chest_player</code>.
+            </li>
+            <li>Death drops are handled on <code>entityDie</code> when <code>keepInventory</code> is off.</li>
+            <li>Positions and ownership are stored with <code>setDynamicProperty</code>.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a>
+        </li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Chest, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Chest">minecraft.wiki</a></li>
+    </ol>
+</main>

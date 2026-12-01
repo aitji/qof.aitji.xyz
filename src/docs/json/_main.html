@@ -1,23 +1,41 @@
 <main>
     <h1>JSON</h1>
-
-    <blockquote>
-        This page is <strong>incomplete</strong>.
-        <cite>Developer Note (@pickerth-12)</cite>
-    </blockquote>
-
     <p>
-        "JSON is a lightweight data-interchange format"<sup><a href="https://www.json.org/json-en.html">[1]</a></sup>,
-        used in Minecraft as a storage file.
+        JSON is a lightweight data-interchange format<sup><a href="https://www.json.org/json-en.html">[1]</a></sup>,
+        used by Minecraft as the storage format for add-on data.
     </p>
-    <p> <!-- sig -->
-        In QoF add-on, it has featured in adding mob loots, 
-        recipes, add-on configurations, and so on.
+    <p>
+        Most of QoF is written in script, but a few features are pure data and need no script at all. They were made
+        by @pickerth-12 and are listed below.
     </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Feature</b></th>
+                    <th><b>Description</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="/w/Bat_Trader">Bat Trader</a></td>
+                    <td>Trade Glow Berries with bats.</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Mob_Loot">Mob Loot+</a></td>
+                    <td>Drops for mobs that normally drop nothing. (Rolled by script, defined as data tables.)</td>
+                </tr>
+                <tr>
+                    <td><a href="/w/Recipe">Recipe+</a></td>
+                    <td>New and rebalanced crafting, smelting and stonecutter recipes.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
     <h2>Molang</h2>
     <p>
-        Molang is an in-game function based on C programming language. 
-        If JSON is a document storage, Molang is an add-on for operating and logical calculation.
+        Molang is Minecraft's expression language. If JSON stores the data, Molang is used inside it for
+        small calculations and conditions, for example in entity components, animations and particles.
     </p>
 </main>

@@ -1,44 +1,99 @@
 <main>
     <h1>Troubleshooting</h1>
     <p>
-        A list of known issues and how to resolve them. If your problem isn't listed here,
-        open an issue on <a href="https://github.com/aitji/QoF">GitHub</a> or reach out to
-        <a href="https://github.com/aitji">@aitji</a> directly.
+        Known issues and how to fix them, grouped by where the problem shows up.
+        If yours isn't listed, open an issue on <a href="https://github.com/aitji/QoF/issues">GitHub</a> and include the
+        output of <code>/qof:info</code>.
     </p>
 
-    <h2>In-Game</h2>
-    <dl>
-        <dt>QoF doesn't seem to be doing anything in-game</dt>
-        <dd>
-            Make sure the Beta APIs is enabled under
-            <kbd>Experiments</kbd> in your world settings.
-            This is the most common cause — QoF will warn you in-game and won't work without it.
-            See <a href="/w/Installation">Installation -> Step 4</a> for guidance.
-        </dd>
-    </dl>
+    <div class="msgbox">
+        <b>Try these first</b>
+        <ol>
+            <li>Apply <b>both</b> the behavior pack and the resource pack to the world.</li>
+            <li>Open the pack <a href="/w/Settings">settings</a> and check the module is not set to <i>Off</i>.</li>
+            <li>Run <code>/reload</code> or rejoin the world. Settings only apply after that.</li>
+        </ol>
+    </div>
 
     <h2>Installation</h2>
-    <dl>
-        <dt>The <code>.mcaddon</code> file didn't open Minecraft</dt>
-        <dd>
-            Try opening Minecraft first, then tap the file from your file manager or downloads.
-            On <strong>Android</strong> you may need to set Minecraft as the default app for
-            <code>.mcaddon</code> files.
-        </dd>
+    <h3>The <code>.mcaddon</code> file didn't open Minecraft</h3>
+    <p>
+        Open Minecraft first, then tap the file from your file manager or downloads.
+        On <b>Android</b> you may need to set Minecraft as the default app for <code>.mcaddon</code> files.
+    </p>
 
-        <dt>I updated QoF but my world still uses the old version</dt>
-        <dd>
-            Re-import the new <code>.mcaddon</code> file, then go back into your world's
-            <kbd>Add-Ons</kbd> settings, remove the old version, and apply the new one.
-            Existing worlds do not update automatically.
-        </dd>
-    </dl>
+    <h3>I updated QoF but my world still uses the old version</h3>
+    <p>
+        Existing worlds do not update by themselves. Re-import the new <code>.mcaddon</code>, open the world's
+        <kbd>Add-Ons</kbd> settings, remove the old version and apply the new one.
+    </p>
+
+    <h3>Minecraft shows a &ldquo;missing geometry&rdquo; warning</h3>
+    <p>The behavior pack was installed without the QoF resource pack. Apply both packs.</p>
+
+    <h2>General</h2>
+    <h3>QoF doesn't seem to be doing anything</h3>
+    <p>
+        Check that the pack is applied to the world, then make sure the module is not set to <i>Off</i> in its
+        <a href="/w/Settings">settings</a>. On v1.5.x and older, <kbd>Beta APIs</kbd> must also be enabled under
+        <kbd>Experiments</kbd>.
+    </p>
+
+    <h3>A feature does not work for one player</h3>
+    <p>QoF ignores players with the Visitor or Custom permission level. Raise their permission to Member.</p>
+
+    <h2>Modules</h2>
+    <h3>Dynamic Light</h3>
+    <p>
+        <b>Nothing lights up.</b> Check the <a href="/w/Dynamic_Light">Dynamic Light</a> setting is not <i>Off</i>.
+        Torches, lanterns and campfires do not emit light underwater, while Sea Pickles only do.
+    </p>
+
+    <h3>Offhand</h3>
+    <p>
+        <b>I can't swap an item.</b> Items with a custom name, lore, enchantments or a lock mode, and some special items
+        (shulker boxes, potions and more), are refused, and a mob particle appears. Try a faster double-tap, see the
+        <a href="/w/Offhand">time window</a> for your platform.
+    </p>
+
+    <h3>Harvest</h3>
+    <p>
+        <b>Crops don't break with a hoe.</b> With <a href="/w/Harvest">Harvest</a> on, unripe crops are protected.
+        Wait for them to grow or <b>sneak</b> to break them. Melon and pumpkin stems also need sneaking.
+    </p>
+    <p>
+        <b>A crop was not replanted.</b> In <i>consumes a seed</i> mode you need a seed in your offhand, inventory or
+        in the crop's drops. Try <i>free replanting</i>.
+    </p>
+
+    <h3>Carrying Container</h3>
+    <p>
+        <b>I can't pick one up.</b> Sneak with an <b>empty hand</b> and an empty selected slot, and do not already carry
+        another container. Lit furnaces and jukeboxes cannot be carried.
+    </p>
+    <p>
+        <b>&ldquo;hotbar Slot #N need to be empty&rdquo;.</b> The slot where the carried container sits must be empty.
+        Move the item from that slot somewhere else.
+    </p>
+
+    <h3>Double Door</h3>
+    <p>
+        <b>Doors open one at a time.</b> You are sneaking, or the doors face different ways or have the same hinge side.
+        Iron doors are only linked in <i>open iron doors by hand</i> mode.
+    </p>
+
+    <h3>Composter</h3>
+    <p>
+        <b>Hoppers don't feed it.</b> Set <b>Composter</b> to <i>On &amp; hopper feeding</i>. The hopper must be
+        directly
+        above the composter, point down and not be powered. QoF starts tracking a composter when it is placed or
+        clicked, so click an older composter once.
+    </p>
 
     <hr>
 
     <p>
-        Still stuck? Open an issue on
-        <a href="https://github.com/aitji/QoF">GitHub</a> or contact
+        Still stuck? Open an issue on <a href="https://github.com/aitji/QoF/issues">GitHub</a> or contact
         <a href="https://github.com/aitji">@aitji</a>.
     </p>
 </main>

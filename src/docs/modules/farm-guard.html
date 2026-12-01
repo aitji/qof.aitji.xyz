@@ -1,0 +1,107 @@
+<main>
+    <h1>Farm Guard</h1>
+    <div class="hatnote">For the vanilla mechanic, see <a href="https://minecraft.wiki/w/Farmland">Farmland</a>.</div>
+    <aside class="infobox">
+        <div class="infobox-title">Farm Guard</div>
+        <div class="infobox-sub">QoF module</div>
+        <table>
+            <tbody>
+                <tr>
+                    <th>Type</th>
+                    <td>Module</td>
+                </tr>
+                <tr>
+                    <th>Setting</th>
+                    <td><code>qof:FARMGUARD.<wbr>MODE</code></td>
+                </tr>
+                <tr>
+                    <th>Default</th>
+                    <td>Only Safe</td>
+                </tr>
+                <tr>
+                    <th>Protects</th>
+                    <td>Farmland, turtle eggs</td>
+                </tr>
+                <tr>
+                    <th>Added</th>
+                    <td>v1.7.0</td>
+                </tr>
+            </tbody>
+        </table>
+    </aside>
+    <p>
+        Farm Guard stops farmland and turtle eggs from being trampled when you land on them, as long as you are
+        landing safely. No more ruined crops from a small jump.
+    </p>
+
+    <h2>What is protected</h2>
+    <ul>
+        <li><b>Farmland</b></li>
+        <li><b>Turtle eggs</b></li>
+    </ul>
+
+    <h2>Modes</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Mode</b></th>
+                    <th><b>Protected when</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Off</td>
+                    <td>Vanilla trampling.</td>
+                </tr>
+                <tr>
+                    <td>Only Safe <small>(default)</small></td>
+                    <td>You are <b>sneaking</b> (and fell no more than 8 blocks) or you wear boots with <b>Feather
+                            Falling</b>.</td>
+                </tr>
+                <tr>
+                    <td>Always Safe</td>
+                    <td>Always, farmland and turtle eggs are never trampled by you.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Fall damage</h2>
+    <p>
+        The block is saved, but your body is not. You still take fall damage when you fall further than 3 blocks. The
+        addon
+        applies it manually and plays the vanilla fall sounds, so landing from a height still hurts exactly as it
+        should.
+        Landing on a protected block puffs a few dirt particles (or egg shell particles for turtle eggs).
+    </p>
+
+    <h2>Settings</h2>
+    <p>See <b>Farm Guard</b> in the <a href="/w/Settings">pack settings</a>.</p>
+    <h2 id="technical">Technical details</h2>
+    <p>QoF is written in TypeScript against the stable Script API<sup id="cite-1" class="reference"><a
+                href="#ref-1">[1]</a></sup> (<code>@minecraft/server</code><sup id="cite-2" class="reference"><a
+                href="#ref-2">[2]</a></sup>). Vanilla behaviour is described on the Minecraft Wiki.<sup id="cite-3"
+            class="reference"><a href="#ref-3">[3]</a></sup></p>
+    <details class="tech">
+        <summary>Under the hood</summary>
+        <ul>
+            <li>Runs per player on the tick loop (<code>farmguard_player</code>) and checks the <code>enchantable</code>
+                component for Feather Falling.</li>
+            <li>Fall damage is applied by the addon: <b>3</b> blocks are safe (<code>SAFE_FALL</code>) and sneaking only
+                protects falls up to <b>8</b> blocks.</li>
+        </ul>
+    </details>
+    <h2 id="references">References</h2>
+    <ol class="references">
+        <li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> module reference, Microsoft Learn. <a
+                href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/minecraft-server">learn.microsoft.com</a>
+        </li>
+        <li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a>
+            <code>@minecraft/server</code> 2.10.0 on npm. <a
+                href="https://www.npmjs.com/package/@minecraft/server/v/2.10.0">www.npmjs.com</a></li>
+        <li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Farmland, Minecraft Wiki. <a
+                href="https://minecraft.wiki/w/Farmland">minecraft.wiki</a></li>
+    </ol>
+</main>

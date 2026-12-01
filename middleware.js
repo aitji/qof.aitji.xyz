@@ -1,34 +1,42 @@
 export const config = { matcher: '/w/:path*' }
 
-const version = 'v0.0.1'
-let cacheRoutes = null
+const ROUTES_URL = '/routes.json'
+const TTL = 5 * 60 * 1000
+let cache = null
 
 const normalize = slug => slug.replace(/\/+$/, '') || '/'
 const collect = routes => routes.flatMap(r => [normalize(r.slug), ...collect(r.pages ?? [])])
 
-async function getSpaRoutes(request) {
-    if (cacheRoutes) return cacheRoutes
+async function loadRoutes(request) {
+    if (cache && Date.now() - cache.at < TTL) return cache
 
     try {
-        const res = await fetch(new URL('/routes.json?v=' + version, request.url))
+        const res = await fetch(new URL(ROUTES_URL, request.url))
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
-        const data = await res.json()
-        cacheRoutes = new Set(collect(data.routes))
-        return cacheRoutes
+        const slugs = collect((await res.json()).routes)
+        cache = {
+            at: Date.now(),
+            exact: new Set(slugs),
+            byLower: new Map(slugs.map(s => [s.toLowerCase(), s]))
+        }
+        return cache
     } catch (e) {
         console.error('failed to load routes:', e)
-        return null
+        return cache
     }
 }
 
 export default async function middleware(request) {
-    const slug = normalize(new URL(request.url).pathname)
+    const url = new URL(request.url)
+    const slug = normalize(decodeURIComponent(url.pathname))
 
-    const routes = await getSpaRoutes(request)
-    if (!routes?.has(slug)) return
+    const routes = await loadRoutes(request)
+    if (!routes || routes.exact.has(slug)) return
 
-    return new Response(null, {
-        headers: { 'x-middleware-rewrite': new URL(slug + '.html', request.url).href }
-    })
+    const canonical = routes.byLower.get(slug.toLowerCase())
+    if (!canonical) return
+
+    url.pathname = canonical
+    return Response.redirect(url, 308)
 }

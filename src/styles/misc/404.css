@@ -26,20 +26,6 @@
     transition: background var(--ease-base);
 }
 
-:root {
-    --dirt: #8B5E3C;
-    --stone: #828282;
-    --grass: #5D8A3C;
-
-    --air: var(--color-bg-2);
-}
-
-html[data-theme="dark"] {
-    --dirt: #6B4423;
-    --stone: #555;
-    --grass: #3D6220;
-}
-
 .c-dirt {
     background: var(--dirt);
 }
@@ -58,7 +44,7 @@ html[data-theme="dark"] {
 }
 
 .c-gold {
-    background: var(--hi-strong);
+    background: var(--color-primary-hover);
 }
 
 .c-void {
@@ -69,7 +55,7 @@ html[data-theme="dark"] {
     font-family: var(--font-mono);
     font-size: clamp(3rem, 10vw, 5rem);
     font-weight: var(--fw-bold);
-    color: var(--hi-mid);
+    color: var(--color-primary);
     letter-spacing: -0.04em;
     line-height: 1;
     text-align: center;
@@ -88,7 +74,7 @@ html[data-theme="dark"] {
 
 /* blockquote */
 .bq {
-    border-left: 4px solid var(--hi-strong);
+    border-left: 4px solid var(--color-primary-hover);
     background: var(--color-bq-bg);
     color: var(--color-bq-text);
     padding: var(--sp-4) var(--sp-6);
@@ -107,7 +93,7 @@ html[data-theme="dark"] {
     top: 0;
     bottom: 0;
     width: 4px;
-    background: linear-gradient(to bottom, var(--hi-soft), var(--hi-strong), var(--hi-soft));
+    background: linear-gradient(to bottom, var(--color-primary-soft), var(--color-primary-hover), var(--color-primary-soft));
     border-radius: 9999px 0 0 9999px;
 }
 
@@ -150,7 +136,7 @@ html[data-theme="dark"] {
 }
 
 .debug .key {
-    color: #79b8ff;
+    color: var(--color-primary);
 }
 
 .debug .val {
@@ -162,7 +148,7 @@ html[data-theme="dark"] {
 }
 
 .debug .warn {
-    color: var(--hi-soft);
+    color: var(--color-primary-soft);
 }
 
 .debug .muted {
@@ -195,20 +181,20 @@ html[data-theme="dark"] {
 }
 
 .btn:hover {
-    background: var(--hi-soft);
-    border-color: var(--hi-strong);
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary-hover);
     color: #1a1200;
     text-decoration: none;
 }
 
 .btn-primary {
-    background: var(--hi-mid);
-    border-color: var(--hi-strong);
+    background: var(--color-primary);
+    border-color: var(--color-primary-hover);
     color: #1a1200;
 }
 
 .btn-primary:hover {
-    background: var(--hi-strong);
+    background: var(--color-primary-hover);
 }
 
 hr {
