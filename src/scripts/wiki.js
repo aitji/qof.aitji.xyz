@@ -93,7 +93,7 @@
             Object.assign(document.createElement('a'), { className: isLog ? 'active' : '', href: logSlug, textContent: 'Changelog', title: 'See what changed in each release' }),
             Object.assign(document.createElement('span'), { className: 'spacer' }),
             Object.assign(document.createElement('a'), { className: 'tab-right', href: reportUrl(info), target: '_blank', rel: 'noopener', title: 'Open a GitHub issue prefilled with this page', textContent: 'Report a problem' }),
-            Object.assign(document.createElement('a'), { className: 'tab-right', href: 'https://github.com/aitji/QoF/releases', target: '_blank', rel: 'noopener', textContent: 'Download' })
+            Object.assign(document.createElement('a'), { className: 'tab-right', href: 'https://www.curseforge.com/minecraft-bedrock/addons/quality-of-feature', target: '_blank', rel: 'noopener', textContent: 'Download' })
         )
 
         root.insertBefore(tabs, root.firstChild)
