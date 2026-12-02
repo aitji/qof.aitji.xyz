@@ -40,7 +40,7 @@
 
     <h2>Usage</h2>
     <ol>
-        <li>Hold any <b>hoe</b> (for cocoa beans, hold an <b>axe</b>).</li>
+        <li>Hold any <b>hoe</b>. Cocoa beans also work with an <b>axe</b>.</li>
         <li>Break a <b>fully grown</b> crop.</li>
         <li>You get the normal drops and the crop is replanted at its first growth stage.</li>
     </ol>
@@ -79,17 +79,18 @@
                 <tr>
                     <td>Nether Wart</td>
                     <td>Nether Wart</td>
-                    <td>Ripe at age 3</td>
+                    <td>Ripe at growth stage 3. Wheat, carrots, potatoes and beetroots are ripe at stage 7.</td>
                 </tr>
                 <tr>
                     <td>Sweet Berry Bush</td>
                     <td>Sweet Berries</td>
-                    <td>Replanted at an early growth stage</td>
+                    <td>Harvested from stage 2. The bush is reset to stage 1, not 0.</td>
                 </tr>
                 <tr>
                     <td>Cocoa Beans</td>
                     <td>Cocoa Beans</td>
-                    <td>Use an axe. Replanted facing the jungle log.</td>
+                    <td>Hoe or axe, ripe at stage 2. Replanted facing a Jungle Log, Jungle Wood or their stripped versions.
+                        If the old side has no log, any neighbouring jungle log is used.</td>
                 </tr>
             </tbody>
         </table>
@@ -117,8 +118,11 @@
     <ul>
         <li>Breaking an <b>unripe crop</b> with a hoe is cancelled so you do not wreck young plants. <b>Sneak</b> to
             break it anyway.</li>
-        <li><b>Melon and pumpkin stems</b> cannot be broken unless you sneak.</li>
+        <li><b>Melon and pumpkin stems</b> cannot be broken unless you sneak, as long as you are holding an item.
+            Bare hands still break them.</li>
         <li>Creative players are ignored, so building is not affected.</li>
+        <li>The tool follows the Unbreaking enchantment, and it can break when its last durability is used.</li>
+        <li>The offhand swap does not apply to cocoa. In Free mode the offhand seed is not used up either.</li>
     </ul>
 
     <h2>Settings</h2>

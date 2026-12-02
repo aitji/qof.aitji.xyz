@@ -75,6 +75,21 @@
         should.
         Landing on a protected block puffs a few dirt particles (or egg shell particles for turtle eggs).
     </p>
+    <p>
+        The damage is the distance fallen minus 3, rounded up. A fall of more than 8 blocks plays the big fall sound, anything
+        shorter plays the small one. A landing with no damage plays a very quiet sound instead.
+    </p>
+    <h2>How it works</h2>
+    <ul>
+        <li>While you fall, QoF looks down from your feet through the four corners of your hitbox. When it finds farmland or a
+            turtle egg before any solid block, it gives you a one-tick Slow Falling effect with no particles, which stops the block
+            from being trampled.</li>
+        <li>The reach grows with your fall speed, so fast falls are caught in time. It also looks one tick ahead along your
+            horizontal movement.</li>
+        <li>In <i>Only Safe</i> mode the effect is only given when you sneak (and have fallen no more than 8 blocks) or wear boots
+            with Feather Falling. Any Feather Falling level counts.</li>
+        <li>Spectators are ignored.</li>
+    </ul>
 
     <h2>Settings</h2>
     <p>See <b>Farm Guard</b> in the <a href="/w/Settings">pack settings</a>.</p>

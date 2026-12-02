@@ -313,13 +313,13 @@ function attachEvents() {
 
     // link hover
     body.addEventListener("mouseenter", (e) => {
-        const a = e.target.closest?.("main a[href]")
+        const a = e.target.closest?.("main a[href]:not(.mcui a)")
         if (!a) return
         if (isExternal(a.getAttribute("href") ?? "")) showExtCard(a)
         else showLinkCard(a)
     }, true)
     body.addEventListener("mouseleave", (e) => {
-        const a = e.target.closest?.("main a[href]")
+        const a = e.target.closest?.("main a[href]:not(.mcui a)")
         if (!a) return
         if (isExternal(a.getAttribute("href") ?? "")) hideExtCard()
         else hideLinkCard()

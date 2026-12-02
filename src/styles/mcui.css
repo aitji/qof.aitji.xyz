@@ -1,0 +1,285 @@
+.mcui img,
+.mcitem img,
+#mcui-tip img {
+    display: block;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    max-width: none;
+    image-rendering: pixelated;
+    cursor: default;
+}
+
+.mcui a,
+.mcitem a.mcu-ico {
+    text-decoration: none;
+}
+
+/* GUI panel */
+.mcui {
+    --mc-panel: #c6c6c6;
+    --mc-slot: #8b8b8b;
+    --mc-dark: #373737;
+    display: inline-grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    padding: 6px 12px 10px;
+    background: var(--mc-panel);
+    border: 2px solid;
+    border-color: #fff #555 #555 #fff;
+    outline: 2px solid #000;
+    outline-offset: 0;
+    margin: 2px;
+    vertical-align: middle;
+    text-align: left;
+    line-height: 1;
+    color: #404040;
+}
+
+.mcui-title {
+    grid-column: 1 / -1;
+    font: 700 12px/1 var(--font-mono);
+    color: #404040;
+    letter-spacing: 0;
+    padding: 0 0 2px 0;
+}
+
+.mcui-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.mcui-row {
+    display: flex;
+}
+
+.mcui-output {
+    display: flex;
+}
+
+.mcui-arrow {
+    width: 44px;
+    height: 34px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2022%2017%27%20shape-rendering=%27crispEdges%27%20fill=%27%238b8b8b%27%3E%3Crect%20x=%270%27%20y=%276%27%20width=%2714%27%20height=%275%27/%3E%3Crect%20x=%2714%27%20y=%270%27%20width=%271%27%20height=%2717%27/%3E%3Crect%20x=%2715%27%20y=%271%27%20width=%271%27%20height=%2715%27/%3E%3Crect%20x=%2716%27%20y=%272%27%20width=%271%27%20height=%2713%27/%3E%3Crect%20x=%2717%27%20y=%273%27%20width=%271%27%20height=%2711%27/%3E%3Crect%20x=%2718%27%20y=%274%27%20width=%271%27%20height=%279%27/%3E%3Crect%20x=%2719%27%20y=%275%27%20width=%271%27%20height=%277%27/%3E%3Crect%20x=%2720%27%20y=%276%27%20width=%271%27%20height=%275%27/%3E%3Crect%20x=%2721%27%20y=%277%27%20width=%271%27%20height=%273%27/%3E%3C/svg%3E") center / 44px 34px no-repeat;
+    image-rendering: pixelated;
+}
+
+.mcui-arrow br {
+    display: none;
+}
+
+.mcui-fire {
+    width: 28px;
+    height: 28px;
+    margin: 2px 0;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2014%2014%27%20shape-rendering=%27crispEdges%27%20fill=%27%237b7b7b%27%3E%3Crect%20x=%276%27%20y=%270%27%20width=%271%27%20height=%271%27/%3E%3Crect%20x=%275%27%20y=%271%27%20width=%272%27%20height=%271%27/%3E%3Crect%20x=%275%27%20y=%272%27%20width=%273%27%20height=%271%27/%3E%3Crect%20x=%274%27%20y=%273%27%20width=%274%27%20height=%271%27/%3E%3Crect%20x=%2710%27%20y=%273%27%20width=%271%27%20height=%271%27/%3E%3Crect%20x=%274%27%20y=%274%27%20width=%275%27%20height=%271%27/%3E%3Crect%20x=%2710%27%20y=%274%27%20width=%272%27%20height=%271%27/%3E%3Crect%20x=%273%27%20y=%275%27%20width=%279%27%20height=%271%27/%3E%3Crect%20x=%272%27%20y=%276%27%20width=%2711%27%20height=%271%27/%3E%3Crect%20x=%272%27%20y=%277%27%20width=%2711%27%20height=%271%27/%3E%3Crect%20x=%271%27%20y=%278%27%20width=%2713%27%20height=%271%27/%3E%3Crect%20x=%271%27%20y=%279%27%20width=%2713%27%20height=%271%27/%3E%3Crect%20x=%271%27%20y=%2710%27%20width=%2713%27%20height=%271%27/%3E%3Crect%20x=%271%27%20y=%2711%27%20width=%2713%27%20height=%271%27/%3E%3Crect%20x=%272%27%20y=%2712%27%20width=%2711%27%20height=%271%27/%3E%3Crect%20x=%273%27%20y=%2713%27%20width=%279%27%20height=%271%27/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+    image-rendering: pixelated;
+}
+
+/* slot */
+.invslot {
+    position: relative;
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    background: var(--mc-slot);
+    border: 2px solid;
+    border-color: var(--mc-dark) #fff #fff var(--mc-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.invslot-large {
+    width: 60px;
+    height: 60px;
+}
+
+.invslot-item {
+    position: relative;
+    display: block;
+    width: 32px;
+    height: 32px;
+    line-height: 0;
+}
+
+.invslot:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, .5);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.invslot-stacksize {
+    position: absolute;
+    right: -2px;
+    bottom: -4px;
+    z-index: 3;
+    font: 700 14px/1 var(--font-mono);
+    color: #fff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    pointer-events: none;
+    user-select: none;
+}
+
+.invslot-large .invslot-stacksize {
+    right: -12px;
+    bottom: -14px;
+}
+
+/* sprite that failed to load: coloured tile with initials */
+.mcui-missing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background: hsl(var(--h, 200) 35% 42%);
+    border: 2px solid hsl(var(--h, 200) 35% 28%);
+    color: #fff;
+    font: 700 12px/1 var(--font-mono);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
+    user-select: none;
+}
+
+.mcitem .mcui-missing {
+    width: 16px;
+    height: 16px;
+    border-width: 1px;
+    font-size: 7px;
+    display: inline-flex;
+    vertical-align: -3px;
+}
+
+/* caption under a recipe */
+.mcui-note {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.72rem;
+    color: var(--color-text-3);
+    text-align: center;
+}
+
+.mcui-cell {
+    text-align: center;
+    padding: 4px 6px;
+    white-space: nowrap;
+}
+
+.mcui-block {
+    display: block;
+    text-align: center;
+    margin: 0.6rem 0;
+}
+
+/* inline item: sprite + name, like {{ItemLink}} */
+.mcitem {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    vertical-align: baseline;
+    line-height: 1.35;
+}
+
+.mcitem .mcu-ico {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    line-height: 0;
+    flex: none;
+}
+
+.mcitem img {
+    width: 16px;
+    height: 16px;
+}
+
+.mcitem-sep {
+    color: var(--color-text-3);
+    margin: 0 0.25em;
+}
+
+.mcitem-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+}
+
+.mcitem-list.stack {
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mcitem sup {
+    font-size: 0.7em;
+    margin-left: 1px;
+    color: var(--color-text-3);
+}
+
+/* tooltip (vanilla inventory tooltip look) */
+#mcui-tip {
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    max-width: 22rem;
+    padding: 4px 8px 3px;
+    background: rgba(16, 0, 16, .94);
+    color: #fff;
+    font: 400 14px/1.25 var(--font-mono);
+    border: 2px solid;
+    border-image: linear-gradient(#28007f, #28007f) 1;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
+}
+
+#mcui-tip[hidden] {
+    display: none;
+}
+
+#mcui-tip .mcui-tip-sub {
+    display: block;
+    color: #aaa;
+    font-style: italic;
+}
+
+/* tables holding recipe boxes */
+.mc-recipes td,
+.mc-recipes th {
+    vertical-align: middle;
+}
+
+.mc-recipes td.mcui-cell {
+    width: 1%;
+}
+
+@media (max-width: 480px) {
+    .mcui {
+        column-gap: 8px;
+        padding: 5px 8px 8px;
+    }
+
+    .mcui-arrow {
+        width: 32px;
+        background-size: 32px 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mcui-tip {
+        box-shadow: none;
+    }
+}

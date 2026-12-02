@@ -35,23 +35,27 @@
     </p>
 
     <h2>Plants</h2>
+    <p>
+        Vanilla bone meal keeps working on everything it already works on. Bone Meal+ only handles the plants below, and
+        young melon and pumpkin stems are still grown by the vanilla game.
+    </p>
     <div class="table-wrap">
         <table>
             <thead>
                 <tr>
                     <th><b>Plant</b></th>
-                    <th><b>What happens (Survival)</b></th>
+                    <th><b>Survival</b></th>
                     <th><b>Creative</b></th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>Cactus</td>
-                    <td>Grows one block taller, up to 3 blocks. Once at full height there is a 25% chance to grow a
-                        <b>Cactus Flower</b> on top (10% while still growing). A cactus needs free space with no solid
-                        block next to the new segment.
-                    </td>
-                    <td>Grows straight to full height, and puts a flower on top when it can.</td>
+                    <td>Each use rolls once. With a 10% chance (25% once it is 3 blocks tall) a <b>Cactus Flower</b> is put on top
+                        instead of growing. Otherwise the cactus grows one block taller, up to 3 blocks. The new block needs air
+                        above it and no solid block beside it, and the flower needs only air or light blocks beside it.
+                        At full height the use only does something on the flower roll.</td>
+                    <td>Grows straight to 3 blocks. A flower is placed on top (always at full height, 10% otherwise).</td>
                 </tr>
                 <tr>
                     <td>Nether Wart</td>
@@ -59,33 +63,34 @@
                     <td>Instantly fully grown.</td>
                 </tr>
                 <tr>
-                    <td>Vines</td>
-                    <td>Extends the vine downward by one block, up to 32 blocks.</td>
-                    <td></td>
+                    <td>Vine</td>
+                    <td>Extends the vine downward by one block into air. It looks at most 32 blocks down from the vine you click,
+                        so click near the bottom of very long vines.</td>
+                    <td>Same.</td>
                 </tr>
                 <tr>
                     <td>Melon Stem, Pumpkin Stem</td>
-                    <td>On a <b>fully grown</b> stem without fruit, a Melon or Pumpkin grows on a random side with a 90%
-                        chance. The target must be air above dirt, farmland or a path.</td>
-                    <td>100% chance, on any free side.</td>
+                    <td>Only on a fully grown stem with no fruit. A 90% chance to grow a Melon or Pumpkin on <b>one random side</b>.
+                        That side must be air above dirt, farmland or a path, otherwise nothing grows.</td>
+                    <td>100% chance, trying every side in random order.</td>
                 </tr>
                 <tr>
                     <td>Chorus Flower, Chorus Plant</td>
-                    <td>Grows the chorus tree for 2 to 4 growth cycles. Using it on a chorus plant grows every flower
-                        that is connected to it.</td>
-                    <td>Grows a big part of the tree at once (up to 1000 steps).</td>
+                    <td>Runs 2 to 4 growth steps. Using it on a chorus plant picks randomly from every flower connected to it. A dead
+                        flower (age 5) or one with no air above does nothing.</td>
+                    <td>Grows a big part of the tree at once, up to 1000 steps.</td>
                 </tr>
             </tbody>
         </table>
     </div>
-
     <h2>Details</h2>
     <ul>
-        <li>Bone meal is only used up when something actually grew.</li>
-        <li>Each use plays the usual green sparkle particles.</li>
+        <li>Bone Meal is used up whenever the plant accepts it, even if the random roll gives nothing. It is not used when the
+            plant cannot grow at all, and it is never used up in Creative.</li>
+        <li>Each use plays the Bone Meal sound and sparkles. Newly grown cactus blocks and melon or pumpkin fruit use a bigger QoF sparkle.</li>
+        <li>Holding the button down repeats the use every 4 ticks.</li>
         <li>Players with the Visitor or Custom permission level are ignored.</li>
     </ul>
-
     <h2>Settings</h2>
     <p>
         Toggle <b>Allow bonemeal expansion</b> under <i>Misc</i> in the <a href="/w/Settings">pack settings</a>.

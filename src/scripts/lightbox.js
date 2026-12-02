@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.addEventListener('click', e => {
         const img = e.target.closest('img')
-        if (!img) return
+        if (!img || img.closest('.mcui, .mcitem')) return
 
         lightboxImg.src = img.src
         loader.style.display = 'block'

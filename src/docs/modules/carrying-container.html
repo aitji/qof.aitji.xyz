@@ -25,7 +25,7 @@
                 </tr>
                 <tr>
                     <th>Effect while carried</th>
-                    <td>Slowness</td>
+                    <td>Slowness III</td>
                 </tr>
             </tbody>
         </table>
@@ -56,12 +56,15 @@
         <li>Depending on the <a href="/w/Settings">setting</a>, you can or cannot jump. You can always swim.</li>
         <li>You can still jump in water, lava, on scaffolding and on ladders so you do not get stuck.</li>
         <li>You can only carry one container at a time.</li>
+        <li>In the <i>can't jump</i> setting you still jump in water, lava, on scaffolding and on ladders, and Creative players
+            can always jump. While carrying in water you slowly sink.</li>
     </ul>
 
     <h2>Supported containers</h2>
     <p>
         Any block that has an inventory can be picked up, for example chests, trapped chests and barrels.
-        Double chests are supported too, and each half is carried and restored separately.
+        Double chests are supported too. Picking one up carries only the half you clicked (27 slots), and the other half stays
+        behind as a single chest. Placing the carried half next to a single chest joins them into a double chest again.
     </p>
     <h3>Not supported</h3>
     <ul>
@@ -74,7 +77,8 @@
     <p>
         If you die while carrying a container and <code>keepInventory</code> is off, the container is dropped together
         with
-        its contents where you died. The carried item turns back into a normal container item.
+        its contents where you died. The carried item turns back into a normal container item. With <code>keepInventory</code>
+        on, you keep carrying it after you respawn.
     </p>
 
     <h2>How it is stored</h2>
@@ -128,7 +132,7 @@
         <summary>Under the hood</summary>
         <ul>
             <li>Items are moved into a hidden 54-slot entity, <code>qof:chest</code>, and restored on placement.</li>
-            <li>Slowness (amplifier 2, refreshed every 10 ticks) is applied from the per-player tick,
+            <li>Slowness III (amplifier 2, refreshed every 10 ticks) is applied from the per-player tick,
                 <code>chest_player</code>.
             </li>
             <li>Death drops are handled on <code>entityDie</code> when <code>keepInventory</code> is off.</li>

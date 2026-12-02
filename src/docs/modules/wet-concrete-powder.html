@@ -110,8 +110,8 @@
         <dd>Hardens every concrete powder block in a 3&times;3 area around the impact point, from two blocks above to
             one block below.</dd>
         <dt>Lingering potion</dt>
-        <dd>Does the same on impact and keeps hardening blocks while the cloud lasts. Each block hardened shortens the
-            cloud by 2 seconds, so it fades faster on big builds.</dd>
+        <dd>Does the same on impact and keeps hardening blocks while the cloud lasts. QoF watches the cloud for up to 35 seconds and then
+            removes it. Each block hardened shortens that time by 2 seconds, so it fades faster on big builds.</dd>
         <dt>Potion bottle</dt>
         <dd>Right-click a placed concrete powder block while holding a potion bottle (for example a Water Bottle). The
             block hardens and you get an empty Glass Bottle back. In Creative the bottle is not used up.</dd>
@@ -121,7 +121,9 @@
     <h2>Settings</h2>
     <p>
         The <b>Harden Powder</b> dropdown in the <a href="/w/Settings">pack settings</a> offers <i>Off</i>, <i>Slow</i>,
-        <i>Normal</i> (default) and <i>Fast</i>. It controls both the drop-in-water timer and the potion features.
+        <i>Normal</i> (default) and <i>Fast</i>. It controls the drop-in-water timer, the potion bottle and the lingering cloud timer. In v1.7.0 the
+        <i>impact</i> of splash and lingering potions is registered under the <b>Cauldrons</b> setting, so that setting must not be
+        <i>Off</i> for potions to harden the first blocks.
         Concrete powder in a cauldron is handled by <a href="/w/Cauldron">Cauldron+</a>.
     </p>
 
