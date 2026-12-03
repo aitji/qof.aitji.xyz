@@ -3,7 +3,20 @@
     const WIKI = 'https://minecraft.wiki/w/'
     const NOLINK = /^(Poplar|Cinnabar|Sulfur|Shelf Mushroom|Cushion|Wool Slab|Wool Stairs|Concrete Slab|\w+ (Wool|Concrete) (Slab|Stairs))\b|Poplar|Cinnabar|Sulfur/
     const us = n => n.trim().replace(/ /g, '_')
-    const icon = n => IMG + us(n) + '.png'
+    const ALIAS = {
+        'Bamboo Block': ['Block_of_Bamboo', 'Bamboo_Block'],
+        'Stripped Bamboo Block': ['Block_of_Stripped_Bamboo', 'Stripped_Bamboo_Block'],
+        'Coal Block': ['Block_of_Coal', 'Coal_Block'],
+        'Redstone': ['Redstone_Dust', 'Redstone'],
+        'Prismarine': ['Prismarine'],
+        'Prismarine Slab': ['Prismarine_Slab'],
+        'Skull Banner Pattern': ['Skull_Charge_Banner_Pattern', 'Skull_Banner_Pattern', 'Banner_Pattern'],
+        'Sulfur Brick': ['Sulfur_Bricks', 'Sulfur_Brick'],
+        'Book': ['Enchanted_Book']
+    }
+    const files = n => ALIAS[n.trim()] || [us(n)]
+    const icon = n => IMG + files(n)[0] + '.png'
+    const page = n => WIKI + files(n)[0]
 
     const tip = document.createElement('div')
     tip.id = 'mcui-tip'
@@ -133,9 +146,11 @@
         const img = e.target
         if (!(img instanceof HTMLImageElement) || !img.closest('.mcui, .mcitem')) return
         const host = img.closest('[data-fb]')
-        if (host && !img.dataset.fbTried) {
-            img.dataset.fbTried = '1'
-            img.src = icon(host.dataset.fb)
+        const urls = files(img.alt || '?').map(f => IMG + f + '.png')
+        if (host) urls.push(icon(host.dataset.fb))
+        const next = urls.indexOf(img.src) + 1
+        if (next < urls.length) {
+            img.src = urls[next]
             return
         }
         const name = img.alt || '?'
@@ -178,11 +193,10 @@
             img.src = icon(name)
             a.replaceChildren(img)
         } else {
-            delete img.dataset.fbTried
             img.alt = name
             img.src = icon(name)
         }
-        if (NOLINK.test(name)) a.removeAttribute('href'); else a.href = WIKI + us(name)
+        if (NOLINK.test(name)) a.removeAttribute('href'); else a.href = page(name)
     }
 
     const seen = new WeakSet()
