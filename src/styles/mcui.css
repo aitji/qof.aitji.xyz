@@ -98,7 +98,7 @@ img[src*="/img/wiki/"] {
     position: relative;
     width: 44px;
     height: 32px;
-    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 16%22 width=%2244%22 height=%2232%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%238b8b8b%22 d=%22M14 0h1v15h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M15 1h1v13h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M16 2h1v11h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M17 3h1v9h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M18 4h1v7h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M19 5h1v5h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M0 6h14v3h-14z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M20 6h1v3h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M21 7h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M21 8h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M0 9h14v1h-14z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M20 9h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M19 10h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M18 11h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M17 12h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M16 13h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M15 14h1v1h-1z%22/%3E%3Cpath fill=%22%23373737%22 d=%22M14 15h1v1h-1z%22/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 16%22 width=%2244%22 height=%2232%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%238b8b8b%22 d=%22M14 0h1v15h-1zM15 1h1v13h-1zM16 2h1v11h-1zM17 3h1v9h-1zM18 4h1v7h-1zM19 5h1v5h-1zM0 6h14v3H0zM20 6h1v3h-1zM21 7h1v1h-1z%22/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
     image-rendering: pixelated;
 }
 
