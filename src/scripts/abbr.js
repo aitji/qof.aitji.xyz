@@ -164,7 +164,8 @@ function getAbbrCard() {
     if (abbrCard) return abbrCard
     abbrCard = document.getElementById("abbr-card")
     abbrCard.removeAttribute("hidden")
-    abbrCard.addEventListener("mouseenter", () => clearTimeout(abbrHideTimer))
+    // abbrCard.addEventListener("mouseenter", () => clearTimeout(abbrHideTimer))
+    abbrCard.addEventListener("mouseenter", () => hideAbbrCard())
     abbrCard.addEventListener("mouseleave", () => hideAbbrCard())
     return abbrCard
 }
@@ -204,7 +205,8 @@ function getLinkCard() {
     if (linkCard) return linkCard
     linkCard = document.getElementById("int-link-card")
     linkCard.removeAttribute("hidden")
-    linkCard.addEventListener("mouseenter", () => clearTimeout(linkHideTimer))
+    // linkCard.addEventListener("mouseenter", () => clearTimeout(linkHideTimer))
+    linkCard.addEventListener("mouseenter", () => hideLinkCard())
     linkCard.addEventListener("mouseleave", () => hideLinkCard())
     return linkCard
 }
@@ -257,7 +259,8 @@ function getExtCard() {
     if (extCard) return extCard
     extCard = document.getElementById("ext-link-card")
     extCard.removeAttribute("hidden")
-    extCard.addEventListener("mouseenter", () => clearTimeout(extHideTimer))
+    // extCard.addEventListener("mouseenter", () => clearTimeout(extHideTimer))
+    extCard.addEventListener("mouseenter", () => hideExtCard())
     extCard.addEventListener("mouseleave", () => hideExtCard())
     return extCard
 }
