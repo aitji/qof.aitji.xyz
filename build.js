@@ -460,6 +460,7 @@ const startWatch = () => {
 
     await walk(SRC)
     copyRoot('img')
+    copyRoot('fonts')
     await genSSG()
 
     if (WATCH) startWatch()

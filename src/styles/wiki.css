@@ -965,16 +965,157 @@ html[data-theme="dark"] sup.reference:target a {
     background: #5a4d12;
 }
 
+.backrefs {
+    user-select: none;
+    -webkit-user-select: none;
+    margin-right: 0.15em;
+}
+
+/* the arrow is generated content: it can't be selected or copied, and the link around it is a plain target */
+.backref::before,
+.backref-arrow::before {
+    content: '\2191';
+    font-weight: 700;
+}
+
 .backref {
+    text-decoration: none;
+    font-size: 0.95em;
+}
+
+.backref-arrow {
+    color: var(--color-text-3);
+}
+
+.backref-arrow {
+    margin-right: 0.2em;
+}
+
+.backref-n {
+    font-size: 0.85em;
+    margin-right: 0.1em;
+}
+
+ol.notes {
+    font-size: 0.8125rem;
+    columns: 2 18rem;
+    column-gap: 2rem;
+    margin-left: 2em;
+}
+
+ol.notes li {
+    break-inside: avoid;
+}
+
+ol.notes li:target,
+sup.note:target a {
+    background: #fff1ac;
+}
+
+html[data-theme="dark"] ol.notes li:target,
+html[data-theme="dark"] sup.note:target a {
+    background: #5a4d12;
+}
+
+sup.note {
+    font-size: 0.75em;
+    line-height: 0;
+}
+
+sup.note a {
+    padding: 0 1px;
+    color: var(--color-text-link);
+}
+
+/* external links, MediaWiki style */
+main a[href^="http"]:not(.mcu-ico)::after {
+    content: '';
     display: inline-block;
-    width: 0.8em;
-    height: 0.8em;
-    margin-right: 0.3em;
-    vertical-align: -0.05em;
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.25em;
     background: currentColor;
-    -webkit-mask: var(--icon-up) center / contain no-repeat;
-    mask: var(--icon-up) center / contain no-repeat;
-    font-size: 0;
+    opacity: 0.7;
+    -webkit-mask: var(--icon-external) center / contain no-repeat;
+    mask: var(--icon-external) center / contain no-repeat;
+}
+
+main .mcitem a::after,
+main .mc-product a::after,
+main .mcui a::after,
+main .mc-ing a::after,
+main .gallery a::after,
+main sup a::after {
+    display: none !important;
+}
+
+.external-links li::marker,
+.see-also li::marker {
+    color: var(--color-text-3);
+}
+
+.wiki-crumbs {
+    font-size: 0.78rem;
+    color: var(--color-text-3);
+    margin: 0 0 0.3rem;
+}
+
+.wiki-crumbs .sep {
+    margin: 0 0.4em;
+}
+
+.wiki-crumbs .here {
+    color: var(--color-text-2);
+}
+
+.pager {
+    clear: both;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin: 1.6rem 0 0;
+}
+
+.pager a {
+    flex: 1 1 0;
+    max-width: 48%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface-raised);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.pager a small {
+    font-weight: 400;
+    font-size: 0.72rem;
+    color: var(--color-text-3);
+}
+
+.pager .pager-next {
+    text-align: right;
+    margin-left: auto;
+}
+
+.pager a:hover {
+    border-color: var(--color-primary-dark);
+    background: var(--color-bq-bg);
+}
+
+.pager-empty {
+    flex: 1 1 0;
+}
+
+.pager+.navbox {
+    margin-top: 0.8rem;
+}
+
+/* "Notes" explanatory box, like MediaWiki's {{efn}} section lead */
+.msgbox.note-box {
+    border-left-color: #3b82c4;
 }
 
 details.tech {

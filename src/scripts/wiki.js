@@ -70,6 +70,88 @@
         return toc
     }
 
+    function citations(main, o) {
+        const list = main.querySelector('ol.' + o.list)
+        const cites = [...main.querySelectorAll('sup.' + o.cls + ' > a[href^="#' + o.ref + '-"]')].filter(a => !a.closest('ol.references, ol.notes'))
+        if (!list || !cites.length) return
+        const items = new Map([...list.children].filter(li => li.id).map(li => [li.id, li]))
+        const order = [], uses = new Map()
+        cites.forEach(a => {
+            const id = a.getAttribute('href').slice(1)
+            if (!items.has(id)) return
+            if (!uses.has(id)) { uses.set(id, []); order.push(id) }
+            uses.get(id).push(a)
+        })
+        items.forEach((li, id) => { if (!uses.has(id)) order.push(id) })
+        order.forEach((id, i) => {
+            const n = i + 1, li = items.get(id), key = id.slice(o.ref.length + 1)
+            list.appendChild(li)
+            li.querySelectorAll(':scope > .backref, :scope > .backrefs').forEach(e => e.remove())
+            const text = li.textContent.replace(/\s+/g, ' ').trim()
+            const as = uses.get(id) || []
+            as.forEach((a, k) => {
+                const sup = a.parentElement
+                sup.id = o.cite + '-' + key + (k ? '-' + (k + 1) : '')
+                a.textContent = o.label(n)
+                a.title = text
+            })
+            if (!as.length) return
+            const box = document.createElement('span')
+            box.className = 'backrefs'
+            if (as.length === 1) {
+                const a = document.createElement('a')
+                a.className = 'backref'; a.href = '#' + as[0].parentElement.id
+                a.setAttribute('aria-label', 'Jump back to the text'); a.title = 'Jump back to the text'
+                box.appendChild(a)
+            } else {
+                const up = document.createElement('span'); up.className = 'backref-arrow'; up.setAttribute('aria-hidden', 'true')
+                box.appendChild(up)
+                as.forEach((a, k) => {
+                    const x = document.createElement('a')
+                    x.className = 'backref-n'; x.href = '#' + a.parentElement.id
+                    x.textContent = String.fromCharCode(97 + (k % 26))
+                    x.title = 'Jump to use ' + (k + 1) + ' of ' + as.length
+                    box.append(x, ' ')
+                })
+            }
+            li.prepend(box, ' ')
+        })
+    }
+
+    function breadcrumb(main, info) {
+        const h1 = main.querySelector('h1')
+        if (!h1 || main.querySelector('.wiki-crumbs')) return
+        const nav = document.createElement('nav')
+        nav.className = 'wiki-crumbs'; nav.setAttribute('aria-label', 'Breadcrumb')
+        const parts = [{ title: 'QoF Wiki', slug: '/' }, ...info.chain.filter(c => c.slug !== '/'), { title: info.title }]
+        parts.forEach((c, i) => {
+            if (i) nav.append(Object.assign(document.createElement('span'), { className: 'sep', textContent: '\u203a' }))
+            if (c.slug && i < parts.length - 1) nav.appendChild(Object.assign(document.createElement('a'), { href: c.slug, textContent: c.title }))
+            else nav.appendChild(Object.assign(document.createElement('span'), { className: 'here', textContent: c.title }))
+        })
+        h1.before(nav)
+    }
+
+    function pager(main, info) {
+        const links = [...document.querySelectorAll('.nav-link[data-slug]')]
+        const i = links.indexOf(info.link)
+        if (i < 0 || links.length < 2) return
+        const mk = (a, dir) => {
+            if (!a) return Object.assign(document.createElement('span'), { className: 'pager-empty' })
+            const x = document.createElement('a')
+            x.className = 'pager-' + dir; x.href = a.dataset.slug
+            const t = a.querySelector('.nav-link-text')?.textContent.trim() || a.textContent.trim()
+            x.innerHTML = '<small></small><span></span>'
+            x.firstChild.textContent = dir === 'prev' ? '\u2190 Previous page' : 'Next page \u2192'
+            x.lastChild.textContent = t
+            return x
+        }
+        const box = document.createElement('nav')
+        box.className = 'pager'; box.setAttribute('aria-label', 'Page navigation')
+        box.append(mk(links[i - 1], 'prev'), mk(links[i + 1], 'next'))
+        main.appendChild(box)
+    }
+
     function apply(root) {
         if (!root || root.querySelector(':scope > .wiki-tabs')) return
         const main = root.querySelector('main')
@@ -104,6 +186,9 @@
             sub.textContent = 'From QoF Wiki, the Quality of Feature documentation'
             h1.after(sub)
         }
+        citations(main, { list: 'references', cls: 'reference', ref: 'ref', cite: 'cite', label: n => '[' + n + ']' })
+        citations(main, { list: 'notes', cls: 'note', ref: 'note', cite: 'cite-note', label: n => '[note ' + n + ']' })
+        if (info.slug !== '/') breadcrumb(main, info)
         const toc = buildToc(main)
         if (toc) {
             const firstH2 = main.querySelector('h2')
@@ -111,6 +196,7 @@
         }
 
         if (info) {
+            pager(main, info)
             const container = info.item.classList.contains('has-children') || info.item.querySelector(':scope > .nav-children')
                 ? info.item : info.parentItem
             if (container) {

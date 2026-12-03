@@ -1,4 +1,3 @@
-// Minecraft-wiki style recipe boxes: hover tooltip, cycling tag slots, sprite fallback
 (function () {
     const IMG = 'https://minecraft.wiki/images/Invicon_'
     const WIKI = 'https://minecraft.wiki/w/'
@@ -14,31 +13,77 @@
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount)
 
     const slotOf = e => e.target.closest && e.target.closest('.invslot-item[data-name]')
+    const HEX = {
+        0: '000000', 1: '0000aa', 2: '00aa00', 3: '00aaaa', 4: 'aa0000', 5: 'aa00aa', 6: 'ffaa00', 7: 'aaaaaa',
+        8: '555555', 9: '5555ff', a: '55ff55', b: '55ffff', c: 'ff5555', d: 'ff55ff', e: 'ffff55', f: 'ffffff'
+    }
+    const BEDROCK_HEX = {
+        g: 'ddd605', h: 'e3d4d1', i: 'cecaca', j: '443a3b', m: '971607', n: 'b4684d',
+        p: 'deb12d', q: '47a036', s: '2cbaa8', t: '21497b', u: '9a5cc6', v: 'eb7114'
+    }
+    const shadowOf = hex => {
+        const n = parseInt(hex, 16)
+        return '#' + ((n & 0xfcfcfc) >> 2).toString(16).padStart(6, '0')
+    }
+    const paint = (map, out = {}) => { for (const k in map) out[k] = ['#' + map[k], shadowOf(map[k])]; return out }
+    const COLORS = { java: paint(HEX), bedrock: paint(BEDROCK_HEX, paint(HEX)) }
+    const RARITY = { common: 'f', uncommon: 'e', rare: 'b', epic: 'd' }
+    const FORMAT = { java: 'klmnor', bedrock: 'klor' }
+    const CODE = /[§&]([0-9a-vr])/gi
+    const edition = el => (el && el.closest('[data-edition]')?.dataset.edition) === 'java' ? 'java' : 'bedrock'
+    const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&?@'
 
-    // Minecraft colour codes (&7 etc.), as used by the wiki's minetip
-    const COLORS = { 0: '#000', 1: '#0000aa', 2: '#00aa00', 3: '#00aaaa', 4: '#aa0000', 5: '#aa00aa', 6: '#ffaa00', 7: '#aaa', 8: '#555', 9: '#5555ff', a: '#55ff55', b: '#55ffff', c: '#ff5555', d: '#ff55ff', e: '#ffff55', f: '#fff' }
-    function line(text, base) {
+    function line(text, base, ed = 'bedrock') {
         const row = document.createElement('span')
         row.style.display = 'block'
-        let color = base
-        text.split(/&([0-9a-fr])/).forEach((part, i) => {
-            if (i % 2) { color = part === 'r' ? base : COLORS[part]; return }
-            if (!part) return
+        const table = COLORS[ed], fmts = FORMAT[ed]
+        let color = base, f = {}
+        text = String(text).replace(/\u00a7/g, '&')
+        let last = 0, m
+        CODE.lastIndex = 0
+        const put = chunk => {
+            if (!chunk) return
             const s = document.createElement('span')
-            s.textContent = part
-            if (color) s.style.color = color
+            s.className = 'mc-t' + (f.l ? ' mc-b' : '') + (f.o ? ' mc-i' : '') + (f.n ? ' mc-u' : '') + (f.m ? ' mc-s' : '') + (f.k ? ' mc-k' : '')
+            s.textContent = chunk
+            if (f.l) s.dataset.t = chunk
+            if (f.k) s.dataset.raw = chunk
+            if (color) { s.style.setProperty('--c', color[0]); s.style.setProperty('--s', color[1]) }
             row.appendChild(s)
-        })
+        }
+        while ((m = CODE.exec(text))) {
+            const c = m[1].toLowerCase()
+            const isFmt = fmts.includes(c)
+            if (!isFmt && c !== 'r' && !table[c]) continue
+            put(text.slice(last, m.index))
+            last = m.index + m[0].length
+            if (c === 'r') { color = base; f = {} }
+            else if (isFmt) f[c] = true
+            else { color = table[c]; if (ed === 'java') f = {} }
+        }
+        put(text.slice(last))
         return row
     }
+
+    function render(text, base, ed) {
+        const frag = document.createDocumentFragment()
+        String(text).split(/<br\s*\/?>|\n/i).forEach(t => frag.appendChild(line(t, base, ed)))
+        return frag
+    }
+    const WHITE = COLORS.bedrock.f, GREY = COLORS.bedrock[7]
+
     function show(el, x, y) {
-        const d = el.dataset
-        tip.replaceChildren(line(d.minetipTitle || d.name, '#fff'))
-        if (d.minetipText) d.minetipText.split(/<br\s*\/?>|\n/i).forEach(t => tip.appendChild(line(t, '#aaa')))
-        if (d.tag) tip.appendChild(line('&7' + d.tag, '#aaa'))
+        const d = el.dataset, ed = edition(el)
+        const nameBase = COLORS[ed][RARITY[d.rarity] || 'f']
+
+        tip.replaceChildren(line(d.minetipTitle || d.name, nameBase, ed))
+        if (d.minetipText) d.minetipText.split(/<br\s*\/?>|\n/i).forEach(t => tip.appendChild(line(t, GREY, ed)))
+        if (d.tag) tip.appendChild(line(d.tag, GREY, ed))
         tip.hidden = false
         move(x, y)
+        scramble()
     }
+
     function move(x, y) {
         const w = tip.offsetWidth, h = tip.offsetHeight
         let l = x + 14, t = y - 34
@@ -48,13 +93,12 @@
         tip.style.left = l + 'px'
         tip.style.top = t + 'px'
     }
-    const hide = () => { tip.hidden = true }
+    const hide = () => { tip.hidden = true; clearInterval(kTimer) }
 
     document.addEventListener('mouseover', e => { const s = slotOf(e); if (s) show(s, e.clientX, e.clientY) })
     document.addEventListener('mousemove', e => { if (!tip.hidden && slotOf(e)) move(e.clientX, e.clientY) })
     document.addEventListener('mouseout', e => { if (slotOf(e)) hide() })
     document.addEventListener('scroll', hide, { passive: true })
-    // touch: tap a slot to peek at the name
     document.addEventListener('touchstart', e => {
         const s = slotOf(e)
         if (!s) return hide()
@@ -63,7 +107,28 @@
         clearTimeout(show.t); show.t = setTimeout(hide, 1800)
     }, { passive: true })
 
-    // sprite failed to load: try fallback sprite once, then draw a coloured tile
+    let kTimer = 0
+    function scramble() {
+        clearInterval(kTimer)
+        const els = tip.querySelectorAll('.mc-k')
+        if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        kTimer = setInterval(() => {
+            if (tip.hidden) return clearInterval(kTimer)
+            els.forEach(e => { e.textContent = [...e.dataset.raw].map(c => c === ' ' ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('') })
+        }, 60)
+    }
+
+    function renderAll(root) {
+        (root || document).querySelectorAll('.mctext[data-mc]').forEach(el => {
+            el.replaceChildren(render(el.dataset.mc, WHITE, edition(el)))
+            el.removeAttribute('data-mc')
+        })
+    }
+
+    window.QoFMC = { render, line, renderAll, colors: COLORS, shadowOf }
+    renderAll()
+    new MutationObserver(() => renderAll()).observe(document.body || document.documentElement, { childList: true, subtree: true })
+
     document.addEventListener('error', e => {
         const img = e.target
         if (!(img instanceof HTMLImageElement) || !img.closest('.mcui, .mcitem')) return
@@ -84,7 +149,6 @@
         img.replaceWith(tile)
     }, true)
 
-    // tag slots (data-names="A|B|C") rotate through their items once a second
     let step = 0
     function setSlot(el, name) {
         el.dataset.name = name
@@ -97,11 +161,12 @@
         a.replaceChildren(img)
         if (NOLINK.test(name)) a.removeAttribute('href'); else a.href = WIKI + us(name)
     }
+
     function tick() {
         step++
         document.querySelectorAll('.mcui').forEach(ui => {
             if (ui.matches(':hover')) return
-            ui.querySelectorAll('.invslot-item[data-names]').forEach(el => {
+            ui.querySelectorAll('.invslot-item[data-names]:not([data-tag="Any fuel"])').forEach(el => {
                 const list = el._names || (el._names = el.dataset.names.split('|'))
                 const name = list[step % list.length]
                 if (name !== el.dataset.name) setSlot(el, name)
