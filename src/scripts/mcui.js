@@ -150,26 +150,59 @@
     }, true)
 
     let step = 0
-    function setSlot(el, name) {
-        el.dataset.name = name
+    const sprites = new Map()
+    function preload(name) {
+        let rec = sprites.get(name)
+        if (!rec) {
+            const im = new Image()
+            im.decoding = 'async'
+            im.src = icon(name)
+            rec = { im, ready: (im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no })).then(() => true, () => false) }
+            sprites.set(name, rec)
+        }
+        return rec.ready
+    }
+
+    async function setSlot(el, name) {
+        el._want = name
+        const ok = await preload(name)
+        if (el._want !== name) return
         const a = el.querySelector('.mcu-ico')
         if (!a) return
-        const img = document.createElement('img')
-        img.src = icon(name)
-        img.alt = name
-        img.width = img.height = 32
-        a.replaceChildren(img)
+        el.dataset.name = name
+        let img = a.querySelector('img')
+        if (!img || !ok) {
+            img = document.createElement('img')
+            img.width = img.height = 32
+            img.alt = name
+            img.src = icon(name)
+            a.replaceChildren(img)
+        } else {
+            delete img.dataset.fbTried
+            img.alt = name
+            img.src = icon(name)
+        }
         if (NOLINK.test(name)) a.removeAttribute('href'); else a.href = WIKI + us(name)
     }
+
+    const seen = new WeakSet()
+    const io = 'IntersectionObserver' in window
+        ? new IntersectionObserver(es => es.forEach(e => { e.target._vis = e.isIntersecting }), { rootMargin: '120px' })
+        : null
 
     function tick() {
         step++
         document.querySelectorAll('.mcui').forEach(ui => {
-            if (ui.matches(':hover')) return
+            if (io && !seen.has(ui)) { seen.add(ui); ui._vis = false; io.observe(ui) }
+            if (io && !ui._vis) return
+            const hovered = ui.matches(':hover')
             ui.querySelectorAll('.invslot-item[data-names]:not([data-tag="Any fuel"])').forEach(el => {
                 const list = el._names || (el._names = el.dataset.names.split('|'))
-                const name = list[step % list.length]
-                if (name !== el.dataset.name) setSlot(el, name)
+                if (!hovered) {
+                    const name = list[step % list.length]
+                    if (name !== el.dataset.name && name !== el._want) setSlot(el, name)
+                }
+                preload(list[(step + 1) % list.length])
             })
         })
     }

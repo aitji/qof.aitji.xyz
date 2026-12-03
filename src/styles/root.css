@@ -143,6 +143,12 @@
     --misc-green: #c6efce;
     --misc-lime: #5dcc5d;
     --misc-cyan: #dfdfff;
+
+    /* mc */
+    --font-mc: 'Minecraft Seven v2', 'Minecraft', var(--font-mono), monospace;
+    --mc-px: 2px;
+    --mc-white: #fff;
+    --mc-white-shadow: #3f3f3f;
 }
 
 html[data-theme="dark"] {
@@ -211,4 +217,13 @@ html[data-theme="dark"] {
     --misc-green: #3b533c;
     --misc-lime: #29542c;
     --misc-cyan: #242f2e;
+}
+
+@font-face {
+    font-family: 'Minecraft Seven v2';
+    src: url('/fonts/Minecraft-Seven_v2.woff2') format('woff2'),
+        url('/fonts/Minecraft-Seven_v2.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }

@@ -1,25 +1,3 @@
-/*
- * UI font: "Minecraft Seven v2", the vector build of the in-game (Mojangles-style) font that Mojang ships on
- * minecraft.net. Its pixel grid is 1/8 em, so every size below is a multiple of 8px (8 = 1x, 16 = 2x GUI scale)
- * and 1 "GUI pixel" = 2px. That keeps glyph edges and the 1px text shadow on the grid.
- */
-@font-face {
-    font-family: 'Minecraft Seven v2';
-    src: url('/fonts/Minecraft-Seven_v2.woff2') format('woff2'),
-        url('/fonts/Minecraft-Seven_v2.woff') format('woff');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-:root {
-    --font-mc: 'Minecraft Seven v2', 'Minecraft', var(--font-mono), monospace;
-    --mc-px: 2px;
-    /* default tooltip colours: name is white (&f), body lines grey (&7), shadows are colour / 4 */
-    --mc-white: #fff;
-    --mc-white-shadow: #3f3f3f;
-}
-
 .mcui,
 #mcui-tip,
 .mctext {
@@ -49,7 +27,6 @@
     text-decoration: none;
 }
 
-/* GUI panel */
 .mcui {
     --mc-panel: #c6c6c6;
     --mc-slot: #8b8b8b;
@@ -76,7 +53,7 @@
 .mcui-title {
     grid-column: 1 / -1;
     font: 400 16px/1 var(--font-mc);
-    color: #404040; /* container titles have no shadow in vanilla */
+    color: #404040;
     letter-spacing: 0;
     padding: 0 0 2px 0;
     user-select: none;
@@ -102,145 +79,10 @@
     position: relative;
     width: 44px;
     height: 32px;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 16%22 width=%2244%22 height=%2232%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%23ffffff%22 d=%22M14 0h1v15h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M15 1h1v13h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M16 2h1v11h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M17 3h1v9h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M18 4h1v7h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M19 5h1v5h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M0 6h14v3h-14z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M20 6h1v3h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M21 7h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M21 8h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M0 9h14v1h-14z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M20 9h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M19 10h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M18 11h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M17 12h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M16 13h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M15 14h1v1h-1z%22/%3E%3Cpath fill=%22%23686868%22 d=%22M14 15h1v1h-1z%22/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    image-rendering: pixelated;
 }
 
-.mcui-arrow::before {
-    content: '';
-    position: absolute;
-    left: -2px;
-    top: -2px;
-    width: 2px;
-    height: 2px;
-    box-shadow:
-        30px 2px 0 0 rgb(255,255,255),
-        30px 4px 0 0 rgb(255,255,255),
-        32px 4px 0 0 rgb(255,255,255),
-        30px 6px 0 0 rgb(255,255,255),
-        32px 6px 0 0 rgb(255,255,255),
-        34px 6px 0 0 rgb(255,255,255),
-        30px 8px 0 0 rgb(255,255,255),
-        32px 8px 0 0 rgb(255,255,255),
-        34px 8px 0 0 rgb(255,255,255),
-        36px 8px 0 0 rgb(255,255,255),
-        30px 10px 0 0 rgb(255,255,255),
-        32px 10px 0 0 rgb(255,255,255),
-        34px 10px 0 0 rgb(255,255,255),
-        36px 10px 0 0 rgb(255,255,255),
-        38px 10px 0 0 rgb(255,255,255),
-        30px 12px 0 0 rgb(255,255,255),
-        32px 12px 0 0 rgb(255,255,255),
-        34px 12px 0 0 rgb(255,255,255),
-        36px 12px 0 0 rgb(255,255,255),
-        38px 12px 0 0 rgb(255,255,255),
-        40px 12px 0 0 rgb(255,255,255),
-        2px 14px 0 0 rgb(255,255,255),
-        4px 14px 0 0 rgb(255,255,255),
-        6px 14px 0 0 rgb(255,255,255),
-        8px 14px 0 0 rgb(255,255,255),
-        10px 14px 0 0 rgb(255,255,255),
-        12px 14px 0 0 rgb(255,255,255),
-        14px 14px 0 0 rgb(255,255,255),
-        16px 14px 0 0 rgb(255,255,255),
-        18px 14px 0 0 rgb(255,255,255),
-        20px 14px 0 0 rgb(255,255,255),
-        22px 14px 0 0 rgb(255,255,255),
-        24px 14px 0 0 rgb(255,255,255),
-        26px 14px 0 0 rgb(255,255,255),
-        28px 14px 0 0 rgb(255,255,255),
-        30px 14px 0 0 rgb(255,255,255),
-        32px 14px 0 0 rgb(255,255,255),
-        34px 14px 0 0 rgb(255,255,255),
-        36px 14px 0 0 rgb(255,255,255),
-        38px 14px 0 0 rgb(255,255,255),
-        40px 14px 0 0 rgb(255,255,255),
-        42px 14px 0 0 rgb(255,255,255),
-        2px 16px 0 0 rgb(255,255,255),
-        4px 16px 0 0 rgb(255,255,255),
-        6px 16px 0 0 rgb(255,255,255),
-        8px 16px 0 0 rgb(255,255,255),
-        10px 16px 0 0 rgb(255,255,255),
-        12px 16px 0 0 rgb(255,255,255),
-        14px 16px 0 0 rgb(255,255,255),
-        16px 16px 0 0 rgb(255,255,255),
-        18px 16px 0 0 rgb(255,255,255),
-        20px 16px 0 0 rgb(255,255,255),
-        22px 16px 0 0 rgb(255,255,255),
-        24px 16px 0 0 rgb(255,255,255),
-        26px 16px 0 0 rgb(255,255,255),
-        28px 16px 0 0 rgb(255,255,255),
-        30px 16px 0 0 rgb(255,255,255),
-        32px 16px 0 0 rgb(255,255,255),
-        34px 16px 0 0 rgb(255,255,255),
-        36px 16px 0 0 rgb(255,255,255),
-        38px 16px 0 0 rgb(255,255,255),
-        40px 16px 0 0 rgb(255,255,255),
-        42px 16px 0 0 rgb(255,255,255),
-        44px 16px 0 0 rgb(255,255,255),
-        2px 18px 0 0 rgb(255,255,255),
-        4px 18px 0 0 rgb(255,255,255),
-        6px 18px 0 0 rgb(255,255,255),
-        8px 18px 0 0 rgb(255,255,255),
-        10px 18px 0 0 rgb(255,255,255),
-        12px 18px 0 0 rgb(255,255,255),
-        14px 18px 0 0 rgb(255,255,255),
-        16px 18px 0 0 rgb(255,255,255),
-        18px 18px 0 0 rgb(255,255,255),
-        20px 18px 0 0 rgb(255,255,255),
-        22px 18px 0 0 rgb(255,255,255),
-        24px 18px 0 0 rgb(255,255,255),
-        26px 18px 0 0 rgb(255,255,255),
-        28px 18px 0 0 rgb(255,255,255),
-        30px 18px 0 0 rgb(255,255,255),
-        32px 18px 0 0 rgb(255,255,255),
-        34px 18px 0 0 rgb(255,255,255),
-        36px 18px 0 0 rgb(255,255,255),
-        38px 18px 0 0 rgb(255,255,255),
-        40px 18px 0 0 rgb(255,255,255),
-        42px 18px 0 0 rgb(255,255,255),
-        44px 18px 0 0 rgb(104,104,104),
-        2px 20px 0 0 rgb(104,104,104),
-        4px 20px 0 0 rgb(104,104,104),
-        6px 20px 0 0 rgb(104,104,104),
-        8px 20px 0 0 rgb(104,104,104),
-        10px 20px 0 0 rgb(104,104,104),
-        12px 20px 0 0 rgb(104,104,104),
-        14px 20px 0 0 rgb(104,104,104),
-        16px 20px 0 0 rgb(104,104,104),
-        18px 20px 0 0 rgb(104,104,104),
-        20px 20px 0 0 rgb(104,104,104),
-        22px 20px 0 0 rgb(104,104,104),
-        24px 20px 0 0 rgb(104,104,104),
-        26px 20px 0 0 rgb(104,104,104),
-        28px 20px 0 0 rgb(104,104,104),
-        30px 20px 0 0 rgb(255,255,255),
-        32px 20px 0 0 rgb(255,255,255),
-        34px 20px 0 0 rgb(255,255,255),
-        36px 20px 0 0 rgb(255,255,255),
-        38px 20px 0 0 rgb(255,255,255),
-        40px 20px 0 0 rgb(255,255,255),
-        42px 20px 0 0 rgb(104,104,104),
-        30px 22px 0 0 rgb(255,255,255),
-        32px 22px 0 0 rgb(255,255,255),
-        34px 22px 0 0 rgb(255,255,255),
-        36px 22px 0 0 rgb(255,255,255),
-        38px 22px 0 0 rgb(255,255,255),
-        40px 22px 0 0 rgb(104,104,104),
-        30px 24px 0 0 rgb(255,255,255),
-        32px 24px 0 0 rgb(255,255,255),
-        34px 24px 0 0 rgb(255,255,255),
-        36px 24px 0 0 rgb(255,255,255),
-        38px 24px 0 0 rgb(104,104,104),
-        30px 26px 0 0 rgb(255,255,255),
-        32px 26px 0 0 rgb(255,255,255),
-        34px 26px 0 0 rgb(255,255,255),
-        36px 26px 0 0 rgb(104,104,104),
-        30px 28px 0 0 rgb(255,255,255),
-        32px 28px 0 0 rgb(255,255,255),
-        34px 28px 0 0 rgb(104,104,104),
-        30px 30px 0 0 rgb(255,255,255),
-        32px 30px 0 0 rgb(104,104,104),
-        30px 32px 0 0 rgb(104,104,104);
-}
 
 .mcui-arrow br {
     display: none;
@@ -253,136 +95,10 @@
     height: 28px;
     margin: 4px 0;
     left: -2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 14 14%22 width=%2228%22 height=%2228%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%23c8564b%22 d=%22M1 0h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M11 0h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M2 1h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M6 1h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M10 1h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M1 3h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M7 3h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M11 3h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M6 5h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M0 6h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M12 6h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M2 7h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M5 7h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M10 7h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M7 8h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M0 10h1v1h-1z%22/%3E%3Cpath fill=%22%23c8564b%22 d=%22M12 10h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M1 1h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M11 1h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M2 2h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M6 2h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M10 2h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M1 4h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M7 4h1v3h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M11 4h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M2 6h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M10 6h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M0 7h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M12 7h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M5 8h1v2h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M2 9h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M10 9h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M0 12h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M2 12h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M5 12h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M10 12h1v1h-1z%22/%3E%3Cpath fill=%22%23f4b941%22 d=%22M12 12h1v1h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M12 1h1v2h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M3 3h1v5h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M8 5h1v5h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M12 5h1v1h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M13 7h1v4h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M2 8h1v1h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M7 9h1v2h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M3 10h1v4h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M12 11h1v1h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M8 12h1v2h-1z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M1 13h2v1h-2z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M6 13h2v1h-2z%22/%3E%3Cpath fill=%22%238b8b8b%22 d=%22M11 13h3v1h-3z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M2 3h1v2h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M6 3h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M10 3h1v2h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M1 5h1v2h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M11 5h1v3h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M6 6h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M7 7h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M0 8h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M6 8h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M12 8h1v2h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M2 10h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M5 10h1v2h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M10 10h1v1h-1z%22/%3E%3Cpath fill=%22%23feff59%22 d=%22M7 11h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M2 5h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M10 5h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M1 7h1v6h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M6 7h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M11 8h1v5h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M0 9h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M6 9h1v4h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M2 11h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M10 11h1v1h-1z%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M7 12h1v1h-1z%22/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    image-rendering: pixelated;
 }
 
-.mcui-fire::before {
-    content: '';
-    position: absolute;
-    left: -2px;
-    top: -2px;
-    width: 2px;
-    height: 2px;
-    box-shadow:
-        4px 2px 0 0 rgb(200,86,75),
-        24px 2px 0 0 rgb(200,86,75),
-        4px 4px 0 0 rgb(244,185,65),
-        6px 4px 0 0 rgb(200,86,75),
-        14px 4px 0 0 rgb(200,86,75),
-        22px 4px 0 0 rgb(200,86,75),
-        24px 4px 0 0 rgb(244,185,65),
-        26px 4px 0 0 rgb(139,139,139),
-        6px 6px 0 0 rgb(244,185,65),
-        14px 6px 0 0 rgb(244,185,65),
-        22px 6px 0 0 rgb(244,185,65),
-        26px 6px 0 0 rgb(139,139,139),
-        4px 8px 0 0 rgb(200,86,75),
-        6px 8px 0 0 rgb(254,255,89),
-        8px 8px 0 0 rgb(139,139,139),
-        14px 8px 0 0 rgb(254,255,89),
-        16px 8px 0 0 rgb(200,86,75),
-        22px 8px 0 0 rgb(254,255,89),
-        24px 8px 0 0 rgb(200,86,75),
-        4px 10px 0 0 rgb(244,185,65),
-        6px 10px 0 0 rgb(254,255,89),
-        8px 10px 0 0 rgb(139,139,139),
-        16px 10px 0 0 rgb(244,185,65),
-        22px 10px 0 0 rgb(254,255,89),
-        24px 10px 0 0 rgb(244,185,65),
-        4px 12px 0 0 rgb(254,255,89),
-        6px 12px 0 0 rgb(255,255,255),
-        8px 12px 0 0 rgb(139,139,139),
-        14px 12px 0 0 rgb(200,86,75),
-        16px 12px 0 0 rgb(244,185,65),
-        18px 12px 0 0 rgb(139,139,139),
-        22px 12px 0 0 rgb(255,255,255),
-        24px 12px 0 0 rgb(254,255,89),
-        26px 12px 0 0 rgb(139,139,139),
-        2px 14px 0 0 rgb(200,86,75),
-        4px 14px 0 0 rgb(254,255,89),
-        6px 14px 0 0 rgb(244,185,65),
-        8px 14px 0 0 rgb(139,139,139),
-        14px 14px 0 0 rgb(254,255,89),
-        16px 14px 0 0 rgb(244,185,65),
-        18px 14px 0 0 rgb(139,139,139),
-        22px 14px 0 0 rgb(244,185,65),
-        24px 14px 0 0 rgb(254,255,89),
-        26px 14px 0 0 rgb(200,86,75),
-        2px 16px 0 0 rgb(244,185,65),
-        4px 16px 0 0 rgb(255,255,255),
-        6px 16px 0 0 rgb(200,86,75),
-        8px 16px 0 0 rgb(139,139,139),
-        12px 16px 0 0 rgb(200,86,75),
-        14px 16px 0 0 rgb(255,255,255),
-        16px 16px 0 0 rgb(254,255,89),
-        18px 16px 0 0 rgb(139,139,139),
-        22px 16px 0 0 rgb(200,86,75),
-        24px 16px 0 0 rgb(254,255,89),
-        26px 16px 0 0 rgb(244,185,65),
-        28px 16px 0 0 rgb(139,139,139),
-        2px 18px 0 0 rgb(254,255,89),
-        4px 18px 0 0 rgb(255,255,255),
-        6px 18px 0 0 rgb(139,139,139),
-        12px 18px 0 0 rgb(244,185,65),
-        14px 18px 0 0 rgb(254,255,89),
-        16px 18px 0 0 rgb(200,86,75),
-        18px 18px 0 0 rgb(139,139,139),
-        24px 18px 0 0 rgb(255,255,255),
-        26px 18px 0 0 rgb(254,255,89),
-        28px 18px 0 0 rgb(139,139,139),
-        2px 20px 0 0 rgb(255,255,255),
-        4px 20px 0 0 rgb(255,255,255),
-        6px 20px 0 0 rgb(244,185,65),
-        12px 20px 0 0 rgb(244,185,65),
-        14px 20px 0 0 rgb(255,255,255),
-        16px 20px 0 0 rgb(139,139,139),
-        18px 20px 0 0 rgb(139,139,139),
-        22px 20px 0 0 rgb(244,185,65),
-        24px 20px 0 0 rgb(255,255,255),
-        26px 20px 0 0 rgb(254,255,89),
-        28px 20px 0 0 rgb(139,139,139),
-        2px 22px 0 0 rgb(200,86,75),
-        4px 22px 0 0 rgb(255,255,255),
-        6px 22px 0 0 rgb(254,255,89),
-        8px 22px 0 0 rgb(139,139,139),
-        12px 22px 0 0 rgb(254,255,89),
-        14px 22px 0 0 rgb(255,255,255),
-        16px 22px 0 0 rgb(139,139,139),
-        22px 22px 0 0 rgb(254,255,89),
-        24px 22px 0 0 rgb(255,255,255),
-        26px 22px 0 0 rgb(200,86,75),
-        28px 22px 0 0 rgb(139,139,139),
-        4px 24px 0 0 rgb(255,255,255),
-        6px 24px 0 0 rgb(255,255,255),
-        8px 24px 0 0 rgb(139,139,139),
-        12px 24px 0 0 rgb(254,255,89),
-        14px 24px 0 0 rgb(255,255,255),
-        16px 24px 0 0 rgb(254,255,89),
-        22px 24px 0 0 rgb(255,255,255),
-        24px 24px 0 0 rgb(255,255,255),
-        26px 24px 0 0 rgb(139,139,139),
-        2px 26px 0 0 rgb(244,185,65),
-        4px 26px 0 0 rgb(255,255,255),
-        6px 26px 0 0 rgb(244,185,65),
-        8px 26px 0 0 rgb(139,139,139),
-        12px 26px 0 0 rgb(244,185,65),
-        14px 26px 0 0 rgb(255,255,255),
-        16px 26px 0 0 rgb(255,255,255),
-        18px 26px 0 0 rgb(139,139,139),
-        22px 26px 0 0 rgb(244,185,65),
-        24px 26px 0 0 rgb(255,255,255),
-        26px 26px 0 0 rgb(244,185,65),
-        4px 28px 0 0 rgb(139,139,139),
-        6px 28px 0 0 rgb(139,139,139),
-        8px 28px 0 0 rgb(139,139,139),
-        14px 28px 0 0 rgb(139,139,139),
-        16px 28px 0 0 rgb(139,139,139),
-        18px 28px 0 0 rgb(139,139,139),
-        24px 28px 0 0 rgb(139,139,139),
-        26px 28px 0 0 rgb(139,139,139),
-        28px 28px 0 0 rgb(139,139,139);
-}
-
-/* panel bevel corners: the wiki texture has mixed-grey corner texels, not CSS miter joins */
 .mcui::before,
 .mcui::after {
     content: '';
@@ -404,7 +120,6 @@
     background: #c1c1c1;
 }
 
-/* slot */
 .invslot {
     --s: 36px;
     position: relative;
@@ -420,7 +135,6 @@
     justify-content: center;
 }
 
-/* slot corners: top-right and bottom-left texels are grey (#8b8b8b) in the wiki texture */
 .invslot::before {
     content: '';
     position: absolute;
@@ -474,7 +188,6 @@
     bottom: -14px;
 }
 
-/* sprite that failed to load: coloured tile with initials */
 .mcui-missing {
     display: flex;
     align-items: center;
@@ -500,7 +213,6 @@
     vertical-align: -3px;
 }
 
-/* caption under a recipe */
 .mcui-note {
     display: block;
     margin-top: 3px;
@@ -521,7 +233,6 @@
     margin: 0.6rem 0;
 }
 
-/* inline item: sprite + name, like {{ItemLink}} */
 .mcitem {
     display: inline-flex;
     align-items: center;
@@ -566,12 +277,6 @@
     color: var(--color-text-3);
 }
 
-/*
- * tooltip: the real purpleBorder.png (16x16, nineslice_size 4 -> see /img/ui/purpleBorder.json) drawn as a
- * 9-slice with border-image. slice 4 = nineslice_size, width 8px = 4 GUI px at 2x, "stretch" = Mojang's
- * stretch mode; "fill" paints the centre. The art lives on ::before so only the box (not the text) is
- * slightly see-through, like in game.
- */
 #mcui-tip {
     position: fixed;
     z-index: 2000;
@@ -612,24 +317,16 @@
     display: none;
 }
 
-/* the item name keeps a 2 GUI px gap above the lore, as in game */
 #mcui-tip>span:first-child:not(:last-child) {
     margin-bottom: 4px;
 }
 
-/*
- * formatting-code text (see mcui.js): --c is the colour, --s its shadow (colour / 4).
- * Bold = the glyph drawn twice, 1 GUI px apart; italic is a synthetic slant; shadow offset is 1 GUI px.
- */
 .mc-t {
     color: var(--c, var(--mc-white));
     text-shadow: var(--mc-px) var(--mc-px) 0 var(--s, var(--mc-white-shadow));
 }
 
 .mc-b {
-    /* Bold (§l): the colour copy sits 1px right of the glyph, so the two overlap with no gap
-       (the old 2px copy with letter-spacing showed a visible seam). The drop shadow stays 2px down,
-       under both copies. Zero blur keeps the pixel edges crisp. */
     letter-spacing: 0;
     text-shadow:
         var(--mc-bold-x, 1px) 0 0 var(--c, var(--mc-white)),
@@ -656,7 +353,6 @@
     text-decoration-line: underline line-through;
 }
 
-/* inline formatted text on wiki pages: <span class="mctext" data-mc="&6Gold &lbold"></span> */
 .mctext {
     display: inline-block;
     font-size: 16px;
@@ -671,7 +367,6 @@
     display: block;
 }
 
-/* tables holding recipe boxes */
 .mc-recipes td,
 .mc-recipes th {
     vertical-align: middle;
@@ -681,7 +376,6 @@
     width: 1%;
 }
 
-/* grouped recipes: one product, every ingredient as a slot (wiki Gear table) */
 .mc-group td {
     vertical-align: middle;
 }
