@@ -11,7 +11,8 @@
     "build_http": "npx serve public",
     "build_https": "npx serve public --ssl-cert localhost+2.pem --ssl-key localhost+2-key.pem",
     "http": "node server.js",
-    "https": "node server.js --https"
+    "https": "node server.js --https",
+    "preview": "node build.js && npx serve public"
   },
   "imports": {
     "#api/*": "./api/*"
@@ -23,11 +24,12 @@
     "esbuild": "^0.28.2",
     "html-minifier-terser": "^7.2.0",
     "ignore": "^7.0.14",
-    "terser": "^5.51.2",
+    "terser": "^5.51.2"
+  },
+  "devDependencies": {
     "vercel": "^65.12.1"
   },
   "allowScripts": {
-    "esbuild@0.27.7": true,
-    "esbuild@0.27.0": true
+    "esbuild@0.27.7": true
   }
 }

@@ -2,7 +2,6 @@
     const ISSUES = 'https://github.com/aitji/QoF/issues'
     const LOG = '/w/Changelog'
 
-    const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
     function activeInfo() {
         const link = document.querySelector('.nav-link.active')
         if (!link) return null
@@ -30,44 +29,53 @@
         return ISSUES + '/new?' + Object.entries(q).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&')
     }
 
-    function buildToc(main) {
-        const heads = [...main.querySelectorAll('h2, h3, h4')].filter(h => !h.closest('details:not([open])'))
-        if (heads.length < 3) return null
-        const used = new Set([...main.querySelectorAll('[id]')].map(e => e.id))
-        const toc = document.createElement('div')
-        toc.className = 'toc'
-        toc.innerHTML = '<div class="toc-title">Contents <button type="button" class="toc-toggle">[hide]</button></div>'
-        const counters = [0, 0, 0]
-        let root = document.createElement('ol'), stack = [{ level: 2, ol: root }]
-        heads.forEach(h => {
-            const level = Number(h.tagName[1])
-            if (!h.id) {
-                let id = slugify(h.textContent), n = 2, base = id
-                while (used.has(id)) id = base + '-' + n++
-                h.id = id; used.add(id)
-            }
-            while (stack.length > 1 && stack[stack.length - 1].level >= level) stack.pop()
-            let top = stack[stack.length - 1]
-            if (top.level < level) {
-                const lastLi = top.ol.lastElementChild
-                const ol = document.createElement('ol')
-                    ; (lastLi || top.ol).appendChild(ol)
-                top = { level, ol }; stack.push(top)
-            }
-            const depth = stack.length - 1
-            counters[depth]++; for (let i = depth + 1; i < 3; i++) counters[i] = 0
-            const num = counters.slice(0, depth + 1).join('.')
-            const li = document.createElement('li')
-            li.innerHTML = '<a href="#' + h.id + '"><span class="toc-num">' + num + '</span><span class="toc-text"></span></a>'
-            li.querySelector('.toc-text').textContent = h.textContent
-            top.ol.appendChild(li)
+    function tocActions(info) {
+        const box = document.createElement('div')
+        box.className = 'toc-actions'
+        const report = Object.assign(document.createElement('a'), { className: 'toc-action', href: reportUrl(info), target: '_blank', rel: 'noopener', title: 'Open a GitHub issue prefilled with this page', textContent: 'Report a problem' })
+        const top = Object.assign(document.createElement('button'), { className: 'toc-action', type: 'button', textContent: 'Back to top' })
+        top.addEventListener('click', () => {
+            window.aToc?.instance?.close()
+            window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
         })
-        toc.appendChild(root)
-        toc.querySelector('.toc-toggle').addEventListener('click', (e) => {
-            const c = toc.classList.toggle('collapsed')
-            e.target.textContent = c ? '[show]' : '[hide]'
+        box.append(report, top)
+        return box
+    }
+
+    // the site header scrolls away, so the fixed rail sits below whatever part of it is still visible
+    function trackHeader() {
+        const header = document.querySelector('.site-header')
+        if (!header) return
+        let raf = 0
+        const sync = () => {
+            raf = 0
+            const visible = Math.max(0, Math.round(header.getBoundingClientRect().bottom))
+            document.documentElement.style.setProperty('--hdr-vis', visible + 'px')
+        }
+        const queue = () => { if (!raf) raf = requestAnimationFrame(sync) }
+        window.addEventListener('scroll', queue, { passive: true })
+        window.addEventListener('resize', queue, { passive: true })
+        sync()
+    }
+
+    function initToc() {
+        if (!window.aToc || window.aToc.instance) return
+        trackHeader()
+        window.aToc.init({
+            root: '#main-content main',
+            levels: 'h2,h3',
+            placement: 'fixed',
+            mobile: 'sticky-top',
+            title: 'On this page',
+            minItems: 2,
+            onBuild() {
+                const info = activeInfo()
+                document.querySelectorAll('.toc-inner, .toc-panel-in > .toc-bar-in').forEach(host => {
+                    host.querySelector(':scope > .toc-actions')?.remove()
+                    host.append(tocActions(info))
+                })
+            }
         })
-        return toc
     }
 
     function citations(main, o) {
@@ -189,11 +197,6 @@
         citations(main, { list: 'references', cls: 'reference', ref: 'ref', cite: 'cite', label: n => '[' + n + ']' })
         citations(main, { list: 'notes', cls: 'note', ref: 'note', cite: 'cite-note', label: n => '[note ' + n + ']' })
         if (info.slug !== '/') breadcrumb(main, info)
-        const toc = buildToc(main)
-        if (toc) {
-            const firstH2 = main.querySelector('h2')
-            if (firstH2) firstH2.before(toc)
-        }
 
         if (info) {
             pager(main, info)
@@ -235,5 +238,8 @@
     }
 
     window.QoFWiki = { apply }
-    document.addEventListener('DOMContentLoaded', () => apply(document.getElementById('main-content')))
+    document.addEventListener('DOMContentLoaded', () => {
+        apply(document.getElementById('main-content'))
+        initToc()
+    })
 })()

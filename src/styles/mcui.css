@@ -1,6 +1,7 @@
 .mcui,
 #mcui-tip,
-.mctext {
+.mctext,
+.mcfont {
     font-family: var(--font-mc);
     font-synthesis: style;
     -webkit-font-smoothing: none;

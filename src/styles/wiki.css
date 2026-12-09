@@ -577,58 +577,6 @@ td:first-child {
     border-bottom: 0;
 }
 
-.toc {
-    display: table;
-    border: 1px solid var(--color-border-strong);
-    background: var(--color-surface-raised);
-    padding: 0.45rem 0.8rem;
-    margin: 0.8em 0;
-    font-size: 0.8125rem;
-    min-width: 12rem;
-    max-width: 100%;
-}
-
-.toc-title {
-    text-align: center;
-    font-weight: 700;
-    margin-bottom: 0.2rem;
-}
-
-.toc-toggle {
-    font-weight: 400;
-    font-size: 0.75rem;
-    margin-left: 0.4rem;
-    cursor: pointer;
-    color: var(--color-text-link);
-    background: none;
-    border: 0;
-    padding: 0;
-}
-
-.toc ol {
-    list-style: none;
-    margin: 0.1em 0 0.1em 0;
-    counter-reset: toc;
-}
-
-.toc ol ol {
-    margin-left: 1.2em;
-}
-
-.toc li {
-    margin: 0.1em 0;
-    counter-increment: toc;
-}
-
-.toc-num {
-    color: var(--color-text);
-    margin-right: 0.35em;
-}
-
-.toc.collapsed ol {
-    display: none;
-}
-
 .navbox {
     clear: both;
     margin: 1.6rem 0 0.6rem;
@@ -1160,19 +1108,6 @@ sup {
     line-height: 0;
 }
 
-.toc {
-    font-size: 0.78rem;
-    padding: 0.35rem 0.7rem;
-}
-
-.toc ol ol {
-    margin-left: 1em;
-}
-
-.toc li {
-    margin: 0;
-}
-
 @media (max-width: 768px) {
     .thumb {
         float: none;
@@ -1226,8 +1161,7 @@ blockquote>sup.reference:last-child {
 blockquote,
 .msgbox,
 details,
-.catlinks,
-.toc {
+.catlinks {
     display: flow-root;
 }
 
@@ -1237,51 +1171,6 @@ details {
     overflow: hidden;
 }
 
-.toc {
-    display: table;
-}
-
-.to-top {
-    position: fixed;
-    top: 0.75rem;
-    left: calc(var(--sidebar-w) + 0.75rem);
-    z-index: 150;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-    border: 1px solid var(--color-border-strong);
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity var(--ease-fast), transform var(--ease-fast), visibility var(--ease-fast);
-}
-
-.to-top.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-}
-
-.to-top:hover {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    border-color: var(--color-primary-dark);
-}
-
-@media (max-width: 768px) {
-    .to-top {
-        left: 0.75rem;
-    }
-}
-
-.toc-text,
 .footer-link,
 .wiki-tabs>a,
 .btn-collapse,
@@ -1294,7 +1183,6 @@ details {
     color: var(--color-text-link);
 }
 
-.toc a:hover .toc-text,
 .footer-link:hover,
 .wiki-tabs>a:hover,
 .btn-collapse:hover,
@@ -1328,7 +1216,6 @@ main ul>li:not(:has(> input[type="checkbox"]))::before {
     transform: translateY(-50%);
 }
 
-.toc li::before,
 .navbox li::before {
     content: none !important;
 }
