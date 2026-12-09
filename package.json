@@ -7,12 +7,13 @@
   "main": "build.js",
   "scripts": {
     "build": "node build.js",
+    "build:dev": "node build.js --no-minify",
     "dev-build": "node build.js --watch",
     "build_http": "npx serve public",
     "build_https": "npx serve public --ssl-cert localhost+2.pem --ssl-key localhost+2-key.pem",
     "http": "node server.js",
     "https": "node server.js --https",
-    "preview": "node build.js && npx serve public"
+    "preview": "npm run build && npx serve public"
   },
   "imports": {
     "#api/*": "./api/*"

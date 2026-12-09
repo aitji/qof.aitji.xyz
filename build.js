@@ -14,6 +14,9 @@ const SITE = 'https://qof.aitji.xyz'
 const SITE_TITLE = 'QoF Wiki'
 const TEMPLATE = 'index.html'
 const WATCH = process.argv.includes('--watch')
+const MINIFY = process.argv.includes('--minify') ? true
+    : process.argv.includes('--no-minify') ? false
+        : !WATCH
 // if (!WATCH) ig.add('dev/')
 
 const ensure = p => fs.mkdirSync(p, { recursive: true })
@@ -63,6 +66,7 @@ const stampTimes = html => html.replace(
 )
 
 const minifyJSONFile = async file => {
+    if (!MINIFY) return
     try {
         if (!fs.existsSync(file)) throw new Error(`file not found: ${file}`)
 
@@ -91,17 +95,25 @@ const minifyHTMLFile = async file => {
         const regex = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i
         const match = src.match(regex)
 
-        if (match) {
+        if (MINIFY && match) {
             const jsonSrc = match[1]
             const jsonOut = JSON.stringify(JSON.parse(jsonSrc))
             src = src.replace(jsonSrc, jsonOut)
         }
 
-        let out = await minifyHTML(src, {
+        let out = !MINIFY ? src : await minifyHTML(src, {
             collapseWhitespace: true,
             removeComments: true,
             removeRedundantAttributes: true,
             removeEmptyAttributes: true,
+            collapseBooleanAttributes: true,
+            removeAttributeQuotes: true,
+            decodeEntities: true,
+            sortAttributes: true,
+            sortClassName: true,
+            useShortDoctype: true,
+            removeScriptTypeAttributes: true,
+            removeStyleLinkTypeAttributes: true,
             minifyCSS: true,
             minifyJS: true,
             keepClosingSlash: true,
@@ -119,18 +131,21 @@ const minifyHTMLFile = async file => {
 const minifyJSFile = async (src, out) => {
     try {
         const code = fs.readFileSync(src, 'utf8')
-        let r = await minifyJS(code, {
+        let r = !MINIFY ? { code } : await minifyJS(code, {
+            ecma: 2020,
             compress: {
                 passes: 3,
                 drop_console: true,
-                unsafe: true
+                unsafe: true,
+                pure_getters: true,
+                toplevel: true
             },
             mangle: { toplevel: false },
             format: { comments: false }
         })
 
         if (WATCH) r.code = r.code.replaceAll('Domain=.aitji.xyz; ', '')
-        fs.writeFileSync(out, banner.js + r.code)
+        fs.writeFileSync(out, (MINIFY ? banner.js : '') + r.code)
     } catch (error) { console.error(`[JS] error processing ${src}: ${error.message}`) }
 }
 
@@ -153,7 +168,7 @@ const processFile = async (src, out) => {
             await build({
                 entryPoints: [src],
                 outfile: out,
-                minify: true,
+                minify: MINIFY,
                 legalComments: 'none',
                 banner: { css: banner.css }
             })
