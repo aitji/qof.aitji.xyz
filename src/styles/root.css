@@ -67,7 +67,7 @@
     /* typography */
     --font-sans: "Liberation Sans", Arial, Helvetica, FreeSans, sans-serif;
     --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: "Linux Libertine", "Libertinus Serif", Georgia, Times, serif;
+    --font-serif: var(--font-mc), "Linux Libertine", "Libertinus Serif", Georgia, Times, serif;
     --font-mono: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
 
     --text-xs: 0.6875rem;
@@ -111,6 +111,7 @@
     --r-pill: 9999px;
 
     /* shadows? */
+    --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4L10 14M18 14v6H4V6h6'/%3E%3C/svg%3E");
     --icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5M5 12l7-7 7 7'/%3E%3C/svg%3E");
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
     --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.04);
@@ -142,6 +143,12 @@
     --misc-green: #c6efce;
     --misc-lime: #5dcc5d;
     --misc-cyan: #dfdfff;
+
+    /* mc */
+    --font-mc: 'Minecraft Seven v2', 'Minecraft', var(--font-mono), monospace;
+    --mc-px: 2px;
+    --mc-white: #fff;
+    --mc-white-shadow: #3f3f3f;
 }
 
 html[data-theme="dark"] {
@@ -210,4 +217,13 @@ html[data-theme="dark"] {
     --misc-green: #3b533c;
     --misc-lime: #29542c;
     --misc-cyan: #242f2e;
+}
+
+@font-face {
+    font-family: 'Minecraft Seven v2';
+    src: url('/fonts/Minecraft-Seven_v2.woff2') format('woff2'),
+        url('/fonts/Minecraft-Seven_v2.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }

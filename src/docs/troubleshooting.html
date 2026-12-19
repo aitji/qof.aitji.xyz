@@ -18,13 +18,13 @@
     <h2>Installation</h2>
     <h3>The <code>.mcaddon</code> file didn't open Minecraft</h3>
     <p>
-        Close Minecraft first, then tap the file from your file manager or downloads.
+        Open Minecraft first, then tap the file from your file manager or downloads.
         On <b>Android</b> you may need to set Minecraft as the default app for <code>.mcaddon</code> files.
     </p>
 
     <h3>I updated QoF but my world still uses the old version</h3>
     <p>
-        Existing worlds do not update by themselves. Re-import the new <code>.mcaddon</code>, then open the world's
+        Existing worlds do not update by themselves. Re-import the new <code>.mcaddon</code>, open the world's
         <kbd>Add-Ons</kbd> settings, remove the old version and apply the new one.
     </p>
 
@@ -34,7 +34,7 @@
     <h2>General</h2>
     <h3>QoF doesn't seem to be doing anything</h3>
     <p>
-        Check that the pack is applied to the world try <kbd>/qof:info</kbd>, then make sure the module is not set to <i>Off</i> in its
+        Check that the pack is applied to the world, then make sure the module is not set to <i>Off</i> in its
         <a href="/w/Settings">settings</a>. On v1.5.x and older, <kbd>Beta APIs</kbd> must also be enabled under
         <kbd>Experiments</kbd>.
     </p>
@@ -48,6 +48,14 @@
         <b>Nothing lights up.</b> Check the <a href="/w/Dynamic_Light">Dynamic Light</a> setting is not <i>Off</i>.
         Torches, lanterns and campfires do not emit light underwater, while Sea Pickles only do.
     </p>
+    <p>
+        <b>An item frame doesn't glow.</b> Only frames placed by a player after QoF was installed are tracked. Break the frame and
+        place it again.
+    </p>
+    <p>
+        <b>My torch or lever disappeared when I placed it.</b> It was placed against an invisible light block, which is not a real
+        support. QoF cancels the placement and gives the item back. Place it a block further away or wait for the light to fade.
+    </p>
 
     <h3>Offhand</h3>
     <p>
@@ -58,7 +66,7 @@
 
     <h3>Harvest</h3>
     <p>
-        <b>Crops don't break with a hoe.</b> With <a href="/w/Harvest">Harvest</a> enabled, unripe crops are protected.
+        <b>Crops don't break with a hoe.</b> With <a href="/w/Harvest">Harvest</a> on, unripe crops are protected.
         Wait for them to grow or <b>sneak</b> to break them. Melon and pumpkin stems also need sneaking.
     </p>
     <p>
@@ -88,6 +96,35 @@
         directly
         above the composter, point down and not be powered. QoF starts tracking a composter when it is placed or
         clicked, so click an older composter once.
+    </p>
+
+    <h3>Bone Meal+</h3>
+    <p>
+        <b>Bone Meal was used and nothing grew.</b> Cactus, stems and chorus use a chance roll. A cactus at full height only
+        grows a Cactus Flower on a lucky roll, and a stem only tries one random side. Melon and pumpkin stems also need to be
+        fully grown. Young stems use the vanilla bone meal.
+    </p>
+
+    <h3>Harden Powder and Cauldrons</h3>
+    <p>
+        <b>Splash or lingering potions do not harden powder.</b> In v1.7.0 their impact is switched on by the <b>Cauldrons</b>
+        setting, so make sure it is not <i>Off</i>. A held water bottle used on placed powder uses the Harden Powder setting.
+    </p>
+    <p>
+        <b>Clean water does nothing in a cauldron.</b> That is expected when Cauldrons is set to <i>Concrete</i>, which only
+        reacts to water dyed with exactly one dye. Use <i>Both</i> or <i>Dye</i> for washing.
+    </p>
+
+    <h3>Farm Guard</h3>
+    <p>
+        <b>My farmland still got trampled.</b> In <i>Only Safe</i> mode you must sneak, or wear Feather Falling boots, and
+        have fallen no more than 8 blocks. Switch to <i>Always</i> to protect it every time.
+    </p>
+
+    <h3>Auto Harvest</h3>
+    <p>
+        <b>The crop broke normally without replanting.</b> In <i>Consume</i> mode QoF needs a matching seed in your offhand, in the
+        drops, or in your inventory. Without one, the crop is only broken.
     </p>
 
     <hr>

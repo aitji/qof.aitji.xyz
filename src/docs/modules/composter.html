@@ -45,6 +45,10 @@
         <li>Stews and soups (mushroom stew, rabbit stew, beetroot soup, suspicious stew) leave an empty <b>Bowl</b>
             behind.</li>
         <li>QoF items cannot be added once the composter has reached layer 7, same as vanilla.</li>
+        <li>In Creative the item is not used up, but the chance roll still applies.</li>
+        <li>When a QoF item fills the last layer, the composter becomes ready about 17 ticks later with the usual ready sound.
+            That wait survives a restart.</li>
+        <li>Players with the Visitor or Custom permission level cannot use it.</li>
     </ul>
 
     <h2>Compostable items</h2>
@@ -94,7 +98,8 @@
         With <b>On &amp; hopper feeding</b> selected, a hopper placed <b>directly above</b> a composter and pointing
         down
         feeds the composter with items from the list above. The hopper must not be powered by redstone. If the hopper
-        also holds a vanilla compostable item, the vanilla behaviour is used for it. Soups leave their bowl behind in
+        holds <i>any</i> vanilla compostable item, QoF waits and leaves everything to the vanilla behaviour until that item is gone.
+        QoF always takes the first usable item in the hopper. Soups leave their bowl behind in
         the hopper.
     </p>
     <ul>

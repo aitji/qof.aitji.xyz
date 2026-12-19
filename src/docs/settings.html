@@ -287,6 +287,149 @@
         <b>Debug mode</b> prints extra logs to chat and registers developer commands. Leave it off in normal play.
     </p>
 
+    <h2>Setting IDs</h2>
+    <p>
+        Every setting is stored under a <code>qof:</code> ID, the same names as in the behavior pack manifest. Server operators and
+        add-on authors can use them to look a value up. A value that is missing or has the wrong type falls back to the default.
+        Update speed is the number of ticks between runs of the main loop so a higher number saves performance
+        and makes everything react a little later.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>ID</b></th>
+                    <th><b>Setting</b></th>
+                    <th><b>Values</b></th>
+                    <th><b>Default</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>qof:INTERVAL_DELAY</code></td>
+                    <td>Update speed</td>
+                    <td>0 to 20</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:CONSUME_DURABILITY</code></td>
+                    <td>Tool durability</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:LIGHT.MODE</code></td>
+                    <td>Light brightness</td>
+                    <td>off, dim, normal, bright</td>
+                    <td>normal</td>
+                </tr>
+                <tr>
+                    <td><code>qof:LIGHT.PRIORITY</code></td>
+                    <td>Light Source Priority</td>
+                    <td>brightest, main, off, combined, hypot</td>
+                    <td>brightest</td>
+                </tr>
+                <tr>
+                    <td><code>qof:COMPOSTER.MODE</code></td>
+                    <td>Composter</td>
+                    <td>off, basic, hopper</td>
+                    <td>hopper</td>
+                </tr>
+                <tr>
+                    <td><code>qof:CARRIED_CHEST.MODE</code></td>
+                    <td>Carry containers</td>
+                    <td>off, jump, no_jump</td>
+                    <td>jump</td>
+                </tr>
+                <tr>
+                    <td><code>qof:WATER_CONCRETE.MODE</code></td>
+                    <td>Harden Powder</td>
+                    <td>off, slow, normal, fast</td>
+                    <td>normal</td>
+                </tr>
+                <tr>
+                    <td><code>qof:OFFHAND.MODE</code></td>
+                    <td>Offhand</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:OFFHAND.ALLOW_PLACE</code></td>
+                    <td>Offhand block placement</td>
+                    <td>none, torch, all</td>
+                    <td>torch</td>
+                </tr>
+                <tr>
+                    <td><code>qof:HARVEST.MODE</code></td>
+                    <td>Auto Harvest</td>
+                    <td>off, free, consume</td>
+                    <td>consume</td>
+                </tr>
+                <tr>
+                    <td><code>qof:WATER_CAULDRON.MODE</code></td>
+                    <td>Cauldrons</td>
+                    <td>off, dye, concrete, both</td>
+                    <td>both</td>
+                </tr>
+                <tr>
+                    <td><code>qof:OPENABLE.MODE</code></td>
+                    <td>Double Door</td>
+                    <td>off, on, iron</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:OPENABLE.AUTO_CLOSE</code></td>
+                    <td>Auto-close</td>
+                    <td>on / off</td>
+                    <td>off</td>
+                </tr>
+                <tr>
+                    <td><code>qof:OPENABLE.SHOP_BELL</code></td>
+                    <td>Shop bell</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:OPENABLE.KNOCK</code></td>
+                    <td>Knock sound</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:FARMGUARD.MODE</code></td>
+                    <td>Farm Guard</td>
+                    <td>off, on, safe</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:REPAIR_ANVIL.ENABLED</code></td>
+                    <td>Anvil repair</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:WAXED_OF.ENABLED</code></td>
+                    <td>Unwax signs</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:BONEMEAL.ENABLED</code></td>
+                    <td>Bone Meal+</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+                <tr>
+                    <td><code>qof:DEBUG</code></td>
+                    <td>Debug mode</td>
+                    <td>on / off</td>
+                    <td>on</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p><small>The source manifest has Debug mode on. Release builds are meant to ship with it off.</small></p>
+
     <h2>Commands</h2>
     <div class="table-wrap">
         <table>
@@ -326,7 +469,7 @@
                 <tr>
                     <td><code>/qof:swing</code></td>
                     <td>Game Directors, cheats, Debug mode only</td>
-                    <td>Swings your main hand, offhand or both.</td>
+                    <td>Swings your main hand, offhand or both. Also available as <code>/scriptevent qof:swing</code>.</td>
                 </tr>
             </tbody>
         </table>

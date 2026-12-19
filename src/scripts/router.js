@@ -572,23 +572,12 @@
         syncIcon()
     }
 
-    // back to top
-    function initToTop() {
-        const btn = document.getElementById('to-top')
-        if (!btn) return
-        const sync = () => btn.classList.toggle('visible', window.scrollY > 300)
-        window.addEventListener('scroll', sync, { passive: true })
-        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
-        sync()
-    }
-
     // boot
     document.addEventListener('DOMContentLoaded', () => {
         initThemeToggle()
         initMobileSidebar()
         initSearch()
         initCollapse()
-        initToTop()
     })
 
     window.router = router
