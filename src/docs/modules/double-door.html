@@ -89,19 +89,23 @@
         <dd>Turns the module on or off. The third option also lets you open <b>iron</b> doors and trapdoors with a
             normal click and links them like wooden ones.</dd>
         <dt>Auto-close</dt>
-        <dd>Doors and fence gates that you opened close again by themselves once no player is standing nearby. Disabled
-            by default. Trapdoors are not auto-closed.</dd>
+        <dd>Doors and fence gates that you opened close again by themselves once no player is standing within one block of
+            them. A door is checked once per second and only after it has been open for at least half a second. Disabled by default.
+            Trapdoors are not auto-closed.</dd>
         <dt>Shop bell</dt>
-        <dd>Opening a door rings any <b>Bell</b> placed within about two blocks horizontally and up to three blocks
-            above the door, like a shop entrance. Enabled by default.</dd>
+        <dd>Opening a door rings one <b>Bell</b> placed within two blocks horizontally and up to three blocks
+            above the door, like a shop entrance. Only doors ring it, not gates or trapdoors. Enabled by default.</dd>
         <dt>Knock sound</dt>
         <dd>Punching a door plays a knocking sound, and jumping while you hit makes the knock louder. The sound matches
-            the material (wood, bamboo, cherry, nether wood, copper or iron). Enabled by default.</dd>
+            the material (wood, bamboo, nether wood, copper or iron). Iron doors knock twice, and a jump adds three more knocks.
+            Cherry doors use the plain wood knock. It needs the module itself to be on. Enabled by default.</dd>
     </dl>
 
     <h2>Tips</h2>
     <ul>
         <li><b>Sneak</b> while clicking to open just one door and skip the linking.</li>
+        <li>Fence gates in a row also take the opening direction of the one you click, so they all swing away from you.</li>
+        <li>Holding the button on an iron door in the hand-opening mode toggles it at most once every 5 ticks.</li>
         <li>Door sounds match the material, including cherry, bamboo, crimson/warped and copper doors.</li>
         <li>Players with the <em>Visitor</em> or <em>Custom</em> permission level are ignored by QoF.</li>
     </ul>

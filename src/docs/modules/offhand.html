@@ -85,10 +85,10 @@
     <h3>Items that will not swap</h3>
     <ul>
         <li>Items with a <b>custom name</b>, <b>lore</b>, an <b>enchantment</b> or a <b>lock mode</b>.</li>
-        <li>Bundles, shulker boxes, potions, dyed or dyeable leather armour, wolf armour, buckets with mobs, bee nests
-            and hives.</li>
-        <li>Arrows, banners, beds, goat horns, suspicious stew, fireworks, shields, maps, bows, crossbows and fishing
-            rods.</li>
+        <li>Bundles, shulker boxes, potions (including splash, lingering and ominous bottles), leather armour and leather
+            horse armour, wolf armour, buckets with mobs, bee nests and hives.</li>
+        <li>Arrows, banners, beds, goat horns, suspicious stew, firework rockets and stars, shields, maps, bows, crossbows and
+            fishing rods.</li>
         <li>Command blocks.</li>
     </ul>
 
@@ -120,12 +120,36 @@
                     <td>Lights a fire. Costs durability or one fire charge.</td>
                 </tr>
                 <tr>
+                    <td>Cocoa Beans</td>
+                    <td>Right-click the side of a Jungle Log, Jungle Wood or a stripped version to plant cocoa. An axe in your main
+                        hand strips the log instead.</td>
+                </tr>
+                <tr>
+                    <td>Bucket (empty)</td>
+                    <td>Right-click a Cow or Mooshroom to fill the bucket with milk, without using your main hand.</td>
+                </tr>
+                <tr>
                     <td>Any block <small>(Experimental)</small></td>
-                    <td>Places the block. Only if <i>Offhand block placement</i> is set to <i>All Blocks</i>.</td>
+                    <td>Places the block. Only if <i>Offhand block placement</i> is set to <i>All Blocks</i>. See below.</td>
                 </tr>
             </tbody>
         </table>
     </div>
+
+    <h3>Placing any block</h3>
+    <p>With <i>All Blocks</i> selected, the offhand places most block items. QoF works out the facing for you:</p>
+    <ul>
+        <li>Slabs go on the top or bottom half depending on where you click, and merge into a double slab when you click the
+            matching half. Stairs follow your facing and flip upside down when you click the upper half of a wall or the underside of a block.</li>
+        <li>Logs and pillars follow the clicked face. Observers, ladders, buttons, bells, lanterns, rails, vines, glow lichen,
+            sculk veins, pointed dripstone, end rods, amethyst buds and bamboo are all given a sensible orientation.</li>
+        <li>Saplings, flowers, ferns, azaleas, dripleaf, dead bush and kelp only place on the ground they would normally
+            survive on. Kelp, seagrass and sea pickles need water.</li>
+        <li>Doors are not placed by the offhand.</li>
+        <li>Blocks that react to a click (crafting table, furnaces, barrel, smithing table, note block, jukebox, command blocks, doors,
+            trapdoors and fence gates) need you to <b>sneak</b>, otherwise you just use them.</li>
+        <li>QoF will not place a solid block inside you or another entity.</li>
+    </ul>
 
     <h3>When your main hand takes priority</h3>
     <p>

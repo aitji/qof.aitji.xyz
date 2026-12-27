@@ -44,7 +44,12 @@
         Bedrock has no built-in dynamic lighting, so QoF fakes it. While a light source is moving, the addon places
         invisible <code>qof:light_block</code> blocks around it and removes them again a couple of ticks after the
         source
-        moves away. The light blocks live only in memory and are never saved to the world.
+        moves away. QoF keeps track of every block it places, and removes them itself.
+    </p>
+    <p>
+        The light blocks are real blocks in the world, so QoF also writes a small record of the ones it must not lose to the
+        world data. If a chunk unloads while a light is still active, that light is <em>frozen</em> and cleaned up after the
+        chunk loads again, so a stray glowing block should never be left behind (fixed in v1.5.3).
     </p>
     <ul>
         <li>Light is spread in a small plus-shaped area around the source and does not pass through solid blocks.</li>
@@ -68,6 +73,11 @@
     <h3>Dropped items and item frames</h3>
     <p>
         Light-emitting items lying on the ground glow as well, and an item frame glows according to the item inside it.
+        Experience orbs, bottles o' enchanting, hopper and command block minecarts and splash potions are ignored.
+    </p>
+    <p>
+        An item frame is only tracked when a player places it, so frames that already existed before QoF was added, or
+        that were placed by commands or structures, do not glow until you break and place them again.
     </p>
     <h3>Items</h3>
     <div class="table-wrap">
@@ -127,6 +137,10 @@
     </div>
 
     <h3>Mobs</h3>
+    <p>
+        Any entity that is <b>on fire</b> glows at level 10, scaled by the brightness setting. A mob that has its own level
+        below and is also burning combines the two the way the <a href="/w/Settings">Light Source Priority</a> setting says.
+    </p>
     <div class="table-wrap">
         <table>
             <thead>
@@ -250,16 +264,59 @@
     <p>
         Because a light block can sit where you want to interact, QoF includes a small <em>patcher</em> that keeps
         normal
-        gameplay working while a light is nearby. Examples include planting seeds, carrots, potatoes and nether wart on
-        farmland or soul sand, using hoes and shovels on dirt-type blocks below a light block, lighting fires with
-        flint and steel or a fire charge, and placing torches, levers, redstone and similar blocks next to light.
+        gameplay working while a light is nearby.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Situation</b></th>
+                    <th><b>What QoF does</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Planting wheat seeds, carrots, potatoes or beetroot seeds on farmland, or nether wart on soul sand, with a
+                        light block above</td>
+                    <td>Plants the crop through the light block and uses one item (not in Creative).</td>
+                </tr>
+                <tr>
+                    <td>Hoe on dirt-type blocks below a light block</td>
+                    <td>Tills it. Coarse dirt and rooted dirt become dirt, and rooted dirt drops Hanging Roots. Farmland, podzol and
+                        mycelium are left alone.</td>
+                </tr>
+                <tr>
+                    <td>Shovel on dirt-type blocks below a light block</td>
+                    <td>Makes a dirt path. Existing paths and farmland are left alone.</td>
+                </tr>
+                <tr>
+                    <td>Flint and Steel or Fire Charge on a block next to a light</td>
+                    <td>Lights the fire if the block below is solid. The Fire Charge is used up.</td>
+                </tr>
+                <tr>
+                    <td>Placing something that needs a support (torch, lantern, lever, button, ladder, hanging sign, pointed
+                        dripstone, redstone, repeater, comparator, carpet, pressure plate, rail, candle, coral, cake and more)
+                        against a light block</td>
+                    <td>The placement is cancelled and the item is <b>refunded</b>, with an angry-villager puff. The light
+                        block is not a real support, so the block would otherwise fall off when the light fades.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>
+        Tools used by the patcher lose durability like normal, respect Unbreaking and are free in Creative. Light placement is
+        also skipped in a few places where the custom block would cause trouble: next to a falling block that is about to land
+        (sand, gravel, concrete powder, anvils, dragon eggs), and it switches to the vanilla Light block beside cactus, below
+        scaffolding and above dirt paths.
     </p>
 
     <h2>Known limitations</h2>
     <ul>
         <li>Armor stands do not emit light from the items they hold. The Script API does not expose their equipment.
         </li>
-        <li>Lights never replace lava or fire.</li>
+        <li>Lights never replace lava, fire or flowing water. Only still water and air are lit.</li>
+        <li>Light is placed around a player in a plus shape two blocks high with one more block above, and around other sources
+            in a plus shape one block high with one more block above.</li>
         <li>
             Install the QoF resource pack together with the behavior pack. Without it, Minecraft may show a one-time
             &ldquo;missing geometry&rdquo; content warning for the light block when a world loads.
@@ -303,6 +360,10 @@
                 player.</li>
             <li>Cleanup is hooked on <code>playerPlaceBlock</code>, <code>playerBreakBlock</code> and
                 <code>entityRemove</code>, so removed items never leave light behind.</li>
+            <li>Frozen lights (chunk unloaded), item frames and vanilla-light fallbacks are saved with
+                <code>setDynamicProperty</code> and restored by a background job when the world starts.</li>
+            <li>The 12 closest entities to each player, within 32 blocks, are queued once per update and shared between all players, and a
+                round-robin pass handles at most 64 lights and 64 entities per update.</li>
             <li>A patcher on <code>playerInteractWithBlock</code> lets planting, tilling and fire lighting work through
                 a light block.</li>
         </ul>

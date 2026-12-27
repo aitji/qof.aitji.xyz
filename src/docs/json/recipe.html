@@ -10,8 +10,28 @@
     </figure>
     <p>
         Recipe+ is a set of small data-only recipes that make items easier to obtain without changing the feel of
-        vanilla survival. It needs no script and works regardless of the other module settings.
+        vanilla survival. It needs no script and works regardless of the other module settings.<sup id="cite-1" class="reference"><a href="#ref-1">[1]</a></sup>
     </p>
+    <h2>By the numbers</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Type</b></th>
+                    <th><b>Files</b></th>
+                    <th><b>Station</b></th>
+                    <th><b>Made by</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Shaped</td><td>90</td><td>Crafting table, some also inventory</td><td>Script for 78 slabs, the rest by hand</td></tr>
+                <tr><td>Shapeless</td><td>76</td><td>Crafting table and inventory</td><td>Scripts for carpet, dyes, flowers</td></tr>
+                <tr><td>Furnace</td><td>62</td><td>Furnace, Blast Furnace, Smoker, Campfire</td><td>Scripts for nuggets and concrete</td></tr>
+                <tr><td>Stonecutter</td><td>910</td><td>Stonecutter</td><td>Scripts, except 53 bamboo files</td></tr>
+                <tr><td><b>Total</b></td><td><b>1,138</b></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
     <div class="table-wrap">
         <table>
             <thead>
@@ -23,16 +43,16 @@
             <tbody>
                 <tr>
                     <td><a href="/w/Recipe/Crafting">Crafting Recipes</a></td>
-                    <td>Double slabs back to blocks, paper, dyes, flower duplication and more, craftable in the
+                    <td>Slabs back to blocks, paper, dyes, flowers, carpet, pistons and more. Most work in the
                         2&times;2 inventory grid.</td>
                 </tr>
                 <tr>
                     <td><a href="/w/Recipe/Smelting">Smelting Recipes</a></td>
-                    <td>Furnace, blast furnace, smoker and campfire recipes.</td>
+                    <td>Metal nuggets, concrete powder, glass, charcoal and popped chorus fruit.</td>
                 </tr>
                 <tr>
                     <td><a href="/w/Recipe/Stonecutter">Stonecutter Recipes</a></td>
-                    <td>Wood and bamboo cutting, planks to stairs and slabs.</td>
+                    <td>Wood, bamboo, wool and glass cutting, with exact amounts.</td>
                 </tr>
                 <tr>
                     <td><a href="/w/Recipe/Removed">Removed Recipes</a></td>
@@ -42,7 +62,21 @@
         </table>
     </div>
 
-    <h2>Generating recipes with scripts</h2>
+    
+    <h2 id="reading">Reading the recipe boxes</h2>
+    <p>
+        Recipe pages draw every recipe the way it looks in game, in the style of the Minecraft Wiki.<sup id="cite-4" class="reference"><a href="#ref-4">[4]</a></sup>
+        Hover (or tap) any item to see its name. Click an item to open its Minecraft Wiki page.
+    </p>
+    <div class="mcui-block"><span class="mcui mcui-Crafting_Table pixel-image" role="group" aria-label="Crafting: Blaze Rod → Blaze Powder ×2"><span class="mcui-title">Crafting</span><span class="mcui-input"><span class="mcui-row"><span class="invslot"></span><span class="invslot"></span><span class="invslot"></span></span><span class="mcui-row"><span class="invslot"></span><span class="invslot"><span class="invslot-item" data-name="Blaze Rod"><a class="mcu-ico" href="https://minecraft.wiki/w/Blaze_Rod" target="_blank" rel="noopener"><img src="https://minecraft.wiki/images/Invicon_Blaze_Rod.png" alt="Blaze Rod" width="32" height="32" loading="lazy"></a></span></span><span class="invslot"></span></span><span class="mcui-row"><span class="invslot"></span><span class="invslot"></span><span class="invslot"></span></span></span><span class="mcui-arrow"><br></span><span class="mcui-output"><span class="invslot invslot-large"><span class="invslot-item" data-name="Blaze Powder"><a class="mcu-ico" href="https://minecraft.wiki/w/Blaze_Powder" target="_blank" rel="noopener"><img src="https://minecraft.wiki/images/Invicon_Blaze_Powder.png" alt="Blaze Powder" width="32" height="32" loading="lazy"></a><span class="invslot-stacksize">2</span></span></span></span></span></div>
+    <ul>
+        <li><b>Crafting</b> boxes use the 2&times;2 inventory grid when the recipe fits, and the 3&times;3 crafting table grid otherwise.</li>
+        <li><b>Shapeless</b> recipes are labelled and fill the grid from the top left, since position does not matter.<sup id="cite-5" class="reference"><a href="#ref-5">[5]</a></sup></li>
+        <li><b>Rotating slots</b> change item every second. They stand for a whole tag or a set of colours, for example any stone tool material or all 16 wool colours, and they pause while you hover.</li>
+        <li>The number in the corner of the output slot is how many items the recipe gives.</li>
+        <li>Items that are added by QoF itself have no vanilla sprite, so they appear as a coloured tile with initials.</li>
+    </ul>
+<h2>Generating recipes with scripts</h2>
     <p>
         Most of the recipe files in the behavior pack are not written by hand. Each recipe folder holds a small
         <code>.js</code> generator that writes the JSON files for you, so adding one entry to a list creates every
@@ -60,11 +94,11 @@
             <tbody>
                 <tr>
                     <td><code>shaped/.slab.js</code></td>
-                    <td>Double slabs back to full blocks.</td>
+                    <td>Slabs back to full blocks, including all wool and concrete colours.</td>
                 </tr>
                 <tr>
                     <td><code>shapeless/.carpet.js</code>, <code>.colors.js</code>, <code>.flowers.js</code></td>
-                    <td>Carpet, dye mixing and flower duplication recipes.</td>
+                    <td>Carpet to wool, dye mixing and flower duplication recipes.</td>
                 </tr>
                 <tr>
                     <td><code>stonecutter/wood.js</code>, <code>glass.js</code>, <code>wool.js</code></td>
@@ -74,6 +108,43 @@
                     <td><code>furnace/melt/*/.base.js</code></td>
                     <td>Concrete to concrete powder, copper and iron items to nuggets.</td>
                 </tr>
+                <tr>
+                    <td>none</td>
+                    <td>The bamboo stonecutter files, fermented spider eye, pistons and other single recipes are written by hand.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <h2>Anatomy of a recipe file</h2>
+    <p>
+        Every file is one recipe. The <code>tags</code> list decides which station runs it, <code>unlock</code> decides when it
+        appears in the recipe book, and an optional <code>priority</code> orders recipes that compete for the same inputs.
+        This is the Blaze Rod recipe:<sup id="cite-2" class="reference"><a href="#ref-2">[2]</a></sup>
+    </p>
+    <pre><code>{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "minecraft:blaze_rod" },
+        "tags": ["crafting_table"],
+        "pattern": ["x", "x"],
+        "key": { "x": { "item": "minecraft:blaze_powder" } },
+        "result": { "item": "minecraft:blaze_rod", "count": 1 },
+        "unlock": [{ "item": "minecraft:blaze_powder" }]
+    }
+}</code></pre>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th><b>Recipe type</b></th>
+                    <th><b>Station tags</b></th>
+                    <th><b>Notes</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>recipe_shaped</code></td><td><code>crafting_table</code></td><td>Uses <code>pattern</code> and <code>key</code>. Ingredients may be an <code>item</code> or a <code>tag</code>.</td></tr>
+                <tr><td><code>recipe_shapeless</code></td><td><code>crafting_table</code> or <code>stonecutter</code></td><td>Uses <code>ingredients</code>. One file type covers crafting and stonecutter.<sup id="cite-3" class="reference"><a href="#ref-3">[3]</a></sup></td></tr>
+                <tr><td><code>recipe_furnace</code></td><td><code>furnace</code>, <code>blast_furnace</code>, <code>smoker</code>, <code>campfire</code></td><td>One input, one output. List several tags to allow several stations.</td></tr>
             </tbody>
         </table>
     </div>
@@ -87,7 +158,8 @@
             is read.</li>
     </ol>
     <p>
-        Generators that start with a dot are helpers kept out of the way. Generated files can be overwritten each time
+        The stonecutter generators (<code>wood.js</code>, <code>glass.js</code>, <code>wool.js</code>) have no leading dot,
+        the others do. Generators that start with a dot are helpers kept out of the way. Generated files can be overwritten each time
         you run the script, so change the generator rather than the JSON.
     </p>
 
@@ -96,4 +168,4 @@
         correct. Please report it on GitHub.
         <cite>Wiki Note</cite>
     </blockquote>
-</main>
+<h2 id="references">References</h2><ol class="references"><li id="ref-1"><a class="backref" href="#cite-1" title="Jump back to the text"></a> Recipe Documentation – Recipe Definition List, Microsoft Learn. <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/recipereference/examples/recipedefinitionlist">learn.microsoft.com</a></li><li id="ref-2"><a class="backref" href="#cite-2" title="Jump back to the text"></a> Recipe Shaped, Microsoft Learn. <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/recipereference/examples/recipedefinitions/recipe_shaped">learn.microsoft.com</a></li><li id="ref-3"><a class="backref" href="#cite-3" title="Jump back to the text"></a> Recipe Shapeless, Microsoft Learn. <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/recipereference/examples/recipedefinitions/recipe_shapeless">learn.microsoft.com</a></li><li id="ref-4"><a class="backref" href="#cite-4" title="Jump back to the text"></a> Template:Crafting, Minecraft Wiki. <a href="https://minecraft.wiki/w/Template:Crafting">minecraft.wiki</a></li><li id="ref-5"><a class="backref" href="#cite-5" title="Jump back to the text"></a> Crafting, Minecraft Wiki. <a href="https://minecraft.wiki/w/Crafting">minecraft.wiki</a></li></ol></main>

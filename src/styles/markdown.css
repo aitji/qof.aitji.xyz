@@ -842,7 +842,7 @@ meter::-moz-meter-bar {
 /* details */
 details {
     border: 1px solid var(--color-border);
-    border-radius: var(--r-md);
+    /* border-radius: var(--r-md); */
     background-color: var(--color-bg-2);
     margin-block: var(--sp-6);
     overflow: hidden;
@@ -865,7 +865,8 @@ details>summary {
     font-size: var(--text-lg);
     font-weight: var(--fw-semibold);
     color: var(--color-text-2);
-    background-color: var(--color-bg-2);
+    /* border-radius: var(--r-md); */
+    background-color: var(--color-bg-3);
     user-select: none;
     transition: background-color var(--ease-fast), color var(--ease-fast);
 }
@@ -893,7 +894,7 @@ details[open]>summary::before {
 }
 
 details>summary:hover {
-    background-color: var(--color-surface);
+    /* background-color: var(--color-border); */
     color: var(--color-text);
 }
 

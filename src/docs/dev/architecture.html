@@ -33,6 +33,8 @@
                 <tr><td><code>entityDie</code></td><td>after</td><td>Carrying Container (drop on death), Mob Loot+</td></tr>
                 <tr><td><code>entityRemove</code></td><td>after</td><td>Dynamic Light, Wet Concrete Powder</td></tr>
                 <tr><td><code>entitySpawn</code></td><td>after</td><td>Wet Concrete Powder</td></tr>
+                <tr><td><code>playerSpawn</code>, <code>playerLeave</code>, <code>playerHotbarSelectedSlotChange</code>, <code>playerGameModeChange</code>, <code>gameRuleChange</code></td><td>after</td><td>The player and world cache, plus cleanup of per-player maps</td></tr>
+                <tr><td><code>entityItemPickup</code></td><td>before</td><td>Carrying Container (core pickup helper)</td></tr>
                 <tr><td><code>playerPlaceBlock</code></td><td>after</td><td>Dynamic Light, Carrying Container, Composter+</td></tr>
                 <tr><td><code>playerBreakBlock</code></td><td>before</td><td>Dynamic Light, Harvest</td></tr>
                 <tr><td><code>playerInteractWithBlock</code></td><td>before</td><td>Anvil Repairing, Composter+, Carrying Container, Offhand, Double Door, Unwaxed Sign, Cauldron+, Wet Concrete Powder, Bone Meal+</td></tr>
@@ -53,9 +55,31 @@
 
     <h3>Persistence</h3>
     <p>
-        Anything that must survive a restart (tracked composters, carried containers) is stored with
-        <code>setDynamicProperty</code>. Everything else, such as light blocks and timers, lives only in memory.
+        Anything that must survive a restart (tracked composters, composters waiting to become ready, carried containers, item
+        frames and frozen or vanilla-light records for Dynamic Light) is stored with <code>setDynamicProperty</code>. Timers and
+        the maps that track active lights live in memory. The light blocks themselves are real blocks in the world, which is why
+        frozen lights are saved: they must be cleaned up after a chunk comes back.
     </p>
+
+    <h3>Source layout</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th><b>Path</b></th><th><b>Holds</b></th></tr></thead>
+            <tbody>
+                <tr><td><code>src/index.ts</code></td><td>The gatekeeper: registers every event and the tick loop</td></tr>
+                <tr><td><code>src/_config.ts</code>, <code>_store.ts</code></td><td>Tuning constants for every module, and the reader for pack settings</td></tr>
+                <tr><td><code>src/lib.ts</code></td><td>Shared helpers (items, blocks, sounds, permissions)</td></tr>
+                <tr><td><code>src/core/</code></td><td>Cache, debug commands, pickup, swing animation and throttle</td></tr>
+                <tr><td><code>src/addon/light/</code></td><td>Dynamic Light (<code>core.ts</code>) and the patcher</td></tr>
+                <tr><td><code>src/addon/offhand/</code></td><td>Offhand: swap, entity, handlers and block placement</td></tr>
+                <tr><td><code>src/addon/openable/</code></td><td>Double Door: linking, sounds and helpers</td></tr>
+                <tr><td><code>src/addon/water/</code></td><td>Wet Concrete Powder (<code>entity.ts</code>, <code>splash.ts</code>) and Cauldron+</td></tr>
+                <tr><td><code>src/addon/loot_tables/</code></td><td>Mob Loot+ tables and drop logic</td></tr>
+                <tr><td><code>src/addon/*.ts</code></td><td>Anvil, Bone Meal+, Carrying Container, Composter+, Farm Guard, Harvest and Unwaxed Sign</td></tr>
+                <tr><td><code>blocks/</code>, <code>entities/</code>, <code>recipes/</code>, <code>loot_tables/</code>, <code>subpacks/</code></td><td>Data files: the light block, the container entity, recipes, the bat barter table and the bat sub-pack</td></tr>
+            </tbody>
+        </table>
+    </div>
 
     <h3>Release pipeline</h3>
     <p>
