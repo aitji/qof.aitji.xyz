@@ -1,6 +1,8 @@
 # big folders
 /public
 /node_modules
+/.cloudflare
+.dev.vars*
 
 # secrets and config files
 .env
